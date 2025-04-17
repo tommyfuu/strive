@@ -1,0 +1,1308 @@
+>101
+MASFSVSVTATGSTTAVLNGTFYGDSYHDRARAIYVTGILGYGYYLTSNEDSGTNNTFTDSFEGLTPGETYNWKAVLCYWDTNLNQWVETSYSDSGSFTTEGGGTSGGAVYIYTDMWRAYTPYIYTDTWRPYNAEIYTDSWWESGX
+>UniRef100_A0A8S5LKH7	205	0.965	4.895E-57	0	144	146	0	144	145
+MASFSVSVTATGSTTAVLNGTFYGDSYHDRARAIYVTGILGYGYYLTSNEDSGANNTFTDSFDGLTPGKTYDWEAVLCYWDTNLNQWVETSYSDSGSFTTEGGGTSGGAVYIYTDMWRAYTPYIYTDTWRPYNAEIYTDSWWESG-
+>UniRef100_A0A8S5RB15	151	0.380	2.950E-38	0	144	146	0	140	141
+MATLRVYVEVTGPTTATLTASFSGGSeSYQYARALAISGIYSYTFYEESAETSGGSNTWEVNLTDLDPDTTYHWTVELCSWTT--SGWsVVSGYTKTGSFTTEGGGSDDPTAYINNE---AYTP-YIYTGSWDIYEPNWYTGAWNSG-
+>UniRef100_A0A3D4D904	76	0.357	2.853E-12	0	107	146	0	107	161
+MASFYCTLSPVDGDGTQLNvyAKFTGGSdDYTFKRLIDVR-ITGVGtFEFNSTAVGGGESTFVGTITGLSPGTTYEWVCNLYYWG---GDWIVSDYSDEGTATTYSGGGGGG--------------------------------------
+>UniRef100_UPI00051B50AA	72	0.355	3.498E-11	21	107	146	23	107	160
+---------------------FTGGSddyTYKRSIDIRITGV--GTFSFDSSEVGGGESTFVGTITGLSPGTTYEWVCNLYYWG---GDWIVSDYYDEGTVTTYSGGGGGG--------------------------------------
+>UniRef100_UPI00209F72F3	66	0.323	3.814E-09	7	100	146	210	294	811
+-------VTLITSTTAQLNWT-----------APALPPANGYEYYLTTTNTppnqniasTGSSNTVSANLSQLLPSTTYYWWIRSVC-GTNQSLWV-----SGGSFTTL---------------------------------------------
+>UniRef100_A0A3S0DPH8	65	0.347	9.734E-09	13	99	146	270	348	867
+-------------TTATLNANVtSGGSTAVTARGFY----YGTSANPTSNNtiVSGTTGTMTTNLSGLTPGTLYYFRAYATNSngTTNIGD---------GTFTT----------------------------------------------
+>UniRef100_A0A1N6FKF3	65	0.277	1.330E-08	7	99	146	486	570	1274
+-------VAAVTSATATISWT-----------ATVPPPALGYQYYLSTNPTppiattppTGTTTATSVPLTGLIPNTTYYWWVRARCSTTDASIWI-----GGPSFTT----------------------------------------------
+>UniRef100_A0A7J4VD65	63	0.302	4.635E-08	44	120	146	928	1005	1586
+--------------------------------------------WLTSNFTGVSPDLFqTVNLLG---GTKYWWRIVLLNDANE-----VMAYSATQSFTTSGGATvpypswpvGDPLVYTNAPMLHWYT-------------------------
+>UniRef100_UPI0017471CFA	63	0.267	8.648E-08	7	99	146	486	570	1263
+-------VAAITSATATISWT-----------ATVPAPAIGYQYYLSTNPTpptvttppTGTTTATSVPLTGLTPNTAYYWWVRARCSTTDASIWI-----GGPSFTT----------------------------------------------
+>UniRef100_UPI001C5AF3C1	63	0.267	8.648E-08	7	99	146	486	570	1270
+-------VAAVTSATATISWT-----------ATLPAPAIGYQYYLSTNPTppiattppTGTTTATSVPLTGLIPNTTYYWWVRARCSTTDASIWI-----GGPSFTT----------------------------------------------
+>UniRef100_A0A970QNA4	62	0.270	1.181E-07	48	121	146	77	154	323
+------------------------------------------------TEDGSGAGSFVSLIFGLEPHTTYYVRAYATNSAG-------TAYGSTMSFTTKDGGSGgsftdprDGNVYktvsIGNQVWMAENL------------------------
+>UniRef100_A0A9D7Q0P5	62	0.325	1.181E-07	44	120	146	269	346	928
+--------------------------------------------WLTSNFVGTTPNLFqSVNLLG---GLKYYWRVVLLNS---FNQ--VMAYSPTSYFTTSGGatvpypswPTGGAKVYTNAPQLYWYT-------------------------
+>UniRef100_A0A9D7Q3A4	61	0.337	3.009E-07	44	120	146	1075	1152	1733
+--------------------------------------------WLTSNFTGTSTNLFqTVNLLG---GMRYYWRVVLLN---NANQ--VMSYSPTQYFSTSGGATiprpswpiGSVRVYTNTPQLNWYT-------------------------
+>UniRef100_A0A522GNA0	59	0.255	1.948E-06	48	121	146	105	187	351
+------------------------------------------------TTDGTGTGSFTSSITGLSPNTTYYLRAYATNSVG-------TSYGSQVSFTTSSGGGGGtpcpgtptvtyqgktyNTVQIGNQCWLKENL------------------------
+>UniRef100_A0A352MH53	59	0.296	1.948E-06	5	121	146	137	248	427
+-----VSVT---QTTAVSGGNISSDgGGAITARGVcwgTATGPLAAGLH---TTETGTTSAFTSILTGLNANTKYYYRAYANNSAG-------TAYGDEKSFTTEQLKDADGNLYsnvtIGTQVWMVENL------------------------
+>UniRef100_A0A7V6H161	57	0.297	4.951E-06	49	121	146	21	97	292
+-------------------------------------------------EDGTGAGDFTSSISGLEANTTYYVRAYATNSEG-------TSYGSVMSFTTEKaidygvyTDTRDGTVYqtvkIGNQVWMAENL------------------------
+>UniRef100_A0A0Q4CBE8	57	0.304	6.756E-06	5	99	146	175	263	530
+-----VSVTAVADTTATLSWT-----------APSVTVGTGYEYYLSTSNTspvsataatgSVSSPAVTLPLTGLSPVTTYYVWVRSACTATDKSAW-----STSATFTT----------------------------------------------
+>UniRef100_A0A1V5YQJ5	57	0.279	9.218E-06	48	121	146	89	167	336
+------------------------------------------------TEDGSGVGSFTSSISGLESNTTYYVRSYATNSVG-------TAYGNAISFKTKGGGGSegsftdsrDGNVYktvtIGDQVWMAENL------------------------
+>UniRef100_A0A0R2VB56	56	0.278	1.716E-05	6	107	146	47	134	353
+------STTGITESQASLNWaSVTGaTSYNVRGREVG-----------TPTWTTGSTTGTSINYTGLTAGTAYEWQVES-----VCSGGTTSGYSTSTNFTTLGGGGGGG--------------------------------------
+>UniRef100_A0A1G9GR41	54	0.327	8.092E-05	46	100	146	442	489	1002
+----------------------------------------------SKTEDGTGPGTFSSQLTGLTPGTQYYVRAYATNSAG-------TSYGGEVSFTTL---------------------------------------------
+>UniRef100_UPI000F86026F	54	0.287	8.092E-05	30	87	146	829	894	1177
+------------------------------WTAPATPPANGYEYYYTTNsavptnatAASGTSNTTSAPLSGLAPSSTYYVWVRSVCSSADKSPWV----------------------------------------------------------
+>UniRef100_A0A847E6W0	53	0.270	1.504E-04	46	121	146	77	154	349
+----------------------------------------------SKTEDGVVAETFTGNLTGLTPNTTYYVRAYATNFSG-------TAYGEQKKFTSaieYGSFTDprDDHVYktvtIGEQVWMAENL------------------------
+>UniRef100_A0A7C1MAD3	53	0.301	2.050E-04	47	99	146	276	321	719
+-----------------------------------------------TTNDGSGTGAFTSNLSGLTPGTTYYVRAYAINSVG-------TAYGSEVSFDT----------------------------------------------
+>UniRef100_A0A933YPK1	53	0.290	2.050E-04	46	100	146	590	637	1148
+----------------------------------------------STTSDGNGTGVFTSTLTGLTAGTTYFVRAYATNSTA-------TGYGNEVSFTTL---------------------------------------------
+>UniRef100_A0A3D0F424	52	0.296	2.794E-04	46	99	146	302	348	649
+----------------------------------------------SKTTNGTGTGIFSSSLTGLSPGTTYYVRAYATNSAG-------TGYGDQISFTT----------------------------------------------
+>UniRef100_A0A7C1MBH6	52	0.301	2.794E-04	47	99	146	276	321	719
+-----------------------------------------------TTNDGSGTGAFTSNLSGLTPGTTYYVRAYAINSIG-------TAYGSEVSFDT----------------------------------------------
+>UniRef100_A0A352FEH9	52	0.321	3.807E-04	1	99	146	186	287	331
+-ANFTVSVdaysvttqaaTAITSTTATVGGTVANSPTSVTQRGIcwgTSTGPLITGSHLDS---GTGDGTFSANLTGLTPGTPYFARAYSVNTGG-------TTYGNEISFTT----------------------------------------------
+>UniRef100_A0A1G2KNJ5	52	0.254	3.807E-04	7	107	146	204	305	411
+-------VTVT-NTTATVVWN---TSFESTSRVVYgtVPGVFdfslppNYGYLFSTLEFDTPANPngvtfHSITITGLTPSTSYYFRTISHASPDTI--------SKEASFTTLGIPPGGG--------------------------------------
+>UniRef100_A0A431IR34	52	0.351	3.807E-04	46	99	146	84	130	445
+----------------------------------------------TKTSDGTGIGSFTSSITNLTPGTTYYVRAYATNSDG-------TAYGNEISFTT----------------------------------------------
+>UniRef100_A0A847EDH5	51	0.307	5.187E-04	48	99	146	181	225	369
+------------------------------------------------TSDGQGTGSFTSNLTGLDPGTKYYVRAYATNEFG-------TGYGDERSFTT----------------------------------------------
+>UniRef100_A0A7Y7NWL4	51	0.314	5.187E-04	46	99	146	316	362	1017
+----------------------------------------------SKTSDGTGTGEFTSSISGLSPGTTYYLRAYATNSSG-------TAYGNEVSFTT----------------------------------------------
+>UniRef100_A0A1G2KGB2	51	0.283	7.067E-04	4	103	146	191	289	408
+----SVSV---GETTATINWL---TSFRSTSRVVYdtVSGTFnfsdppNYGYAFSTPEIDTPAITngitfHTVVLTGLTPGTTYYFRTISHASPDTVG--------FERSFTTVGTK------------------------------------------
+>UniRef100_UPI001300A2A1	51	0.296	7.067E-04	46	99	146	80	126	445
+----------------------------------------------TKTNDGAGTGQFSSTITGLTPGKRYYVRAYATNSAG-------TAYGDERTFTT----------------------------------------------
+>UniRef100_UPI001408435A	51	0.333	7.067E-04	46	108	146	286	341	564
+----------------------------------------------ETNAVSGTTGSYGTTLSNLQPGTTYYVRAYAIN-------GVGTAYGNQVSFTTTGGSSSGPT-------------------------------------
+>UniRef100_A0A1H4GB02	51	0.314	7.067E-04	46	99	146	384	430	797
+----------------------------------------------SSTNNGSGTGSFSSSLTGLTPSTTYYVRAYATNSVG-------TAYSSTTSFTT----------------------------------------------
+>UniRef100_A0A9E6D2B1	51	0.346	9.627E-04	48	99	146	29	73	252
+------------------------------------------------TADGTGTGTFTSSLSGLTPNTTYYVRAYATNRAG-------TAYGVEVSFTT----------------------------------------------
+>UniRef100_X1LBR3	51	0.266	9.627E-04	4	101	146	182	278	322
+----SVRIPEIGETSVTITWL---TSYSSTSQVIYAAAGETYSFDLTKTnygyphavpvpEDSTKVTFHSVTITGLTPGTTYYYRCVSYGS---------LVISDEYSFTTKG--------------------------------------------
+>UniRef100_A0A7C7V3S2	51	0.302	9.627E-04	45	86	146	39	81	327
+---------------------------------------------LTSRTPSGGKARWTVPYTGLLnPATTYYWRVRARDATGVWGPW-----------------------------------------------------------
+>UniRef100_A0A1G2LE78	51	0.254	9.627E-04	12	100	146	211	301	425
+------------ETSATIQWT---TSYRSTSRVIYgtVAGAFdyslpqNYGYPFSTVESNTPANpngvfNHSVTITGLTPGTTYYYRTISHASPDTI--------SREQRFTTL---------------------------------------------
+>UniRef100_A0A355IRM2	51	0.300	9.627E-04	48	107	146	456	508	625
+------------------------------------------------TTDGSGTGTFSSSITGLSSGTTYYVRSYATNSTG-------TSYSAESSFTTQSTVACDG--------------------------------------
+>UniRef100_A0A1F3DM72	51	0.305	9.627E-04	46	104	146	381	432	818
+----------------------------------------------TKTTDGTGTGTFTSSLTGLTASTTYYVRAYATNSAG-------TAYGNEQTFTTSAPAT-----------------------------------------
+>UniRef100_A0A7X6SC82	50	0.257	1.311E-03	49	121	146	76	165	358
+-------------------------------------------------EAGTGLGAFTGNLIGLTPETTYYIRAYATNSVG-------TSYGEEDSFTTrasEGNGNGNNngngdivfgafvdgrdqteytTVTIGTQVWMAENL------------------------
+>UniRef100_A0A3N5KMK4	50	0.281	1.311E-03	46	109	146	568	624	1203
+----------------------------------------------SKTSDGSGTGSFTSSITGLTAATTYYVRAYATNSTG-------TSYGSQVNFTTSAGSGTAPTV------------------------------------
+>UniRef100_A0A1I7E9F2	50	0.326	1.311E-03	48	99	146	286	330	2312
+------------------------------------------------PDDGTGTGAFTENITGLTAGTTYYVRAYATNNAG-------TNYGDQVSFTT----------------------------------------------
+>UniRef100_A0A644URR3	50	0.298	1.786E-03	48	104	146	582	631	1335
+------------------------------------------------TTDGTGTGTFTSNITGLNASTTYYVRAYATNSAG-------TAYGDQKSFTTSPSAT-----------------------------------------
+>UniRef100_A0A1I3DE92	50	0.294	1.786E-03	40	99	146	1222	1284	3608
+----------------------------------------GYDYYLATDETmpgaatepSGSTSLPSVALTDLVPGQTYYWWVRAVCGAETVGVW-----SAIQSFTT----------------------------------------------
+>UniRef100_UPI0022A8C996	49	0.327	2.432E-03	46	100	146	616	663	1533
+----------------------------------------------SKTTDGTTNGIFTSNITGLTPGTLYYVRSYATNSVG-------TSYGAQTSFTTL---------------------------------------------
+>UniRef100_A0A1F4ZUG3	49	0.350	2.432E-03	48	104	146	900	949	1702
+------------------------------------------------TSDGAGTGTFTSSITGLTPNTTYWVRAYATNAVG-------TSYGSQVSFTTDNTPT-----------------------------------------
+>UniRef100_A0A1F4ZUG3	49	0.305	2.432E-03	46	104	146	1189	1240	1702
+----------------------------------------------SSTSNGTGTGAFTSSLTGLTPGTTYYVRAYATNSVG-------TAYGGQETFTTDTVPT-----------------------------------------
+>UniRef100_A0A2J6IH26	49	0.293	3.311E-03	50	107	146	103	153	456
+--------------------------------------------------DGLGNGPFESNITGLSPGQTYYVRAYATNASGN-------GYGNSVQFTTLGSQGQAP--------------------------------------
+>UniRef100_A0A7X9F6Z7	49	0.277	3.311E-03	46	99	146	76	122	819
+----------------------------------------------SKTTDGAGTGAFTSSLTGLTPNTLYYVRAYATNSEG-------TAYGNEVSFST----------------------------------------------
+>UniRef100_A0A101VSK2	49	0.270	3.311E-03	55	119	146	308	376	976
+-------------------------------------------------------STTTKNITTLLGGTDYWWRVVLYNSVGQ-----VIGYSDEAFFTTQGGATvtatpsypiNGETIYALNPTLYWY--------------------------
+>UniRef100_A0A1F3NHH8	49	0.259	3.311E-03	46	99	146	1761	1807	2203
+----------------------------------------------SKTTDGSGTGSFSSSLSGLNPGTLYYVRAYATNSVGTV-------YGNEQSFTT----------------------------------------------
+>UniRef100_A0A949QQ24	49	0.365	4.507E-03	48	99	146	311	355	502
+------------------------------------------------TTDGSGDGTFTSSITGLTPGVTYYARAYATNTQG-------TGYGPQVSFTT----------------------------------------------
+>UniRef100_A0A7X8CRH0	49	0.269	4.507E-03	48	99	146	278	322	626
+------------------------------------------------TTDGSGTGSFTSTITGLSPNTTYYYRAYATNSAG-------TAYGVENHFTT----------------------------------------------
+>UniRef100_A0A1M6NFQ9	49	0.314	4.507E-03	47	100	146	303	348	878
+-----------------------------------------------TTEDV-ASGPFISNLTGLLPGTTYYVRAYATNSAG-------TSYGNQESFTTL---------------------------------------------
+>UniRef100_A0A117KBX0	49	0.275	4.507E-03	39	99	146	352	415	1294
+---------------------------------------NGYEYYYSTSATaptstttpSGVSSGTTATLSSLTPATTYYVWVRSVCSTTDISGW-----SASGTFVT----------------------------------------------
+>UniRef100_A0A7W1FLP3	49	0.320	4.507E-03	48	100	146	1180	1225	1554
+------------------------------------------------TSDGTGTGTFTSAITGLTPGTEYHVRAYATNSQG-------TSYGSQVSFTAY---------------------------------------------
+>UniRef100_A0A1I7E9F2	49	0.280	4.507E-03	50	106	146	647	695	2312
+--------------------------------------------------DGSGTGSFEEAITGLTAGTTYYVRAYATNSAG-------SAYGNEVSFTT-GAASGG---------------------------------------
+>UniRef100_A0A497GFB7	48	0.313	6.135E-03	40	104	146	56	114	248
+----------------------------------------NYGYAFSTLEDSNKVTFHSVTLTGLTPGVTYYWRAISHGSPETWG--------KELSFTipTTGIPT-----------------------------------------
+>UniRef100_A0A973EVY5	48	0.307	6.135E-03	48	99	146	60	104	637
+------------------------------------------------TSDGSGVGTFTSNLTGLTSNTTYYVRAYATNSEG-------TAYGNELSFTT----------------------------------------------
+>UniRef100_A0A7C1MBH6	48	0.288	6.135E-03	48	99	146	178	222	719
+------------------------------------------------TEDGSGTGSFTSDLTNLTPGTDYYVRAYATNSAG-------TAYGNQETFTT----------------------------------------------
+>UniRef100_UPI0022A8C996	48	0.338	6.135E-03	46	104	146	1009	1060	1533
+----------------------------------------------TKTTDGALTGTFTSSITGLTQGTTYHVRAYATNSVG-------TSYGPDITFTTLTTPT-----------------------------------------
+>UniRef100_A0A0S8FTB0	48	0.342	8.350E-03	64	101	146	41	73	317
+----------------------------------------------------------------LTPGTTYYWRVRAMDSNGVWGPW-----SPIWSFVPEG--------------------------------------------
+>UniRef100_A0A9E3VN65	48	0.263	8.350E-03	57	121	146	103	171	339
+---------------------------------------------------------FTSVISGLAPNTKYYFRCFATNAKG-------TGYGNVMSFTTRQISTNnsftdprDGKVYetvtIGTQVWMAENL------------------------
+>UniRef100_A0A2N2W1C4	48	0.320	8.350E-03	50	99	146	84	126	370
+--------------------------------------------------DGSGMGSFTSTITGLNPGTTYYVRAYATNSTG-------TSYGSQSSFST----------------------------------------------
+>UniRef100_A0A973ETZ1	48	0.277	8.350E-03	46	99	146	275	321	638
+----------------------------------------------SKTTDGAGTGSFTSNIAGLEPGKTYYVRAYAVNNAG-------TAYGNEISFNT----------------------------------------------
+>UniRef100_UPI0015540E76	48	0.326	8.350E-03	48	99	146	487	531	1008
+------------------------------------------------TSDGTGDDAFVSSLSGLSPGTTYYVRAYASNSEG-------TSYGDEQIFTT----------------------------------------------
+>UniRef100_A0A3N5KMK4	48	0.283	8.350E-03	46	110	146	669	728	1203
+----------------------------------------------SKTSDGSGTGSFTSAITGLSPSTTYYVKAYATNSAG-------TSYGSQLNFTTGSGGVtqNDPIAY-----------------------------------
+>UniRef100_A0A2E6SVZ8	48	0.280	8.350E-03	47	103	146	134	183	1638
+-----------------------------------------------TTSDGTGTSSFASSITGLAANTTYYVRAYAVNSEG-------TSYGSQVSFTTSAGP------------------------------------------
+>UniRef100_UPI001243FE12	48	0.346	8.350E-03	51	99	146	616	657	2232
+---------------------------------------------------GSGTGTFSATISGLTPGTTYYVRAYAVNSTG-------TSYGTTSSFTT----------------------------------------------
+>UniRef100_A0A0P0NJ16	48	0.320	8.350E-03	47	99	146	1748	1793	5582
+-----------------------------------------------TSNDSGTGNTFRSNLTGLEPITLYYVRAYAVNSQG-------TAYGNEVTFTT----------------------------------------------
+>UniRef100_A0A932VL05	48	0.288	1.136E-02	12	109	146	88	187	378
+------------STSVTITWT---TDDPSTSRVIYDTvshPELGsapnYGYANSTVESDTAPKvtSHSVTISGLTPGTTYYYRTVSHGSPEAVG--------PEGTFTTSaaggGGGGGGGAV------------------------------------
+>UniRef100_A0A7C5GUA2	48	0.291	1.136E-02	53	100	146	586	626	656
+-----------------------------------------------------GEGSFTSNITGLTPGRRYYYRAYATNSAG-------TGYGENQTFTTY---------------------------------------------
+>UniRef100_A0A7X7HYU6	48	0.361	1.136E-02	54	100	146	645	684	712
+------------------------------------------------------TGAFTASMTGLTPGTTYYVRAYATNSAG-------TAYGDEVTFTTL---------------------------------------------
+>UniRef100_A0A9E5VT38	48	0.333	1.136E-02	43	101	146	522	576	820
+-------------------------------------------YRLISRTRDRGRAQFTLPAPGlLTPGETYYWRVRAKDEHGVWGPW-----SETWSFTARG--------------------------------------------
+>UniRef100_UPI001F5DA570	48	0.333	1.136E-02	46	99	146	216	262	884
+----------------------------------------------TKNTNGTGTGAFSETIPGLTPGTTYYVRAYAINTAG-------TSYGSVISFTT----------------------------------------------
+>UniRef100_A0A352MCH3	47	0.296	1.546E-02	46	99	146	75	121	624
+----------------------------------------------SKTSDSKGIGSFTSSITGLTPNTKYYVRGYATNSEG-------TAYGNEQSFTT----------------------------------------------
+>UniRef100_A0A937CBG0	47	0.333	1.546E-02	46	99	146	180	226	653
+----------------------------------------------TKTTDGTGTGTFTSNLTGLTAGTTYHVRAYATNSVG-------TSYGGDSVFTT----------------------------------------------
+>UniRef100_UPI000425CF10	47	0.351	1.546E-02	46	99	146	182	228	693
+----------------------------------------------TKTNDGTGIGTFVSSLTGLTPNTTYYIRAYATNAIG-------TAYGDIKSFTT----------------------------------------------
+>UniRef100_A0A7Y7U032	47	0.320	1.546E-02	50	102	146	232	277	784
+--------------------------------------------------DGTGIGTFTSQITGLSIGTTYYVRAYATNNVG-------TGYGNQVSFTTQNG-------------------------------------------
+>UniRef100_UPI0022A8C996	47	0.290	1.546E-02	46	107	146	810	864	1533
+----------------------------------------------SKTTDGTTTGTFTSAMTGLTAGTVYYVRAYATNAIG-------TGYGDAQSFTTLATSSNNP--------------------------------------
+>UniRef100_A0A8T9SR83	47	0.313	1.546E-02	7	99	146	576	662	1688
+-------VAAITTTTATTGGTIanDGGSS-VTARGV----VWGTEVNPTlgtnSTVDSTEASTFTSVLRDLLPGTTYYVRAYATTA-------VSTAYGEEFAFTT----------------------------------------------
+>UniRef100_A0A4Q3CTM1	47	0.298	1.546E-02	41	99	146	892	953	2321
+-----------------------------------------YEYYVSTVNTaptagtaaSGTTNTTTANVTGLPPNTLHYWWVRAACGASDKSLWV-----SGGSFTT----------------------------------------------
+>UniRef100_A0A0K8R2E6	47	0.306	1.546E-02	51	99	146	245	286	4078
+---------------------------------------------------GSGTGSFSQTINGLTPGTTYYARAYATNSVG-------TAYGPQISFTT----------------------------------------------
+>UniRef100_A0A1F8F9L3	47	0.274	2.103E-02	13	101	146	198	288	387
+-------------TSATIVWS---TSYRSTSRVIYgtVSGVFdlsvtpNYGYEFSTAEEdtpalSNGVFSHSVTITGLTPGTTYYFRTVSHASP--------DSVSFERSFSTSG--------------------------------------------
+>UniRef100_UPI0015C31027	47	0.360	2.103E-02	50	99	146	87	129	398
+--------------------------------------------------VTGTTGSYTAALTGLTPGTTYYVRAYATNAVG-------TSYGSEESFTT----------------------------------------------
+>UniRef100_A0A1Q3ZAJ7	47	0.272	2.103E-02	46	100	146	298	345	874
+----------------------------------------------SKTTENATSGSYTSNLSGLLPSTTYYVRAYATNSAG-------TSYGNQVSFTTL---------------------------------------------
+>UniRef100_A0A3D0QLM9	47	0.314	2.103E-02	46	99	146	643	689	998
+----------------------------------------------SKTADGSGTGAFTSSITGLSPATPYNVRAYATNSAG-------TSYGSQVSFTT----------------------------------------------
+>UniRef100_A0A3D4TX04	47	0.326	2.103E-02	53	104	146	1535	1579	2265
+-----------------------------------------------------GTGSFTSNITGLTPNTTYYVKTYATYVTG-------TAYGQEVSFTTYEIPT-----------------------------------------
+>UniRef100_A0A1W1HCV4	47	0.340	2.103E-02	50	99	146	1330	1372	3245
+--------------------------------------------------DAAATGAFTSSMTGLSPSTTYYVRAYATNSAG-------TAYGDQVSFTT----------------------------------------------
+>UniRef100_A0A7C1GPS0	46	0.301	2.860E-02	48	100	146	183	228	507
+------------------------------------------------TTDDNGDGTFTSSITGLMPNTTYYVRAYATNSAG-------TAYGEQKEFTTL---------------------------------------------
+>UniRef100_A0A2N2VUE7	46	0.277	2.860E-02	46	99	146	78	124	528
+----------------------------------------------SKTNDGNGTGVFTSAITGLSPGTTYYFRAYATNSVG-------TSYGNQITGTT----------------------------------------------
+>UniRef100_A0A352MCH2	46	0.307	2.860E-02	48	99	146	81	125	631
+------------------------------------------------TTDSKGIGVFTSLLTGLTPGTTYYLRAYATNEAG-------TAYGNEITFST----------------------------------------------
+>UniRef100_A0A3D0F424	46	0.301	2.860E-02	47	99	146	107	152	649
+-----------------------------------------------TTNDGNGIGTFTSSISDLSPGTTYYVRAYAINSKG-------TAYGVQQTFTT----------------------------------------------
+>UniRef100_A0A525DE99	46	0.377	2.860E-02	47	99	146	567	612	672
+-----------------------------------------------SNEGSAAVGAFTSAMTGLSPGTTYYVRAWAFNDSG-------TSYGNEVSFTT----------------------------------------------
+>UniRef100_A0A928GSJ5	46	0.320	2.860E-02	48	100	146	479	524	717
+------------------------------------------------TTDGNGTGTFTSNLTNLKERTTYYVRAYATNEKG-------TSYGDEISFTTE---------------------------------------------
+>UniRef100_A0A1H4GB02	46	0.277	2.860E-02	46	99	146	485	531	797
+----------------------------------------------SSTNNGSGTGSFSSSLTSLPPSTTYYVRAYATNSVG-------TAYSSTTSFTT----------------------------------------------
+>UniRef100_A0A968MTV5	46	0.285	2.860E-02	44	99	146	525	571	884
+--------------------------------------------YFSAN--GTGMDSYTSNLTGLSPGTTYYVRAYAANANG-------TGYGEQLSFTT----------------------------------------------
+>UniRef100_A0A1F3INL6	46	0.339	2.860E-02	50	102	146	583	628	1165
+--------------------------------------------------TTTTSGAFTSSLTGLTASTTYYVRAYATNSAG-------TAYGSQISFTTGGG-------------------------------------------
+>UniRef100_A0A936PNX4	46	0.288	2.860E-02	48	99	146	431	475	1658
+------------------------------------------------TAEGSGTGVFTSNLTGLTPNTTYFVRAYATNSTQTL-------YSNQLNFTT----------------------------------------------
+>UniRef100_A0A1F3NHH8	46	0.320	2.860E-02	46	98	146	867	912	2203
+----------------------------------------------SKTSDASGTGTFSSTLTGLTPCTTYHVRAYATNSVG-------TSYGDDVSFT-----------------------------------------------
+>UniRef100_A0A519NQ64	46	0.298	2.860E-02	41	99	146	916	977	2345
+-----------------------------------------YEYYVSTVNTaptagtaaSGTTNTTTANATGLAPNTLHYWWVRAACGASDKSLWV-----SGGSFTT----------------------------------------------
+>UniRef100_A0A4R1BBA3	46	0.314	2.860E-02	46	99	146	243	289	2773
+----------------------------------------------SSSTDGSGVGTFTSLMTGLGGGTTYYYRAYATNATG-------TGYGAEYSFTT----------------------------------------------
+>UniRef100_A0A936KWH7	46	0.296	3.890E-02	46	99	146	172	218	508
+----------------------------------------------TKTNDGTGMGTFTSRVTGLAPNTIYYIRAYAINST-------DTAYGNEISFTT----------------------------------------------
+>UniRef100_A0A9D8R1A2	46	0.294	3.890E-02	48	98	146	293	336	554
+------------------------------------------------TDDGTGEESFTSSITGLVPNTTYYVRAYAINSIG-------TGYGEEVSFT-----------------------------------------------
+>UniRef100_A0A2G6LSA5	46	0.313	3.890E-02	41	99	146	236	297	560
+-----------------------------------------YEYYYSEQSDaptadttpSGTTSTTEVTLSGLTPLTNYNVWVRSVCSDTDKSVWAI-----GGSFKT----------------------------------------------
+>UniRef100_A0A1F3LX04	46	0.346	3.890E-02	48	99	146	80	124	580
+------------------------------------------------TTDGSGIGSFTSSITGLTPGTKYYLRAYATNAVG-------TAYSDQATFTT----------------------------------------------
+>UniRef100_UPI000425CF10	46	0.300	3.890E-02	51	100	146	490	532	693
+---------------------------------------------------GSGTGSFSSSLTGLNPNTTYYVRAYATNNIG-------TAYGNSTSFTTL---------------------------------------------
+>UniRef100_A0A085EIZ7	46	0.333	3.890E-02	46	99	146	284	330	693
+----------------------------------------------SKTVDGTGLGIFTSSLAGLAPGTTYYVRAYATNSVG-------TSYGTAISFTT----------------------------------------------
+>UniRef100_A0A1H4GB02	46	0.340	3.890E-02	50	99	146	287	329	797
+--------------------------------------------------DGTGIGAFTSSITSLTPRTTYYVRAYATNSAG-------TAYGDTFSFTT----------------------------------------------
+>UniRef100_A0A9E6ERS8	46	0.358	3.890E-02	52	104	146	604	649	836
+----------------------------------------------------GTTGAFTPSITGLTAGTLYYVRAYAINSVG-------TSYGNEVSFTTLNVPT-----------------------------------------
+>UniRef100_A0A7W1FLP3	46	0.269	3.890E-02	47	98	146	260	304	1554
+-----------------------------------------------TTSNGTGTGSFTSAITGLTPGTLYYVRSYATNSEG-------TSYGSQVSFT-----------------------------------------------
+>UniRef100_UPI001C999F07	46	0.277	3.890E-02	46	99	146	1747	1793	4945
+----------------------------------------------ETRNDTGPGNTFLSNLTGLEPITLYYLRAYAVNSQG-------TAYGNEVTFTT----------------------------------------------
+>UniRef100_A0A7C1MBH6	46	0.326	5.289E-02	48	99	146	79	123	719
+------------------------------------------------TSDGTGTGTFTSIINQLTPGTMYYVRAYAINEAG-------TSYGNQRSFTT----------------------------------------------
+>UniRef100_UPI001969ED76	46	0.314	5.289E-02	46	99	146	58	104	848
+----------------------------------------------TKIQDGNGTGAFEEAITGLTAETTYYVRAYAINSEG-------TSYGDEVSFTT----------------------------------------------
+>UniRef100_A0A935THS5	46	0.333	5.289E-02	46	99	146	286	332	1168
+----------------------------------------------TKTSDGTGTGVFTSSLTDLEQGTTYYVRAYATN-------GVGTSYGAEVSFTT----------------------------------------------
+>UniRef100_A0A1F4ZUG3	46	0.309	5.289E-02	50	104	146	999	1046	1702
+--------------------------------------------------DGSGTGSFTSSLTGLSPNTTYYVRAYATN-------GVGTAYGGQETFTTDDYPT-----------------------------------------
+>UniRef100_UPI0014369566	46	0.333	5.289E-02	46	99	146	362	408	2252
+----------------------------------------------TKDANGSGTGTFSESITGLTAGTTYYVRAYAINSAG-------TSYGSVVSFTT----------------------------------------------
+>UniRef100_A0A1I1DXX2	45	0.312	7.190E-02	53	100	146	104	144	418
+-----------------------------------------------------GSGAFTVHLEGLTQATTYYVRAYAVNSAGV-------GYSEEATFTTE---------------------------------------------
+>UniRef100_A0A7C4JX50	45	0.320	7.190E-02	48	100	146	183	228	507
+------------------------------------------------TTDGNGNGEFTSSITGLMPNTTYFVRAYATNSAG-------TSYGEQKEFTTL---------------------------------------------
+>UniRef100_A0A937NXI6	45	0.296	7.190E-02	46	99	146	425	471	567
+----------------------------------------------SKTTDGTGTGTYTSSITGLSPVTTYHVRAYATNSAG-------TSYGSDVTFTT----------------------------------------------
+>UniRef100_A0A1F3CJN6	45	0.307	7.190E-02	48	99	146	743	787	948
+------------------------------------------------TTDGTGTGTFTSNITGLTLGLTYYVRAYATN-------GIGTAYGNEISFCT----------------------------------------------
+>UniRef100_A0A951SGQ6	45	0.320	7.190E-02	56	108	146	0	45	970
+--------------------------------------------------------SFVSNMTGLTANTTYFVRAYATNSAG-------TAYGQQISFTTTGGGSGTGT-------------------------------------
+>UniRef100_A0A1F3NSL1	45	0.314	7.190E-02	46	99	146	466	512	1301
+----------------------------------------------SKTSDGSGTGSFVSSITGLTPCTTYHIRAYATSSAG-------TSYGNDISFTT----------------------------------------------
+>UniRef100_UPI00166751DD	45	0.307	7.190E-02	48	99	146	577	621	1650
+------------------------------------------------TADGAGSGPFTSSITGLVPGATYYVRAYATNSAG-------TAYGEELSLTT----------------------------------------------
+>UniRef100_H8XPP8	45	0.301	7.190E-02	4	91	146	420	502	1890
+----SLSASATSTTTGTASWT---------APTLGTTPI-GYQYVIsTSNTTPGGAGtavaTTSVNFTGLLPNTTYYVFVRTNCGSGDFSSWVSTSF------------------------------------------------------
+>UniRef100_UPI00131A87B3	45	0.274	7.190E-02	5	99	146	856	948	3388
+-----ISASGTGVTTATIAGNVTADgGAAVTERGVVYgtsvnPAINGSG--VTKVADAnGGTGPFSEFLTGLTGGTTYHVRAYATNSEGV-------AYGDDQTFTT----------------------------------------------
+>UniRef100_A0A6F9WX36	45	0.354	7.190E-02	54	101	146	512	552	4898
+------------------------------------------------------TGAFTSSMTGLSPNTTYYVRAYATNTAG-------TSYGTEVSFTTSG--------------------------------------------
+>UniRef100_A0A1F5SEB4	45	0.340	9.772E-02	45	86	146	97	143	158
+---------------------------------------------FSSPEIDSGeyvtsENRFTVSREGLTPGRTYYWRIRGRSQAGVWTDW-----------------------------------------------------------
+>UniRef100_A0A4Q3SD89	45	0.309	9.772E-02	46	100	146	326	373	384
+----------------------------------------------SKTTENATTGSFVSSLAGLNPGTTYYARAYATNSAG-------TSYGSQVSFTTL---------------------------------------------
+>UniRef100_UPI001661F36B	45	0.320	9.772E-02	50	99	146	85	127	410
+--------------------------------------------------DGTGDGSFVSELTNLSPGTTYYVRAYASNTDG-------TSYGDEVSFIT----------------------------------------------
+>UniRef100_A0A9D2W2V3	45	0.314	9.772E-02	48	101	146	353	399	579
+------------------------------------------------TTDGSGTGSFTSNMTGLTMGTTYYVRAYATNIDG-------TSYGRQKRFITNG--------------------------------------------
+>UniRef100_V6S7I4	45	0.296	9.772E-02	46	99	146	485	531	690
+----------------------------------------------SRTTDGSGIGTFSSSLSGLSPGTTYYVRAYATNSVG-------TTYGTARTFTT----------------------------------------------
+>UniRef100_A0A2T4WS22	45	0.316	9.772E-02	53	112	146	313	364	721
+-----------------------------------------------------GTGAFTEDVTGLSAGTTYYFKAFATNSAG-------TSYGSQGSFTTSSSATA-PNVTTN---------------------------------
+>UniRef100_A0A948RM89	45	0.315	9.772E-02	48	104	146	557	606	1228
+------------------------------------------------TTDGTGTGTFTSSITVLSPGTLYHVRAYATNSVG-------TSYGDDLTFTTDTTPT-----------------------------------------
+>UniRef100_A0A9E5XWG5	45	0.307	9.772E-02	48	99	146	983	1027	1742
+------------------------------------------------TSDGTGTGTFTSSITGLSASTTYYVRAYATNSYG-------TSYGNEETFTT----------------------------------------------
+>UniRef100_A0A2M9B8Y2	45	0.314	9.772E-02	46	99	146	405	451	2132
+----------------------------------------------TKNTNGSGTGSFSETITGLTSRTTYYVRAYAINSVG-------TSYGDVQSFTT----------------------------------------------
+>UniRef100_A0A1G9INU7	45	0.312	9.772E-02	52	99	146	1863	1903	2803
+----------------------------------------------------GGTGLFEDYFSGLIPGTTYYVRAYATNSLG-------TAYGNEITFVT----------------------------------------------
+>UniRef100_A0A3N7F3Q4	45	0.312	9.772E-02	52	99	146	1863	1903	2804
+----------------------------------------------------GGTGLFEDYFSGLIPGTTYYVRAYATNSLG-------TAYGNEITFVT----------------------------------------------
+>UniRef100_A0A7X0MMD9	45	0.306	9.772E-02	51	99	146	1375	1416	3732
+---------------------------------------------------GAGKGQFISKLTGLIPGTTYYIRAYASNRVG-------TAYGDEISFTT----------------------------------------------
+>UniRef100_UPI001874367E	44	0.296	1.328E-01	46	99	146	144	190	292
+----------------------------------------------SRTTDASGVGPFTSSLTGLLPSTTYYVRAYAVNQNG-------TSYGNQIQFTT----------------------------------------------
+>UniRef100_A0A9E6ETU9	44	0.339	1.328E-01	45	100	146	326	372	526
+---------------------------------------------FTSN--GTGTGSYTSSITGLTAGTTYYVRAYASNS-------CYTAYGDQISFTTL---------------------------------------------
+>UniRef100_A0A1T5GI20	44	0.285	1.328E-01	51	99	146	494	535	640
+---------------------------------------------------GSGTGSFSLTASGLIPSTTYYYRVYATNETG-------TSYSSVQSFTT----------------------------------------------
+>UniRef100_A0A935RLQ0	44	0.280	1.328E-01	53	101	146	648	692	929
+-----------------------------------------------------PTPAWTVPFDGIySPGVTYYWRVRCMGERGAWGPW-----SDTWTFTWDG--------------------------------------------
+>UniRef100_A0A7D3X5B6	44	0.346	1.328E-01	51	99	146	313	354	1041
+---------------------------------------------------GSGTGTFSATISGLTPGTTYYVRAYAINTVG-------TSYGTTSSFTT----------------------------------------------
+>UniRef100_A0A1M3M972	44	0.318	1.328E-01	13	97	146	331	414	1345
+-------------TTASLGGTIEVDGCAtqsVTERGIYYSTINGFadGTGTKVSETGTfGTGNFSVNVTGLTPNTTYYFKAFATNSSG-------TSYSTQGTF------------------------------------------------
+>UniRef100_A0A2E2TNB7	44	0.317	1.328E-01	40	80	146	1100	1140	1356
+----------------------------------------NYGYPFSTALDPTKVINHEVTLTGLTPDTTYYWRAVSSASP-----------------------------------------------------------------
+>UniRef100_A0A2T5J4I9	44	0.307	1.804E-01	48	99	146	182	226	427
+------------------------------------------------TNDGSGLGAYTSSITSLTPGTTYYVRAYATNQAG-------TTYGSQVSFTT----------------------------------------------
+>UniRef100_A0A520I502	44	0.309	1.804E-01	46	100	146	17	64	556
+----------------------------------------------SKTNENATTGSFVSSLSGLTPGSTYYARAYATNSAG-------TSYGSQVNFTTL---------------------------------------------
+>UniRef100_A0A1F3KCX0	44	0.352	1.804E-01	54	104	146	371	414	724
+------------------------------------------------------TGNFTSSLSNLAPGTTYYVKAFATNSAG-------TGYSNEVSFTTNATAT-----------------------------------------
+>UniRef100_UPI002270E433	44	0.275	1.804E-01	39	99	146	354	417	1159
+---------------------------------------NGYEYYYGTTNTaptsstvpTGTSPSTSVSLSTLTPATNYYVWVRSVCSSTDKSIW-----STSGTFTT----------------------------------------------
+>UniRef100_A0A554MBG2	44	0.252	1.804E-01	11	107	146	975	1078	1207
+-----------TETSVVITWD---TDRPATSRVIYDTvshAILGdapnYGYAFSTIEDTATTTSHSVTITGLAAGTTYYYRVISHASP--------ESVSSEHNFSTvqqqtppssgpVGGGGGGG--------------------------------------
+>UniRef100_UPI001945ADBD	44	0.272	1.804E-01	38	99	146	378	436	1324
+--------------------------------------VYATTANPTTSNskitITGTTGTFTADLSGLNPNTTYHYRAYATNSVG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_A0A923NAL3	44	0.327	1.804E-01	45	99	146	444	489	1701
+---------------------------------------------YTSN--GTGTGTFSENKSGLAPGTTYYVRAYATNAQG-------TSYGAVHTFTT----------------------------------------------
+>UniRef100_A0A8T9QD46	44	0.314	1.804E-01	46	99	146	125	171	2600
+----------------------------------------------TKDTNGTGTGTFSETISGLTTGTTYYVRAYATNSVG-------TSYGSVVSFTT----------------------------------------------
+>UniRef100_R9GUR9	44	0.311	1.804E-01	56	99	146	1360	1397	5671
+--------------------------------------------------------SFSSTLTGLIPGTTYYVRAYATNSAG-------TGYGtNEVSFTT----------------------------------------------
+>UniRef100_A0A966DKB1	44	0.428	2.451E-01	50	77	146	343	370	371
+--------------------------------------------------VSGTTGSFSGNLTGLTPNTTYYWRAYAT--------------------------------------------------------------------
+>UniRef100_A0A952MUZ3	44	0.294	2.451E-01	48	98	146	85	128	422
+------------------------------------------------TTDAIISGSFTSTITGLNPGVTYFVRAYATNSAG-------TAYGNELSFT-----------------------------------------------
+>UniRef100_A0A352MCH3	44	0.343	2.451E-01	48	79	146	176	207	624
+------------------------------------------------TTDGTGSGTFTSNITGLTPGTAYHVRAYATNS------------------------------------------------------------------
+>UniRef100_A0A931ZEB0	44	0.328	2.451E-01	41	111	146	492	556	773
+-----------------------------------------YGSTMTVNTDYKVTN--VANLTNLTPGATYHVRAKATDQAGNI------GYSPDYTFTTLSNLTiiSGPNVQI----------------------------------
+>UniRef100_A0A1G7AJJ8	44	0.346	2.451E-01	52	100	146	381	422	870
+----------------------------------------------------GTTGAFSSSLTGLSPNTTYYARAFATNAVG-------TSYGNQISFTTL---------------------------------------------
+>UniRef100_A0A0M0BD47	44	0.269	2.451E-01	48	99	146	461	505	903
+------------------------------------------------THDGVGSDAFVSALAGLSPATTYYYRAYATNDAG-------TAYGDEMSFQT----------------------------------------------
+>UniRef100_A0A419EM66	44	0.307	2.451E-01	46	97	146	550	594	1211
+----------------------------------------------SKTTDGNGNGTFVSSITGLTPGATYHLRAYATNSAG-------TGYGEEIVF------------------------------------------------
+>UniRef100_UPI0018CEA32E	44	0.354	2.451E-01	52	99	146	396	436	1216
+----------------------------------------------------GTTGTFTADLSGLNPNTTYHYRAYATNSVG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_UPI0019109DF2	44	0.272	2.451E-01	38	99	146	378	436	1327
+--------------------------------------VYATTANPTTSNskitITGTTGTFTADLSGLNPNTTYHYRAYATNSIG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_UPI001A9E9230	44	0.272	2.451E-01	38	99	146	378	436	1327
+--------------------------------------VYATTANPTTSNskitITGTTGTFTADLSGLNPNTTYHYRAYATNSIG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_UPI0018CE0BC3	44	0.354	2.451E-01	52	99	146	396	436	1438
+----------------------------------------------------GTTGTFTADLSGLNPNTTYHYRAYATNSVG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_B1HUA8	44	0.354	2.451E-01	52	99	146	396	436	1549
+----------------------------------------------------GTTGTFTADLSGLNPNTTYHYRAYATNSVG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_W7SCJ5	44	0.354	2.451E-01	52	99	146	396	436	1660
+----------------------------------------------------GTTGTFTADLSGLNPNTTYHYRAYATNSVG-------TSYGSDQTFTT----------------------------------------------
+>UniRef100_A0A4Z0PW15	44	0.314	2.451E-01	46	99	146	392	438	2481
+----------------------------------------------TKDTNGTGTGTFSETIGGLTAGTTYYVRAYAINSVG-------TSYGSVVSFTT----------------------------------------------
+>UniRef100_UPI001FD0E0F7	44	0.361	2.451E-01	53	99	146	395	434	2667
+-----------------------------------------------------TTATFSETISGLTPGTVYYVRAYATNSAG-------TSYGSVVSFTT----------------------------------------------
+>UniRef100_UPI0022458227	44	0.296	2.451E-01	46	99	146	1752	1798	3406
+----------------------------------------------ETRYDTGSGSTFRSALTGLTPVTTYYVRAYASNSEG-------TAYGNELTFTT----------------------------------------------
+>UniRef100_X1LIV0	43	0.320	3.329E-01	50	101	146	90	135	188
+--------------------------------------------------DSFGTGAFTGALTGLEPKTTYYLRAYAHNSAG-------YSYGNgEGEFTTGG--------------------------------------------
+>UniRef100_A0A847IRB6	43	0.291	3.329E-01	56	121	146	515	586	641
+--------------------------------------------------------TFTSNVTGLSPNTTYYIRAFATNAEG-------TDYGDPKAFTTlsdsdiaYGSLTDsrDGSVYktitIGGKEWFAENL------------------------
+>UniRef100_A0A9D7KHY3	43	0.269	3.329E-01	52	119	146	389	459	1026
+----------------------------------------------------GSNNLYSVP--GLTPGETYYWRVRVRN----ILGWVYNT-SAIQSFATQGPapaplpvlswPIGNPTVFTLAPKLYWY--------------------------
+>UniRef100_A0A7Y7NIP2	43	0.301	3.329E-01	47	99	146	804	849	1038
+-----------------------------------------------TSCTSGGTGSFSANLISLTPGTTYHYRAYATN-------LIGTAYGADSSFTT----------------------------------------------
+>UniRef100_A0A168ANT2	43	0.313	3.329E-01	50	100	146	677	720	1054
+--------------------------------------------------VAGTTGSYTSNLGGLVAGTTYYVRAFATNSVG-------TSYGNDVSFTTL---------------------------------------------
+>UniRef100_A0A7Y5LUV6	43	0.300	3.329E-01	49	97	146	605	649	1432
+-------------------------------------------------NVHGTTNQFEVPHEGlLSPNTTYYWRVATRSKDGVYSDW-----SPAWRF------------------------------------------------
+>UniRef100_A0A7W1FLP3	43	0.333	3.329E-01	47	97	146	996	1039	1554
+-----------------------------------------------TTSDGTGIGTFTSEITALTPGATYHVRAYATNSEG-------TSYSSGFSF------------------------------------------------
+>UniRef100_A0A3D4TX04	43	0.298	3.329E-01	46	100	146	711	760	2265
+----------------------------------------------SKTEDGsqSATGAFTSNITGLTANTTYYVKAYATNITGTV-------YGDQVSFTTY---------------------------------------------
+>UniRef100_A0A1J5AQ82	43	0.300	4.521E-01	51	100	146	80	122	123
+---------------------------------------------------GSGDGAFTSDLTGLSPSTTYYYKAYAINEAG-------TSYGEEKTFTTL---------------------------------------------
+>UniRef100_X0X8F6	43	0.326	4.521E-01	54	99	146	1	38	245
+------------------------------------------------------TGAFSDNLSGLSAGTTYYFRARATGSLTV--------YGDELSFTT----------------------------------------------
+>UniRef100_A0A352F808	43	0.351	4.521E-01	46	99	146	225	272	690
+----------------------------------------------TSASIPTGTGDFTVTIEGLTPNTTYYFSAYATNANG------TTLYETFGSFTT----------------------------------------------
+>UniRef100_A0A5C7JGE0	43	0.296	4.521E-01	46	99	146	281	327	691
+----------------------------------------------SKTIDGSGVGTFTSSLSSLAPGTTYYVRAYATNSVG-------TAYGTTRTFTT----------------------------------------------
+>UniRef100_A0A4U0ZJ39	43	0.283	4.521E-01	47	99	146	570	616	730
+-----------------------------------------------STNDGDGTDSYTSNVEDITPGTTYYLRAYAVLSDGTI------IYGNEYRFTT----------------------------------------------
+>UniRef100_A0A7Y5IG01	43	0.320	4.521E-01	51	100	146	259	301	823
+---------------------------------------------------GSGSGSFVSSIAGLTPGRTYFLRAFATNSSG-------TAYGAEHSFTTL---------------------------------------------
+>UniRef100_UPI00068D9B3B	43	0.327	4.521E-01	46	100	146	306	353	882
+----------------------------------------------SKTTENATTGTFVSSLNGLTAGTTYYVRAYATNGAG-------TSYGSQVSFTTL---------------------------------------------
+>UniRef100_A0A7V4CW84	43	0.250	4.521E-01	53	120	146	464	537	930
+-----------------------------------------------------TSNLFTVFPAALTPGQTYYWQVR-CFDGVTYGPW-----SAVESFVVYSStptvapvpypswPVGGATYYLNPPTFFWYT-------------------------
+>UniRef100_A0A3D0Y937	43	0.367	4.521E-01	51	99	146	86	127	1005
+---------------------------------------------------SGTTGSFTVDLSGLTQTTTYYMRAYAINSKG-------TSYGSDVSFTT----------------------------------------------
+>UniRef100_A0A1F3NSL1	43	0.283	4.521E-01	46	98	146	662	707	1301
+----------------------------------------------SKTSDGTGTGSFASSITGLTPCTTYHVRAYATTSAG-------TAYGNDISFT-----------------------------------------------
+>UniRef100_A0A428K7A9	43	0.297	4.521E-01	53	99	146	612	651	2029
+-----------------------------------------------------TTNSFSETIAGLAAGTTYYVRAYATNSAG-------TGYGNVQTFTT----------------------------------------------
+>UniRef100_UPI001CF5A747	43	0.259	4.521E-01	46	99	146	647	693	2165
+----------------------------------------------TKDTNGNSTGSFSETISGLTPGTRYYVRAYAINSAG-------TAYGSVLNFTT----------------------------------------------
+>UniRef100_X1NPV2	42	0.310	6.139E-01	13	107	146	76	162	196
+-------------TSATLNGTL-----NDLGSALEVTVSFEWGtttayGNETTAQAMTDTGSFTVSLTGLSSNTTYHFRAVAVGDGT--------SYGDDISFTTARAAAGGG--------------------------------------
+>UniRef100_A0A9E6JSN7	42	0.333	6.139E-01	52	99	146	294	334	426
+----------------------------------------------------GTTGAFTASMTGLSAGTLYYVRAYAINSAG-------TSYGNEETFTT----------------------------------------------
+>UniRef100_A0A9E6F006	42	0.340	6.139E-01	51	100	146	307	349	445
+---------------------------------------------------GGTNGAFTASMTGLTAGTLYYVKAYAINSNG-------IGYGEEVTFTTL---------------------------------------------
+>UniRef100_A0A3D4XFZ4	42	0.296	6.139E-01	46	99	146	77	123	621
+----------------------------------------------SKTNDGAGVGTFSSTMGSLSPGTTYYVKAYAVNSVG-------TAYGTQVSFTT----------------------------------------------
+>UniRef100_A0A1J5DQX6	42	0.326	6.139E-01	51	99	146	473	514	908
+---------------------------------------------------GSGTGTFTGNITGLNPGTIYNVRAYATNAVG-------TAYGSNTSFTT----------------------------------------------
+>UniRef100_I6YY54	42	0.240	6.139E-01	39	102	146	679	749	953
+---------------------------------------LNYDLRYSTTLDGGGqlsapvtisdlSNNFY-ALSGLSAGTTYYWQVRAKVAG---SPGSESAWSSIATFTTDAG-------------------------------------------
+>UniRef100_A0A953SQ30	42	0.250	6.139E-01	42	121	146	361	467	1060
+------------------------------------------EYHFASFEITGAQNPpgldpdfFYDNIndlfksvNGLEGGKTYYWRVFAYYDDGstpgefDVDDRLV-KHSPIYDFTTAGGaveafpswPTGGATVYTLQPYFYWYTL------------------------
+>UniRef100_A0A2N2PCE5	42	0.250	6.139E-01	37	100	146	1097	1164	1182
+-------------------------------------GGVSYEYCYDTSNDDACSN-WTSNgtdtsqvLSGLSAGTTYYWHVRAVNDGG-------TTYSNGrgtafWSFTTL---------------------------------------------
+>UniRef100_UPI001687006B	42	0.296	6.139E-01	46	99	146	603	649	2032
+----------------------------------------------TKDTNGNGTGSFSETIAGLAPGTTYYVRAYAINS-------VDTSYGTVQIFTT----------------------------------------------
+>UniRef100_UPI001D102B1E	42	0.314	6.139E-01	46	99	146	629	675	2245
+----------------------------------------------TTDPNGTGTGTFSEPVSGLAPGTTYYVAAYATNAAG-------TSYGTVRSFTT----------------------------------------------
+>UniRef100_A0A519NQ64	42	0.363	6.139E-01	46	99	146	401	448	2345
+----------------------------------------------TSGFSGSAGGTFTTTLTGLTSGTTYYYRAFATNGGG-------TGYStSVGSFTT----------------------------------------------
+>UniRef100_A0A4Q5SRV2	42	0.326	6.139E-01	55	103	146	2127	2168	2469
+-------------------------------------------------------GSFSSNLTGLTASTTYYYHTYATNAGG-------TSYSAQGSFTTAAGP------------------------------------------
+>UniRef100_A0A2A4N5L2	42	0.327	6.139E-01	46	100	146	2198	2245	2809
+----------------------------------------------STNEGASVVGSFTSSLSGLLQGTTYYVRAYAINS-------VDTVYGDEVNFTTL---------------------------------------------
+>UniRef100_A0A371QJW4	42	0.301	6.139E-01	46	105	146	922	977	3103
+----------------------------------------------TKIQVGSGMGEFTETISGLNPGITYYIRAYAINSEG-------TTYGTEQSFTTipiFAGGTG----------------------------------------
+>UniRef100_UPI00126A238F	42	0.326	6.139E-01	51	99	146	2070	2111	4039
+---------------------------------------------------GQGSGAFTSSMTGLTKGTKYYVRAYATNSVG-------TSYGNQESFTT----------------------------------------------
+>UniRef100_A0A7Y7P7W7	42	0.296	8.333E-01	46	99	146	75	121	349
+----------------------------------------------SKTTDGAGTGTFTSAITGLTPATLYHLRAYATSSEG-------TSYGQDVTFTT----------------------------------------------
+>UniRef100_A0A1F3BVN2	42	0.326	8.333E-01	48	99	146	318	362	523
+------------------------------------------------TTDGSGTGSFVSSITGLTPGVTYYFRAYATNAIG-------TSYGIVRSFFT----------------------------------------------
+>UniRef100_A0A1H4GB02	42	0.311	8.333E-01	55	99	146	599	636	797
+-------------------------------------------------------NTFSSTLTGLTANTTYYVRAYATNSAG-------TAYGTTVTFTT----------------------------------------------
+>UniRef100_A0A355UKH6	42	0.283	8.333E-01	43	99	146	585	637	878
+-------------------------------------------YPILSNNkiiVSGTTGSFDSTLTGLNAGTTYYYRAYGINANGV-------AYGEQFSFLT----------------------------------------------
+>UniRef100_A0A9E2MJE4	42	0.370	8.333E-01	51	103	146	967	1015	1147
+---------------------------------------------------GGAMGTMTFRFAhNLDPATTYYWRAWLVCEDGIEGP-----YSETWSFTTGSGG------------------------------------------
+>UniRef100_UPI00124923EF	42	0.326	8.333E-01	48	99	146	623	667	1192
+------------------------------------------------TTDGAGLATFTSSLTGLQPGVLYYVRAYATNAQGTL-------YGEQLSFTT----------------------------------------------
+>UniRef100_UPI001CF33450	42	0.297	8.333E-01	53	99	146	615	654	2054
+-----------------------------------------------------TTSSFSETVAGLTAGTTYYVRAYATNSAG-------TGYGNVQTFTT----------------------------------------------
+>UniRef100_A0A1F7KA03	42	0.346	8.333E-01	56	104	146	2027	2069	2383
+--------------------------------------------------------SHSVELTGLDPGATYYFKALWTDEDGN------SGSSDEISFTTNPAPT-----------------------------------------
+>UniRef100_X1K4Z1	42	0.322	1.131E+00	46	104	146	170	221	243
+----------------------------------------------TPTQTRTTGQTFAQAISGLSPGTLYHFRAFATNETG-------TSYSADSTFTTIGTPT-----------------------------------------
+>UniRef100_A0A1V6I684	42	0.320	1.131E+00	51	99	146	123	170	275
+---------------------------------------------------GSGNGSFYSVITGLSPNTPYYVRSYGKYiW--NESQNVFYSYGPEVTFTT----------------------------------------------
+>UniRef100_X1NJV9	42	0.327	1.131E+00	57	110	146	225	272	280
+---------------------------------------------------------FSQDLDGLLPGVTYHFRAFATNSAG-------TGYGADGSFTIEGcIIGEDGKAY-----------------------------------
+>UniRef100_X0U6G2	42	0.333	1.131E+00	52	99	146	195	234	281
+----------------------------------------------------TSTGAFSDSLSGLSAGTTYYFRARATGSLTV--------YGDELSFTT----------------------------------------------
+>UniRef100_A0A4Q1K6S1	42	0.303	1.131E+00	45	100	146	336	379	381
+---------------------------------------------FVSNSSGSGTN-FTANLTGLTPNTTYYVRAFSGN-----------TYGNEVSFTTL---------------------------------------------
+>UniRef100_A0A7V7WZW8	42	0.333	1.131E+00	46	99	146	79	125	504
+----------------------------------------------SNTIDSSGTGSYQSVISGLSPNETYFVKAYATNSVG-------TSYGDEVSFTT----------------------------------------------
+>UniRef100_A0A5C7JGE0	42	0.296	1.131E+00	46	99	146	382	428	691
+----------------------------------------------SKTIDGSGIGTFTSSLTSLSPNTTYYVRAYATN-------GVGTAYGATRTFTT----------------------------------------------
+>UniRef100_A0A0G0GE83	42	0.306	1.131E+00	52	100	146	231	272	729
+----------------------------------------------------GPAGVYSAEMTGLTPDTTYYFQAYAYNSAG-------SSYGEILSFTTE---------------------------------------------
+>UniRef100_A0A9D7C9T3	42	0.263	1.131E+00	42	106	146	696	764	861
+------------------------------------------GYVIKYNTDDGGDNAKVTysksnakTIYGLLPGTTYFWRVKSVCSD---DPKVVSDWSEKNYFTTTPLRLGD---------------------------------------
+>UniRef100_UPI001E2CF867	42	0.333	1.131E+00	53	100	146	310	350	881
+-----------------------------------------------------TTGSYVSSLTGLNPGTTYYARAYATNIAG-------TSYGSQISFTTL---------------------------------------------
+>UniRef100_A0A1I4RCM3	42	0.300	1.131E+00	50	99	146	617	659	922
+--------------------------------------------------DGASTGTFVSSLTGLIANNTYYVRAYATNSAG-------TSYGNEVSFKT----------------------------------------------
+>UniRef100_A0A2N1VXL3	42	0.298	1.131E+00	64	120	146	613	672	1170
+----------------------------------------------------------------LLPGTRYYWSVEAIYNG-------ESTFSGIESFTTNGTGtlavpipsypTGGVTVYTTSPTIYWYT-------------------------
+>UniRef100_UPI001CC40E99	42	0.259	1.131E+00	46	99	146	537	583	1251
+----------------------------------------------SKTSNGTGTGSYTSAISGLTANQTYYVRAYAINSAG-------TAYGDQQSFTT----------------------------------------------
+>UniRef100_A0A1F4ZUG3	42	0.283	1.131E+00	46	98	146	1286	1331	1702
+----------------------------------------------SSTSNGTGTGAFASSLSGLTPGATYHVRAYATNSVG-------TAYGGQETFT-----------------------------------------------
+>UniRef100_A0A0G1CR06	42	0.340	1.131E+00	50	99	146	666	708	1728
+--------------------------------------------------TSGTTGVFTVNATGLTQGTLYHYRAYATNSGG-------TSYTTDDTFTT----------------------------------------------
+>UniRef100_A0A8I2G888	42	0.277	1.131E+00	46	99	146	875	921	2108
+----------------------------------------------SKTSDGSGTGNFTSFISGLSPGATYHVRAYATNSKG-------TAYGTDRTFTT----------------------------------------------
+>UniRef100_A0A3D4TX04	42	0.326	1.131E+00	61	106	146	1642	1683	2265
+-------------------------------------------------------------LTGLTPNTTYYLRAYATNSVG-------TAYGNEVSFTTtlfDGLGTPD---------------------------------------
+>UniRef100_A0A965Z3B8	42	0.312	1.131E+00	51	98	146	457	497	2946
+---------------------------------------------------SGGTGSFTVTLTGLTPGQTVYYRAYAINGAG-------TAYGTTLNFT-----------------------------------------------
+>UniRef100_A0A3N7F987	42	0.320	1.131E+00	47	99	146	1750	1795	3067
+-----------------------------------------------TSHDSGTENSFRSSITKLEPVTLYYVRAYATNNQG-------TAYGDERTFTT----------------------------------------------
+>UniRef100_A0A928TFX9	42	0.387	1.131E+00	51	99	146	2516	2557	4148
+---------------------------------------------------GGTTGVFTVGVTGLSPGLNYSYKAYATNSDG-------TSYTSAGTFTT----------------------------------------------
+>UniRef100_X1T7D8	41	0.333	1.534E+00	56	100	146	147	186	232
+--------------------------------------------------------SLTVPHLTLNEGTTYYWQVRFQDSSNNWSEW-----SDSYSFTTL---------------------------------------------
+>UniRef100_X0U6G2	41	0.346	1.534E+00	52	100	146	98	138	281
+----------------------------------------------------TSTGVFSDSLSGLPAGTTYYFRARATGSLTV--------YGDELSFTTE---------------------------------------------
+>UniRef100_A0A958VM77	41	0.326	1.534E+00	63	111	146	312	352	444
+---------------------------------------------------------------GLSANTTYYWRVRA-YRGTDISPW-----SAVWSFTV--SPTGEGYQYI----------------------------------
+>UniRef100_A0A1F3ND07	41	0.361	1.534E+00	56	102	146	82	121	513
+--------------------------------------------------------SFTSHLSGLSPNTTYYVKAYASNIAG-------TGYGSIESFTTLGG-------------------------------------------
+>UniRef100_A0A940TU75	41	0.229	1.534E+00	40	80	146	455	502	535
+----------------------------------------GFEYCYDTSNDSACSGSWisaaantSVALSGLLGGTTYYWQVRATNSD-----------------------------------------------------------------
+>UniRef100_A0A351HLH1	41	0.352	1.534E+00	51	101	146	278	321	620
+---------------------------------------------------GTGTGYFSDSLGGLTPGVTYYVKAFATNTIG-------TAYGNETSFITLG--------------------------------------------
+>UniRef100_A0A4V2Z029	41	0.296	1.534E+00	46	99	146	184	230	695
+----------------------------------------------TKTNDGTGIGQYSSSLTNLTPNTLYYIRAYATN-------GVGTAYGDVKSFTT----------------------------------------------
+>UniRef100_A0A959DVW0	41	0.365	1.534E+00	56	107	146	496	541	869
+--------------------------------------------------------TTSVSLSGLAAATTYEVQVRTICSGGN------SNYSASVSFTTTGGGSSCG--------------------------------------
+>UniRef100_A0A644UDG1	41	0.283	1.534E+00	43	99	146	589	641	918
+-------------------------------------------YPILSNNkiiVSGTAGSFDSTLTGLNAGTTYYYRAYGINANGV-------AYGEQFSFLT----------------------------------------------
+>UniRef100_I6YY54	41	0.301	1.534E+00	64	119	146	409	466	953
+----------------------------------------------------------------LTPGQLYKWRITGKTSAG-----IVTSYSDVWEFTTQSVPTpvatypaDGVMVYTQSPTIYWY--------------------------
+>UniRef100_UPI0004B87D8A	41	0.355	1.534E+00	55	99	146	811	848	966
+-------------------------------------------------------NTFSHSLTGLQPGVTYYVRAYSKNEAG-------LAYNSMTSFTT----------------------------------------------
+>UniRef100_A0A1F3E2I4	41	0.320	1.534E+00	52	101	146	451	493	975
+----------------------------------------------------TTTGSYSLTMSGLTAGTTYYVRAYATNAKG-------TSYGSEISFTTTG--------------------------------------------
+>UniRef100_I7A2Q7	41	0.267	1.534E+00	63	120	146	491	561	1156
+---------------------------------------------------------------GLQGSSKYYWRVVAYYDDGTVANKFdfsdrVAKYSSVFSFTTKGGavkaypswPIGNATVYTLQPTLYWYT-------------------------
+>UniRef100_A0A412I8T9	41	0.355	1.534E+00	55	99	146	1008	1045	1163
+-------------------------------------------------------NTFSHSLTGLQPGVTYYVRAYSKNEAG-------LAYNSMTSFTT----------------------------------------------
+>UniRef100_A0A3R9P3K0	41	0.307	1.534E+00	48	99	146	589	633	1179
+------------------------------------------------TQEGTGLGTFTSQLIGLAPSTTYYARAYATNAQG-------TSYGEQVSFTT----------------------------------------------
+>UniRef100_A0A431UM96	41	0.333	1.534E+00	51	101	146	389	432	1265
+---------------------------------------------------SGTTGNFTTELTELIPNTTYHFRAYATNSEG-------TSYGGNQTFTTNG--------------------------------------------
+>UniRef100_A0A8I2G5N8	41	0.320	1.534E+00	52	104	146	483	528	1419
+----------------------------------------------------GVXGSFTSYIYGLNPGTTYYVRAYATNSNG-------TSYGSNMIFTTNPAST-----------------------------------------
+>UniRef100_A0A098LK01	41	0.340	1.534E+00	51	100	146	676	719	1590
+---------------------------------------------------GTGAGSFTITLTGLTPGTKYYAKAYALTASG------STMYGDEVTFTTE---------------------------------------------
+>UniRef100_UPI001C73AA6E	41	0.314	1.534E+00	46	99	146	426	472	1703
+----------------------------------------------TQNSNASGPGTFSESITGLTAGTIYYVRAYAINSAG-------TSYGSVVSFAT----------------------------------------------
+>UniRef100_A0A1M7QQJ8	41	0.277	1.534E+00	46	99	146	348	394	2409
+----------------------------------------------TKVQDGSGTGSFEEAITGLSAETTYYVRAYAINGEG-------TSYGSEESFTT----------------------------------------------
+>UniRef100_A0A2E9N1T1	41	0.288	1.534E+00	53	104	146	1017	1061	3015
+-----------------------------------------------------PTGAFTHNLTGLAPGKLYHYRFKAANNGG-------AGYSDTSSFVTIGTPT-----------------------------------------
+>UniRef100_A0A4R5FEQ0	41	0.285	1.534E+00	51	99	146	569	610	3237
+---------------------------------------------------GGGTGAFYKSFNSLTPATTYYVRAYAINSNG-------IAYGNERSFKT----------------------------------------------
+>UniRef100_A0A7X0MMD9	41	0.319	1.534E+00	53	99	146	1877	1916	3732
+-----------------------------------------------------GTGTFSNVFAGLIPGTTYYIRAFATNSAG-------TAYGNELTFTT----------------------------------------------
+>UniRef100_UPI00114D5F61	41	0.298	1.534E+00	43	99	146	1847	1896	6287
+-------------------------------------------LYTKTTYDSWSGNNFFSSLTNLSPVTKYYVRAYAVNNQG-------TAYGDEVSFTT----------------------------------------------
+>UniRef100_A0A1Z8RH04	41	0.288	1.534E+00	53	104	146	4436	4480	6743
+-----------------------------------------------------PTGAFTHNLTGLAPGKLYHYRFKAANNGG-------AGYSDTSSFVTIGTPT-----------------------------------------
+>UniRef100_A0A7Y8TFW5	41	0.288	2.082E+00	48	99	146	82	126	524
+------------------------------------------------TNDGTGTTKYTSALTGLAPGTVYNIRAYATNTSG-------TGYSSQLTFTT----------------------------------------------
+>UniRef100_A0A3D0F4M9	41	0.254	2.082E+00	46	96	146	287	330	638
+----------------------------------------------SKTKDGTGSSSYVSSVTGLSPGTTYYLRAYATNSMG-------TAYGDQKS-------------------------------------------------
+>UniRef100_A0A5N5ZCD4	41	0.321	2.082E+00	46	101	146	389	437	1033
+----------------------------------------------TKNSNASGTGTFSETIFGLSPNTTYYVSAYASNASG-------TSYGTVVSFTTAG--------------------------------------------
+>UniRef100_A0A168ANT2	41	0.300	2.082E+00	50	99	146	576	618	1054
+--------------------------------------------------VAGTTGSYTSNLTGLAAETTYHVRAFATNSVG-------TSYGNDVSFTT----------------------------------------------
+>UniRef100_A0A2E0W4X7	41	0.259	2.082E+00	58	121	146	519	595	1187
+----------------------------------------------------------TRTVNGLSGGTRYFWRIVAYYDDGSSAgsfdyDDRVAKFSNAFYFDTKGGaveafpswPTGGATVYTLQPYFYWYTL------------------------
+>UniRef100_UPI00135B0FC2	41	0.323	2.082E+00	32	99	146	440	501	1439
+--------------------------------AIPAPSGYLYAYN-TVNTVGGNDGYTQGTaawIDGLTPNTTYYWWV---ASDCQPQQWV-----PGGSFTT----------------------------------------------
+>UniRef100_A0A354W5J2	41	0.309	2.082E+00	58	99	146	1251	1285	1452
+----------------------------------------------------------SVNLSGLTPGTTYHYRIEAKNAEG-------TSYGKDSTFTT----------------------------------------------
+>UniRef100_A0A5B7ZVS0	41	0.366	2.082E+00	48	77	146	602	631	1580
+------------------------------------------------TSDGTGSGAFTSAITGLTPGTTYYVRAYAT--------------------------------------------------------------------
+>UniRef100_A0A4V6QBQ1	41	0.280	2.082E+00	38	99	146	364	432	2079
+--------------------------------------GYGIEYSLTSGFTGGTgaqvagtgfsgsaGGTFSTTLSGLNPSTTYYYRAYATNAGG------TTYYSTVSNFTT----------------------------------------------
+>UniRef100_A0A4R1BK51	41	0.348	2.082E+00	57	99	146	1350	1385	2191
+---------------------------------------------------------FSVNLSGLTSGVTYYYVTYATNAGG-------TAYSSQGSFTT----------------------------------------------
+>UniRef100_A0A553DT88	41	0.326	2.082E+00	51	99	146	1284	1325	2523
+---------------------------------------------------SGTTGIFTSNLASLTPLTLYYVRAYATNSAG-------TTYGTQISFTT----------------------------------------------
+>UniRef100_A0A2D9BA90	40	0.288	2.823E+00	48	99	146	81	125	225
+------------------------------------------------NKTTEASNTFTSTIENLDANTTYYFRVYATNSGG-------TSYGTQQSFNT----------------------------------------------
+>UniRef100_A0A1J4S7I6	40	0.261	2.823E+00	44	104	146	46	102	715
+--------------------------------------------PLEPTNVGSGNTSvpIVSSLTGLTPGTTYQFQVRATDSDGNtsISGWM--------SFITSSTST-----------------------------------------
+>UniRef100_A0A931ZEQ8	40	0.280	2.823E+00	51	99	146	32	74	977
+---------------------------------------------------GSGTGSFSTVLNGpLSPGTTYYVRAFATNSAG-------TAYGDQINFTT----------------------------------------------
+>UniRef100_A0A2T6C673	40	0.321	2.823E+00	46	101	146	381	429	1025
+----------------------------------------------TKNSNASGLGTFSETISGLSPNTTYYVSAYASNASG-------TSYGSVVSFTTTG--------------------------------------------
+>UniRef100_A0A7G5GZ09	40	0.317	2.823E+00	60	100	146	920	955	1116
+------------------------------------------------------------TIMGLLPSTSYEWQV-----STRCSDGVMSAYSSTNSFTTY---------------------------------------------
+>UniRef100_A0A1G1B8H4	40	0.296	2.823E+00	64	119	146	625	683	1284
+----------------------------------------------------------------LLANSKYYWRVVILNS----SDEVV-SYSGSYYFTTKSGaptpylsyPTGGQPVYTNTPSFYWY--------------------------
+>UniRef100_A0A350JNR5	40	0.285	2.823E+00	58	99	146	1289	1323	1537
+----------------------------------------------------------SVNLSGLTPGTTYHYRVEAKNIEGV-------SYGEDSTFTT----------------------------------------------
+>UniRef100_A0A1M5HB68	40	0.277	2.823E+00	46	99	146	583	629	1559
+----------------------------------------------SKTTDTSGTATFSTLLKNLTPNTTYYYRAYATNETT-------TGYGAVATFTT----------------------------------------------
+>UniRef100_A0A4Q5STQ5	40	0.283	2.823E+00	48	100	146	242	287	1849
+------------------------------------------------THDGTGTGAFSSSMSGLLPATTYHIRAYATN-------GIGTSYGADLTFTTL---------------------------------------------
+>UniRef100_A0A5R8WSV5	40	0.326	2.823E+00	51	99	146	456	497	1956
+---------------------------------------------------GSGTGTFSEAIAGLTPGTTYYVAAYAINGAG-------TSYGAVQTFTT----------------------------------------------
+>UniRef100_A0A318U965	40	0.282	2.823E+00	53	98	146	2183	2221	4643
+-----------------------------------------------------GTGSYSNVFAGLVPGTTYYVRAYATNSVG-------TAYGNEVSFT-----------------------------------------------
+>UniRef100_UPI0021CC775A	40	0.342	3.828E+00	37	106	146	33	96	192
+-------------------------------------GVTGYDVYLGSAK-AGTVTTTSFDLSGLTPGTAYTVTVVARDAAGN-----SSAASDGTAFTTTSAPTGG---------------------------------------
+>UniRef100_A0A7V5DCW9	40	0.301	3.828E+00	45	107	146	566	619	722
+---------------------------------------------LSSWLTAGTTSSTSYTINGLNASTSYNWRVKANCS---------TSYSTIATFTTLSSGGGGG--------------------------------------
+>UniRef100_A0A562R0R6	40	0.340	3.828E+00	56	99	146	919	955	1042
+--------------------------------------------------------AFTVSITGLSPGTTYHVRAFATNAAGIV-------YGENKSFTT----------------------------------------------
+>UniRef100_A0A5C7KSH5	40	0.346	3.828E+00	48	99	146	387	431	1143
+------------------------------------------------NESTPNTGLFTRPVSGLTPGSSYSFVAYAHNSLGN-------GYSPVGTFTT----------------------------------------------
+>UniRef100_A0A9D7SUK4	40	0.280	3.828E+00	51	107	146	473	524	1157
+---------------------------------------------------GGPVNGTAVTIYNLNPSTTYEWRVKS-----NCGNWQYSSWTWPTSFTTTGGSCNAP--------------------------------------
+>UniRef100_UPI0003FFB191	40	0.340	3.828E+00	51	100	146	676	719	1590
+---------------------------------------------------GAGAGSFNLTLTGLTPGMKYYAKAYATTNSG------STMYGDEVSFTTE---------------------------------------------
+>UniRef100_A0A936UVU9	40	0.343	3.828E+00	57	113	146	1437	1492	1771
+---------------------------------------------------------FSSALTGLTPSTTYYYHAYATNAGG-------TTYGAQGSFTT-GAPvltatplTGFGAVCINT--------------------------------
+>UniRef100_A0A4Q5YMF4	40	0.340	3.828E+00	53	99	146	416	455	2183
+-----------------------------------------------------TAGSFTATLSGLNPGVTYYYVAFATNGSG-------TGYGNQSSFTT----------------------------------------------
+>UniRef100_A0A3D4TX04	40	0.259	3.828E+00	48	99	146	514	560	2265
+------------------------------------------------TEDGsvSATGSFTSNITHLIPNTTYYLRAYATNLGG-------TAYGSEVTFTT----------------------------------------------
+>UniRef100_A0A3D4TX04	40	0.326	3.828E+00	55	100	146	2155	2193	2265
+-------------------------------------------------------GAFTSSITGLSPYTTYYVRAYATNSQ-------ETVYGNEVNFTTL---------------------------------------------
+>UniRef100_UPI001E52F8D3	40	0.276	3.828E+00	54	100	146	1016	1055	3114
+------------------------------------------------------TGVFSETVTGLSPSTTYYYQAYATNSTG-------TSYGGVQSFSTL---------------------------------------------
+>UniRef100_A0A6I3N4E0	40	0.307	3.828E+00	48	99	146	2727	2771	5538
+------------------------------------------------NDSSGGLGSFTSTVTGLSPGTKYYLRAFATNSLG-------TGYGELDSLTT----------------------------------------------
+>UniRef100_UPI001CCD7500	40	0.276	5.190E+00	45	117	146	105	173	253
+---------------------------------------------LNDNSTTESSASFTSEIENLEANTTYYFRTYATNAEG-------TAYSNEESFTTnsLGGTTWDfHVVYDQNTSWH----------------------------
+>UniRef100_A0A1M3MBL2	40	0.296	5.190E+00	46	99	146	76	122	611
+----------------------------------------------SKTVDAAGTGTFESSIDSLLPGTTYYLRAYATNKKG-------TSYGLQVTFTT----------------------------------------------
+>UniRef100_A0A120A520	40	0.290	5.190E+00	7	99	146	444	532	766
+-------VTGVGETEATVNATIKTDG----GRDITEKGICwsSTSSTPTLENDAfmkaeGTGNNFSLKLTSLTKGQKYYVRAYAKNVNG-------TGYSPAFEFTT----------------------------------------------
+>UniRef100_A0A1W9LT38	40	0.322	5.190E+00	50	110	146	188	241	784
+--------------------------------------------------DSSPGGSFTSVISGLSAG-TYHVRAFATNSAG-------TGYGEDKSFTiTSGGGAAAPTVI-----------------------------------
+>UniRef100_A0A0M0BD47	40	0.250	5.190E+00	48	99	146	164	208	903
+------------------------------------------------TDEGAGSKDYLSKMTGLSPGTTYYYRAYAINQTG-------TGYGDVKRFTT----------------------------------------------
+>UniRef100_A0A1W9XE80	40	0.340	5.190E+00	57	100	146	0	36	976
+---------------------------------------------------------MTTDITGLTPGTTYYVRAYAT-------DGTDTAYGAELNFTTE---------------------------------------------
+>UniRef100_A0A4R4E192	40	0.285	5.190E+00	51	99	146	248	289	1848
+---------------------------------------------------GTGTGAFTSALSGLAPSTTYHYRAFATNSIG-------TSYGSDLTFTT----------------------------------------------
+>UniRef100_X0U6G2	39	0.291	7.034E+00	52	99	146	1	40	281
+----------------------------------------------------TSTGLFSDNLSGLSAGTTYYFRAKATGSLTV--------YGDELNFTT----------------------------------------------
+>UniRef100_A0A4Q5WSS5	39	0.304	7.034E+00	53	98	146	197	235	327
+-----------------------------------------------------GTTTFSSDLTGLVPGTTYYYRAYARNAGT-------TGYGAVKSVT-----------------------------------------------
+>UniRef100_A0A9E6ETZ4	39	0.312	7.034E+00	52	99	146	327	367	463
+----------------------------------------------------GTTGAFTVSMTGLTAGALYYVRAYAINSVG-------ISYGNQVTFST----------------------------------------------
+>UniRef100_A0A965XQU9	39	0.290	7.034E+00	46	100	146	527	574	953
+----------------------------------------------TDNGPTSSTGVFTANITGLSSGTTYYLRAYVANTAG-------TGYGRQVRFTTE---------------------------------------------
+>UniRef100_A0A2N2W5I5	39	0.259	7.034E+00	46	99	146	619	665	961
+----------------------------------------------SKTNNGSAIATFNSTITGLQPGTKYYARAYATN-------YIGTAYGEQVSFTT----------------------------------------------
+>UniRef100_A0A936XZT1	39	0.285	7.034E+00	57	113	146	551	606	1093
+---------------------------------------------------------FSSALTGLAPTTTYYYHAYATNNGG-------TAYGAQGSFVTatpilsSSTLTGFGNVCINT--------------------------------
+>UniRef100_UPI001899D6B7	39	0.333	7.034E+00	55	99	146	751	788	1166
+-------------------------------------------------------GKFTVNISKLTPGKTYYWRAYIKDNNSYI-------YGDIKTFTT----------------------------------------------
+>UniRef100_A0A1F7JIN4	39	0.275	7.034E+00	48	103	146	835	886	1205
+------------------------------------------------NEVGSSTQvtAHSVALTNLNPGTTYYYKVLFTDEDGNLGQ------SSEYSFKTLDAP------------------------------------------
+>UniRef100_UPI00155594D6	39	0.301	7.034E+00	46	98	146	348	393	1451
+----------------------------------------------TTEGTASSTGTFTSSITGLIENQTYYVRAYATNSGG-------TSYGSQVSFT-----------------------------------------------
+>UniRef100_A0A0G1KHR5	39	0.261	7.034E+00	46	105	146	242	299	2096
+----------------------------------------------TVTSDGGATvtvxxXXXXXXXTGLTPGTLYHVRAYATNSEG-------TSYGADVTFTTLAQMTG----------------------------------------
+>UniRef100_A0A419D9W7	39	0.340	7.034E+00	56	99	146	2049	2086	2406
+--------------------------------------------------------AHSIALSGLDPGTTYYYKVLWTDEDGN------TGSSDEYSFVT----------------------------------------------
+>UniRef100_R9GUR9	39	0.275	7.034E+00	42	99	146	1854	1904	5671
+------------------------------------------GLYTHTSSDASSGSGFTSKLVGLTPSTLYYIRAYAVNGLG-------TAYGNELTFTT----------------------------------------------
+>UniRef100_A0A161LDE1	39	0.320	7.034E+00	47	99	146	2042	2087	6762
+-----------------------------------------------TAETGYFVGSFTHSMDGLKPNTTYYVKAYVINSAG-------IAYGDEVSFTT----------------------------------------------
+>UniRef100_UPI001C8B7B68	39	0.333	9.531E+00	52	99	146	485	526	747
+----------------------------------------------------GADDNFTLILEALTPGTHYYFRAYAENASG------IVSYGEVLSFTT----------------------------------------------
+>UniRef100_A0A1G3AN67	39	0.315	9.531E+00	64	101	146	482	514	768
+----------------------------------------------------------------LTHGQTYYWHVKAKDSNGVWGPW-----SGTWSFTAQG--------------------------------------------
+>UniRef100_A0A525DD55	39	0.298	9.531E+00	46	99	146	1016	1065	1188
+----------------------------------------------TTCTDEGvalASGEFTSDLSGLDPGTMYHARAYATNSQG-------TSYGADIIFTT----------------------------------------------
+>UniRef100_A0A1F8GGS0	39	0.263	9.531E+00	40	109	146	1120	1195	1324
+----------------------------------------NYGYAFSTSEQDIDPKTleHSVALTGLTPGTTYYYRTISAASPESVSEEgstsTQSQSSDEEDGESGGGGGGGGGV------------------------------------
+>UniRef100_UPI001606FFF9	39	0.319	9.531E+00	53	99	146	1876	1915	2834
+-----------------------------------------------------GTGTFNNVFAGLIPGTTYYIRAFATNSVG-------TAYGNELTFTT----------------------------------------------
+>UniRef100_UPI00126A238F	39	0.319	9.531E+00	53	99	146	1874	1913	4039
+-----------------------------------------------------GTGTFNNVFAGLIPGTTYYIRAFATNSVG-------TAYGNELTFTT----------------------------------------------
+>UniRef100_A0A1G9IPM4	39	0.283	9.531E+00	47	99	146	1750	1795	4680
+-----------------------------------------------TSHDSGAENSFRSSITKLEPVTLYHVRAYAINNQG-------TAYGNELTFTT----------------------------------------------
+>101
+MASFSVSVTATGSTTAVLNGTFYGDSYHDRARAIYVTGILGYGYYLTSNEDSGTNNTFTDSFEGLTPGETYNWKAVLCYWDTNLNQWVETSYSDSGSFTTEGGGTSGGAVYIYTDMWRAYTPYIYTDTWRPYNAEIYTDSWWESGX
+>MGV-GENOME-0300789_72	98	0.958	4.622E-20	0	144	146	0	144	146
+MASFSVSVTATGSTTAVLNGTFYGDSYHDRARAIYVTGILGYGYYLTSNEDSGANNTFTDSFDGLTPGKTYDWEAVLCYWDTNLNQWVETSYSDSGSFTTEGGGTTGGAVYIYTDMWRAYTPYIYTDTWRPYNAEIYTDSWWESG-
+>MGYP000032966247	98	0.951	6.332E-20	0	144	146	0	144	145
+MASFSVSVTAKGPTTAVLNGTFYGDSYHDRARAIYVTGILGYGYYLTSNEDSGANNTFTDSFDGLTPGETYDWEAVLCYWDTNLNQWVETSYSDSGSFTTEGGGTTGGAVYIYTDMWRAYTPYIYTDTWRPYNAEIYTDSWWESG-
+>MGYP000831787703	77	0.919	7.892E-13	0	111	146	0	110	126
+MASFSVSVTATGSTTAVLNGTFYGDSYHNRARAIYVTGILGYGYYLTSNEDSGANNTFTDSFDGLTPGKTYDWEAVLCYWDTNLNQWVETSYSDSGSFTTEGGTTG-GAVYI----------------------------------
+>uvig_581227_17	68	0.333	1.448E-09	0	144	146	0	140	141
+MATLRVYVDVTGPTTATLTASFSGGSeSYQYARALAISGIYGYTFYEESAETSGGSNTWEVNLTDLDPDTTYHWTV--ELCSWTTSGWsVVSGYTKTGSFTTEGGGSDDPTAYINNEAYT----PYIYTGSWDIYEPNWYTGAWNSG-
+>1500|m170608_070142_00123_c101206832550000001823282811021742_s1_p0/22103/ccs_5|-1751|01	66	0.293	3.697E-09	55	120	146	0	67	99
+-------------------------------------------------------GTFSSSITGLNPGTTYFVRAYATNSVG-------TSYGDELSFvtficdtslTTDYDGNIYHTVQIGSQCWMKEN-------------------------
+>MGYP000134456354	64	0.319	3.288E-08	0	144	146	0	140	141
+MATLRVYVDVTGPTTATLTASFSGGSeSYQYARALAISGIYDYTFYEESAETSGGSNTWEVELTDLDPDTTYRWTV--ELCSWTTSGWTvVSGYTKTGSFTTEGGGSDDPTAYINNEAYT----PYIYTGSWDIYEPNWYTGAWNSG-
+>PorBlaMBantryBay_2_1084458.scaffolds.fasta_scaffold490428_1	62	0.330	1.564E-07	7	106	146	12	105	192
+-------ATNVASTTARLNGTLTNPNNQPSAIYFQWGTTTAYGQSKTLSYSAYTSSTQLTNITSLSPGTTYHYRLVARD---NVNSWI---YGNDVSFTTTGGGGGG---------------------------------------
+>ABLV01.1.fsa_nt_gi|185804309|gb|ABLV01314802.1|_1	62	0.330	1.564E-07	7	106	146	112	205	221
+-------ATNVASTTARLNGTLTNPNNQPSAIYFQWGTTTAYGQSKTLSYSAYTSSTQLTNITSLSPGTTYHYRLVARD---NVNSWI---YGNDVSFTTTGGGGGG---------------------------------------
+>SRR2546425_1219827	59	0.333	1.013E-06	51	101	146	0	43	108
+---------------------------------------------------GTGTGSFTSSLTGLLPGTTYYIRAYATNAAG-------TGYGSEESFTTEA--------------------------------------------
+>MGV-GENOME-0322799_61	59	0.352	1.013E-06	0	141	146	0	150	153
+MARLSVSISSTGNTTAELYGSFSGGASdYSYQRYIEVTINGFGSFKVYSIEDSGGDNTFadldsrgnviPYSITGLSPGTTYtwsatlYYRA--------PGGWSASTYSDSGSFVTDGGGGSISNAYIYLDKWYNAVPHIYINGGWQPASGKIYIDGW----
+>16254|Ga0233405_10464255_1|+1|11	59	0.280	1.888E-06	54	110	146	0	49	113
+------------------------------------------------------TGSFASAITGLSPGKTYHVRAYATNSVG-------TAYGSDVTFSTLGNPVISGTVY-----------------------------------
+>SRR4051794_37497222	59	0.355	1.888E-06	46	104	146	0	51	135
+----------------------------------------------TKVAEAGTTGSFTSALTGLTPGTTYHIRAYAINSVG-------TSYGSDASFTTLIEPT-----------------------------------------
+>21908|scaffold_58495_c1_2|-583|01	58	0.326	2.577E-06	48	99	146	0	44	139
+------------------------------------------------TTNGTGTGNFTSSLTGLTPNTTYYVRAYATNATG-------TSYGSVASFTT----------------------------------------------
+>MGYP000961134043	58	0.294	3.517E-06	7	104	146	78	176	177
+-------ATAAGTTGATLNGHLYNRvqySGFQPQAFFEWGTTAAYGNSSaSNYTAMSGNGPFSYVLTGLSPGTTYHFRAAVSYWDGTY---ILTHYGEDKTFTTEVAAP-----------------------------------------
+>uvig_364016_37	57	0.393	4.799E-06	0	116	146	0	118	144
+MPSLYVSITSTGNTTAELSGYFTGGqSSYSYQRYIRVSIDGYGSFDVYSAEYSGGENTFTRSISGLSPGTTYswsatlYVRV--------TGGWGPTSYTNSGAFTTQGGGGGDGsisNAYIYLGSW-----------------------------
+>3512|scaffold676124_1|-3|11	57	0.270	6.549E-06	10	106	146	1	92	103
+----------ISTTSATLNGTVN-ASNQSTSVTFEYGTTVAYGQFVNgnpSNVSGNANTTVTGTISGLSQNTTYHFRVVVVN-------NSLTTYGNDMSFTTQGPADNG---------------------------------------
+>13752|Ga0209023_10257815_1|-28|01	57	0.294	6.549E-06	49	99	146	0	43	365
+-------------------------------------------------NSGSGSGSFTSNITGLTAGTTYHVRAFATNSAG-------TAYGNDISFTT----------------------------------------------
+>uvig_253837_25	57	0.393	8.935E-06	0	116	146	0	118	144
+MPSLHVSITSTGNTTAELSGYFTGGqSSYSYQRYIRVSIDGYGSFDVYSAEYSGGENTFAHSISGLSPGTTYswsatlYVRV--------TGGWGPTSYTNSGAFTTQGGGGGGGsisNAYIYLGSW-----------------------------
+>21808|Ga0210088_1174345_1|-1|11	56	0.296	1.219E-05	52	105	146	0	46	131
+----------------------------------------------------SGTGSFTSALTGLTPNTAYHVRAYATNSAG-------TSYGSNAPFTTPPDGTD----------------------------------------
+>MGYP000891488875	56	0.364	1.663E-05	0	112	146	0	113	168
+MASFSVTVTpdASDGTTAYVSGRFTGGQSSYRYSKLMYITVDGvGTFQSWSKETSGGENTFSLTLTGLTAGTTYSWHAslYVR----VTGGWDASGYTDSGTFTTASGSGGGGTTTSG---------------------------------
+>APPan5920702963_1055757.scaffolds.fasta_scaffold802681_2	56	0.304	1.663E-05	54	99	146	9	47	268
+------------------------------------------------------TGAFASNMTGLSPGTTYYVRAYATNSVG-------TEYGNEVSFTT----------------------------------------------
+>ERR1043165_6154923	55	0.377	2.268E-05	55	99	146	0	37	101
+-------------------------------------------------------GPFTATLSGLTPNTTYYVRAYATNS-------VSTVYGDELSFTT----------------------------------------------
+>MGV-GENOME-0287906_6	55	0.355	2.268E-05	0	112	146	0	113	169
+MASFSVTVTpdASDGTTAYVSGRFTGGQSSYSYSKLMYITVDGvGTFQAWSKETSGGENTFSLTLTGLTAGTTYSWHAslYVR----VTGGWDASGYTDSGTFTTASGSGGGGTTTSG---------------------------------
+>4724|Ga0209429_10812779_1|-1|11	55	0.316	3.093E-05	46	105	146	0	52	105
+----------------------------------------------SHTTDGSGTGTFISSITGCTPGTLYYVRAYATNGVG-------TSYGGEGSFTTLTTATP----------------------------------------
+>4670|scaffold_151394_c1_1|+1|11	55	0.305	3.093E-05	46	104	146	6	57	192
+----------------------------------------------TEQGAASSTGAFTSSITGLTPGTTYHVRAYATNAQG-------TSYGSDVEFTALKQPT-----------------------------------------
+>MGYP000754702069	55	0.309	4.219E-05	46	100	146	2	49	215
+----------------------------------------------TKTNDGTGTATFTSSITGLTAGTLYYLRAYATNSSG-------TAYGSQITFTTL---------------------------------------------
+>MGYP000329074362	55	0.333	4.219E-05	46	108	146	8	63	263
+----------------------------------------------TKTTDGTTSGTFTSSITGLTQGTTYYVRAYATNYLG-------TSYGPNSTFTTLTTPTISAT-------------------------------------
+>MGYP001350262875	55	0.314	4.219E-05	46	99	146	147	193	621
+----------------------------------------------TGTQAKSSAGTFSQSLTGLSPGTTYHYRAVASNSAG-------TVYGADTTFTT----------------------------------------------
+>SRR5674476_135533	54	0.301	5.752E-05	50	102	146	6	51	121
+--------------------------------------------------DGSGTGSFTTIIIGLNPGTVYYARAYATNSAG-------TSYGSDNQFTTLAG-------------------------------------------
+>SRR5450631_573502	54	0.320	5.752E-05	50	99	146	1	43	147
+--------------------------------------------------DGNGTGTFTSNIAGLTVSTTYYVRAYATNSAG-------TAYGNQLSFTT----------------------------------------------
+>MGYP000279749269	54	0.339	5.752E-05	46	98	146	0	45	172
+----------------------------------------------SKTTDGTTSGTFTSTITGLTAGTTYYVRAYATNAIG-------TSYGANQSFT-----------------------------------------------
+>MGYP000091214270	54	0.355	5.752E-05	46	104	146	2	53	298
+----------------------------------------------TKTTDGSTSGTFTSSITGLTQGTTYHVRAYATNYLG-------TSYGPNITFTTLTTPT-----------------------------------------
+>OM-RGC.v1.022853773	54	0.288	5.752E-05	46	104	146	3	54	480
+----------------------------------------------TCTTDEAGTGVFTSSITGLTPGTLYHVRAYGTNSAG-------TAYGNDLTFSTTASTT-----------------------------------------
+>MGYP001191317448	54	0.313	5.752E-05	54	104	146	3	46	488
+------------------------------------------------------TGAFTSSMTGLTPGTLYHVRAYATNMAG-------TAYGEDFTFTTLLAPT-----------------------------------------
+>RhiMetStandDraft_4_1073278.scaffolds.fasta_scaffold3919209_1	54	0.333	7.843E-05	51	104	146	7	53	188
+---------------------------------------------------GSGTGTFSESVTGLEPGRDYYVRAYAINSEG-------TSYGDTVSFTTTAKPT-----------------------------------------
+>25866|Ga0069005_12422328_1|+3|11	53	0.333	1.069E-04	52	99	146	16	56	74
+----------------------------------------------------SATGAFTSNITGLTPGTLYHVRAYATNS-------VSTAYGADVSFTT----------------------------------------------
+>SRR5665647_2090055	53	0.333	1.069E-04	54	104	146	16	59	99
+------------------------------------------------------TGVFTQTRTGLTPGTLYYYRGYATNSTG-------TAYSADDTFTTLGGPT-----------------------------------------
+>SRR4051794_8190033	53	0.354	1.069E-04	57	104	146	0	40	149
+---------------------------------------------------------YTSALTGLTPGTTYHVRAYAINSVG-------TSYGSDVSFTTLIEPT-----------------------------------------
+>X1FI29	53	0.303	1.069E-04	6	71	146	95	160	161
+------SATDVSPTSATLNGNLVDDGGEACGCGFEWGETEAYEHGATPPQNKTTGQTFSHSISGLLPGHTYH--------------------------------------------------------------------------
+>UPI00026B764D	53	0.352	1.069E-04	54	104	146	0	43	168
+------------------------------------------------------TGTFTSSMTGLTAGTKYYVRSYATNSKG-------TSYGDEKSFTTLAAPT-----------------------------------------
+>MGYP001332334056	53	0.310	1.458E-04	54	111	146	62	112	235
+------------------------------------------------------TNTFTANISNLTCNTTYHYRAYATNADG-------TSYGSDQTFTTSACGSPQRPFII----------------------------------
+>MGYP000944124360	53	0.346	1.458E-04	56	107	146	0	44	281
+--------------------------------------------------------PFTSSITGLTGGTTYYVRAYATNSAG-------TSYGNQISFTTISAVITNG--------------------------------------
+>EndMetStandDraft_4_1072995.scaffolds.fasta_scaffold4390266_1	53	0.290	1.987E-04	13	97	146	1	79	171
+-------------TTATLNGTLTSDRGFTASCYFEYGLTIGYGSDTSASPTTCSEGdSFSAVITGLTPGGTYHYRAIAVSFLG-------TVYGDDESF------------------------------------------------
+>13279|scaffold728083_1|+1|11	53	0.312	1.987E-04	57	104	146	42	82	206
+---------------------------------------------------------FSYSISGLSPGTLYHYRAFANNSDG-------TGYGDDVTFTTIVPPP-----------------------------------------
+>MGYP001477422311	53	0.306	1.987E-04	5	78	146	198	272	274
+-----LSATSITNSTAILGGNITGfGGGNVSQYGIQYGNTTSYGSWVNSTELKTAVFSFTNSTTGLTPGELYYYRAFAND-------------------------------------------------------------------
+>SRR6266403_1221286	52	0.307	2.708E-04	52	103	146	35	79	144
+----------------------------------------------------TNAQTFGAALAGLTPGTTYHFRAVATNSGG-------TAYGSDQTFTTLPRP------------------------------------------
+>AP17_2_1055511.scaffolds.fasta_scaffold365605_2	52	0.333	2.708E-04	46	108	146	1	56	410
+----------------------------------------------TKTTDGTTSGTFTSSITGLTQGATYHVRAYATNYLG-------TSYGPDITFTTITTPTISST-------------------------------------
+>GraSoiStandDraft_11_1057310.scaffolds.fasta_scaffold3653207_1	52	0.338	3.690E-04	46	104	146	0	51	206
+----------------------------------------------TKTTDGATSGTFTSSITGLTQGATYHVRAYATNYLG-------TTYGPDITFTTLTLPT-----------------------------------------
+>MGYP001229524067	52	0.296	3.690E-04	46	99	146	374	420	1292
+----------------------------------------------TGTQTKGSTGTFSQSITGLSPGTAYHYRAVASNSAG-------TAYGADATFMT----------------------------------------------
+>SRR3954468_22692571	51	0.290	5.028E-04	51	112	146	3	57	129
+---------------------------------------------------GTGETPASATITGLRPGETYHYRVVATNSAG-------TTYGNDKAFTTTRWGACGQAVYAG---------------------------------
+>24120|scaffold1208019_1|+3|11	51	0.305	6.850E-04	51	109	146	7	62	145
+---------------------------------------------------GAKAGQYTYTVSQLTPGKTYYYQAYARN---VINGVTKTSYGAIKSFTTQGAVVAPPTV------------------------------------
+>MGYP000952910133	51	0.298	6.850E-04	43	99	146	4	53	167
+-------------------------------------------YGSSSTVNSSQVTSHSVTLSGLTANTTYHFRARSANAAG-------TAYSDDGTFTT----------------------------------------------
+>AP82_1055514.scaffolds.fasta_scaffold1597765_1	51	0.304	6.850E-04	57	102	146	140	178	338
+---------------------------------------------------------YNGELIGLTPNTTYYVRAYATNSVG-------TAYGNELSFTTQNG-------------------------------------------
+>14857|scaffold43034_2|+379|01	51	0.304	6.850E-04	57	102	146	592	630	826
+---------------------------------------------------------YNGELIGLTPNTTYYVRAYATNSVG-------TAYGNELSFTTQNG-------------------------------------------
+>1166|scaffold_1570570_c1_1|-2|11	50	0.288	1.271E-03	51	102	146	10	54	124
+---------------------------------------------------GATTQDETATLTGLTPGTVYHYRVAATNATG-------TTYGQDQSFTTPAG-------------------------------------------
+>MGYP000204118653	50	0.314	1.271E-03	0	104	146	0	102	284
+MA-FSASFSSITETSARFRASFTGGDSGFSYYRYVRLDIDRDTYEIRSDSVGGASSSFSETIRGLDPGTTYDWEAQLGYEDASGSITWLSIY-DSGSFTTDSTAP-----------------------------------------
+>10822|scaffold03683_1|+1|10	50	0.326	1.271E-03	54	105	146	0	44	1486
+------------------------------------------------------TGTFTHSRTSLTPGTTYYYRGYATNSTG-------TGYSADGTFTTTACAVG----------------------------------------
+>24507|Ga0214228_1131804_1|-2|11	50	0.333	1.731E-03	61	99	146	13	44	87
+-------------------------------------------------------------MTGLTPNTTYHVRAYATNSAG-------TSYGSDVMFTT----------------------------------------------
+>MGYP001074525095	50	0.314	1.731E-03	63	116	146	49	97	128
+---------------------------------------------------------------NLSPGTTYYWRVRYQDSHEAWSEW-----SEESSFTTAAQPAAGGTNRINTASW-----------------------------
+>SRR5260370_662390	50	0.288	1.731E-03	51	102	146	8	52	160
+---------------------------------------------------GTSAVSETSTITGLTPSTTYHFRIEATNSAG-------TSYGSDGTFTTSSG-------------------------------------------
+>14900|Ga0209597_1018932_4|-1570|01	50	0.347	1.731E-03	56	101	146	3	42	744
+--------------------------------------------------------PFTSSISGLAPNTTYYVRAYATAWNG------QTYYGNQVSFTTPA--------------------------------------------
+>MGYP000890528474	50	0.311	1.731E-03	55	99	146	876	913	1731
+-------------------------------------------------------GSFSYNITGLLPNTTYYLRAYIIDITG-------TTYGDEVSFTT----------------------------------------------
+>MGYP001085028824	49	0.300	2.357E-03	55	104	146	0	42	116
+-------------------------------------------------------GQFTVGITGLAPGVVYHYRAYAINSAG-------TSYSSDDAFTTLAVAP-----------------------------------------
+>SRR6266487_3298309	49	0.320	2.357E-03	52	103	146	2	54	142
+----------------------------------------------------TSGNNFSAQLAGLTPGTLYYFRAYAHNSSSaDLGAGPGWGFGDLGSFTTTGLP------------------------------------------
+>23827|scaffold687659_1|+3|11	49	0.320	2.357E-03	52	104	146	10	54	242
+----------------------------------------------------GSAGAFSDNISGLSSGTTYYFRAKASGSA--------TVYGDELSFTTENTPP-----------------------------------------
+>SRR4030042_2497357	49	0.348	2.357E-03	56	98	146	25	60	281
+--------------------------------------------------------SFTKSLSGLTPGTKYYYRAKARNSAG----W---NYGSELSFT-----------------------------------------------
+>MGYP000371140006	49	0.365	2.357E-03	50	101	146	1	45	503
+--------------------------------------------------DGTTSGTFTSSITGLTAGITYYVRAYATNAIG-------TSYGELESFITTA--------------------------------------------
+>SRR5438552_13646615	49	0.297	3.209E-03	57	103	146	28	67	138
+---------------------------------------------------------FAVTIAGLNPGATYHFRAVAINSGG-------TAYGADQTFTTLPRP------------------------------------------
+>4977|scaffold205438_1|-1|11	49	0.321	3.209E-03	44	99	146	127	174	337
+--------------------------------------------NSTAVESKPDTGAFSASLTGLSPGTTYYYRAVAT--------GDGTVYGEPKSFTT----------------------------------------------
+>uvig_429489_54	49	0.330	3.209E-03	0	112	146	0	116	377
+MATFTVEITpdSINGTIAHATGKFSGGSSSYKgQRRMDVTVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDRTGSFTTKSGAAAAHKTIIN---------------------------------
+>MGYP000979143949	49	0.321	3.209E-03	44	99	146	210	257	426
+--------------------------------------------NSTAVESKPDTGAFSASLTGLSPGTTYYYRAVAT--------GDGTVYGEPKSFTT----------------------------------------------
+>SRR5258705_10201263	49	0.277	4.369E-03	54	107	146	3	49	112
+------------------------------------------------------PSTVSRTIAGLTPGTTYHYRCVASNSSG-------TVFGNDMTFTTAGGQATSP--------------------------------------
+>MGYP000923585790	49	0.337	4.369E-03	42	121	146	45	121	157
+------------------------------------------TFEFDSAETGGGTSTFSGYITGLSPGTEYEW---VCNLYYWNGDWTVSDYSDEGTATTYSGGSGGGNVYINTGTASRPNW------------------------
+>MGYP001017148234	49	0.326	4.369E-03	55	103	146	69	110	404
+-------------------------------------------------------GNFTSVLTGLTPSTVYYYHAYATNNGG-------TSYGTQGTFTTATPG------------------------------------------
+>SRR6476660_1459132	49	0.301	4.369E-03	48	100	146	1	46	488
+------------------------------------------------VGSGSEGIKVSQNLEGLTPGTTYHFRVVATNKEG-------TSYGKDGEFTTL---------------------------------------------
+>SRR5690606_39250390	48	0.295	5.946E-03	57	100	146	0	36	105
+---------------------------------------------------------FFESISGLNPNQKYYVRAFATNSAG-------TGYGNEVSFTTL---------------------------------------------
+>SRR4051794_24040162	48	0.297	5.946E-03	61	107	146	11	50	126
+-------------------------------------------------------------LTGLAPATTYHVRARATNVDG-------TTVSPDVTFTTPAGPPGAG--------------------------------------
+>ERR1035437_7349724	48	0.294	5.946E-03	54	104	146	33	76	167
+------------------------------------------------------TGVFTLNLSSLTPNTTYYYRGYATNGTG-------TRYSPDGTFSTSTSGT-----------------------------------------
+>A0A1W9XE80	48	0.312	5.946E-03	58	105	146	1	41	976
+----------------------------------------------------------TTDITGLTPGTTYYVRAYATDG-------TDTAYGAELNFTTESAVAP----------------------------------------
+>MGYP000068703031	48	0.293	8.093E-03	0	74	146	0	73	107
+MA-FSASFSSITETSARFRASFTGGDSGFSYYRYVRLDIDRDTYEIRSDSVGGASSSFSETIRGLDPGTTYDWEA-----------------------------------------------------------------------
+>SRR5882724_2441178	48	0.358	8.093E-03	57	109	146	1	46	114
+---------------------------------------------------------FSQNISGLTPGTTYHYQAFATNA-------TATGTSTDASFTTTGGAAHTGAI------------------------------------
+>11676|Ga0302216_1368522_1|-1|11	48	0.346	8.093E-03	57	108	146	0	44	116
+---------------------------------------------------------FTAQITGLTAGTTYHARAFATNTQG-------TSYGTDVSFTTTSTMTEPGN-------------------------------------
+>SRR3990172_5363438	48	0.311	8.093E-03	54	98	146	0	37	563
+------------------------------------------------------TGAFTSSITGLAPGTLYHVRAYAWNSAG-------ISYGDDVAFT-----------------------------------------------
+>UniRef100_A0A0G1DTP6	48	0.325	8.093E-03	62	101	146	0	32	1632
+--------------------------------------------------------------TGLTPGTLYHVRAYATNSEG-------TSYGADVTFTTLA--------------------------------------------
+>SRR3989442_13093708	48	0.320	1.101E-02	51	103	146	29	74	124
+---------------------------------------------------GAANNTFAAAVAGLAPGTTYYFRAVASNSGGIV-------YGTNQSFTTFPRP------------------------------------------
+>MGYP001081497143	48	0.301	1.101E-02	0	144	146	0	137	138
+MGTLRVSIEATGTTTALLTASFTGGdPSYQYSRALKISGIHDYDEYAESEETSGGNNTWSVELVDLEPNTRYRWTVDLCSWSGSW--TVVSGYTKTGSFTTDA--DDNPTAYINNEPYT----PYIYTGSWDIYIPYWDTNGWNSG-
+>SRR5438034_302300	48	0.301	1.101E-02	55	107	146	74	119	140
+-------------------------------------------------------GTTKATLAPLVPGTTYHYRAAASNSDG-------TTYGPDKTFTTLGSQPPGG--------------------------------------
+>13269|scaffold55583_3|+2317|00	48	0.326	1.101E-02	54	102	146	10	51	364
+------------------------------------------------------TGNFNASIVGLTPSTRYYVRAYGTNSFG-------TGYSETFSFTTQGP-------------------------------------------
+>SRR6187399_213550	48	0.307	1.101E-02	51	102	146	5	51	369
+---------------------------------------------------GSPFNSTTAIITGLSPNTTYEWRVRACCGYNNYSAWTY-----PVTFTTTGG-------------------------------------------
+>SRR6266704_2487693	47	0.322	1.498E-02	51	109	146	13	64	99
+---------------------------------------------------SFGTGAFTGNLTGLTVGTTYHYQAFATNVTG-------TGLSSDATFTTTGGAAHTGQV------------------------------------
+>uvig_402416_8	47	0.301	1.498E-02	0	144	146	0	137	138
+MGTLRVSIEATGTTTALLTASFTGGdSSYQYSRALKISGIHDYDEYAESEETSGGSNTWSVELVDLEPNTRYRWTVDLCSWSGSW--TVVSGYTKTGSFTTDA--DDNPTSYINNEPYT----PYIYTGSWDIYIPYWDTNGWNSG-
+>APWor3302395385_1045231.scaffolds.fasta_scaffold225682_1	47	0.311	1.498E-02	57	101	146	0	37	162
+---------------------------------------------------------FTSNLTGLSTNTTYYARAYATYSAG-------TVYGNEISFTTDP--------------------------------------------
+>MGYP000135248316	47	0.340	1.498E-02	55	104	146	1	43	338
+-------------------------------------------------------GTFTSTITGLTQGATYYVRSFAKNVQG-------TSYGAETSFTTQTTPT-----------------------------------------
+>SRR5687768_11007603	47	0.357	1.498E-02	60	101	146	666	702	876
+------------------------------------------------------------TITGLTPGTTYEWRVRANCANGTSSNW-----SSSIVFTTDG--------------------------------------------
+>ERR1035437_7990336	47	0.355	2.038E-02	54	98	146	1	38	114
+------------------------------------------------------TGTFSTSMTGLTYGQTYYVRAYATNFQG-------TSYGNQLSFT-----------------------------------------------
+>26246|scaffold_481781_c1_1|+1|11	47	0.317	2.038E-02	60	99	146	1	38	384
+------------------------------------------------------------NLSGLNPGTTYYWQVRANNSSGTTYaDGSSTAY---WSFTT----------------------------------------------
+>11565|Ga0302162_11077084_1|-3|11	46	0.327	2.772E-02	46	100	146	0	47	94
+----------------------------------------------TKIISAGTTGSFISSLVGLNPSTVYHARAYAINS-------VNTSYGNDISFTTL---------------------------------------------
+>SRR3989304_2025713	46	0.341	2.772E-02	58	98	146	0	33	102
+----------------------------------------------------------SFNIEGLTPGQTYYFRAFATNSLG-------TVYGEWLSFT-----------------------------------------------
+>SRR5438445_156554	46	0.333	2.772E-02	56	103	146	52	92	160
+--------------------------------------------------------TFAASIGGLTPGTTYHFRAVGTNSGG-------TVFGADQAFTTLSLP------------------------------------------
+>SRR5215212_6191197	46	0.260	2.772E-02	61	106	146	18	56	227
+-------------------------------------------------------------VTGLAPNTTYHYRVAATNTDG-------STYGDDMTFTTPAAGAPP---------------------------------------
+>SRR3989344_1795782	46	0.270	2.772E-02	58	105	146	0	40	284
+----------------------------------------------------------TQPVTGLSPGTFYYYRGYATNSTG-------TGYSADGTFTTTASASG----------------------------------------
+>SRR5262245_54298826	46	0.333	2.772E-02	7	76	146	430	500	501
+-------ATSISSTNATLNGTVNPNWGATTAF-FRYGLTTNYGSYSTTNTLPATNVALSVSklISSLTPGTTYHFQLVA---------------------------------------------------------------------
+>SRR5450759_5315506	46	0.320	3.770E-02	55	104	146	4	46	106
+-------------------------------------------------------GAFTSTVAGLTPNTGYSYKAYATNSKG-------TSYGSVQTFTTYNTPT-----------------------------------------
+>SRR3989304_3065741	46	0.283	3.770E-02	46	98	146	1	46	127
+----------------------------------------------TTETGTFSPGAYTATIGGLTPGQLYYFRAYATNTDG-------TGYGGWESFT-----------------------------------------------
+>7268|scaffold_462418_c1_1|-3|11	46	0.312	3.770E-02	52	99	146	0	40	140
+----------------------------------------------------SATGSFSSDMTDLVPNTTYYVKAYVTNAG-------ETFYGDQVSFTT----------------------------------------------
+>LakMenE18May11ns_1017448.scaffolds.fasta_scaffold9040910_1	46	0.311	3.770E-02	56	100	146	1	39	169
+--------------------------------------------------------PFTSSISGLAPNTIYYVRAFASDYNG------QTYYGNELSFTTP---------------------------------------------
+>SRR5829696_3052968	46	0.325	3.770E-02	61	103	146	23	58	180
+-------------------------------------------------------------LSNLEPGTTYHFRAVAINFGG-------TSYGPDRTFTTPGPP------------------------------------------
+>KBSMisStandDraft_5_1062788.scaffolds.fasta_scaffold980464_1	46	0.346	3.770E-02	56	104	146	0	41	181
+--------------------------------------------------------TFTSTLTGLTQGATYYVRSFATNVQG-------TSYGAETSFTTQTTPT-----------------------------------------
+>22217|Ga0137382_11021097_1|-1|11	46	0.279	3.770E-02	37	79	146	25	67	197
+-------------------------------------TSTNYGYANSTPEDTASTTSHSVTITGLNPGTTYYFRPVSHGS------------------------------------------------------------------
+>MGYP000175565741	46	0.333	3.770E-02	51	104	146	181	227	342
+---------------------------------------------------SGPTGVFTKSLTGLTPSTTYSYVAYVTNSSG-------TTYSPVATFTTNSAAP-----------------------------------------
+>AAUQ01.1.fsa_nt_gi|212495118|gb|AAUQ01104239.1|_1	46	0.311	3.770E-02	56	100	146	1	39	554
+--------------------------------------------------------PFTSSISGLAPNTIYYVRAFASDYNG------QTYYGNELSFTTP---------------------------------------------
+>1946|scaffold_498006_c1_1|-1|11	46	0.231	5.126E-02	58	118	146	1	62	95
+----------------------------------------------------------SQPLTGLQPATTYHYRITATNADG-------TAYGKGATFTTKAnfaflssfNATGAGATQLLSPSWTA---------------------------
+>SRR3954453_7640282	46	0.361	5.126E-02	54	100	146	5	50	101
+------------------------------------------------------PGVATHTLTGLTPGTTYHYRLVVQD-TGNIASGGPPSYSADGTFTTP---------------------------------------------
+>SRR5690606_9588625	46	0.280	5.126E-02	36	85	146	6	55	107
+------------------------------------SSPPNYGYAFSTTEDSNKVTSHSVTVTGLTPGTTYYFRTVSHGSPESVSG------------------------------------------------------------
+>UPI0004530ED1	46	0.325	5.126E-02	62	104	146	0	35	241
+--------------------------------------------------------------TGLTAGTTYYVRAYATNSN-------STDYGTQVSFTTQTPPT-----------------------------------------
+>SRR3982751_5425361	46	0.296	5.126E-02	57	110	146	21	67	339
+---------------------------------------------------------FSRTIPGLAPGTTYHFRIVAQNS-------VDTSFGADRTFTTVAAGAVPKRSY-----------------------------------
+>25886|scaffold2342820_1|+2|11	45	0.326	6.968E-02	51	99	146	0	41	108
+---------------------------------------------------GPGQESFTSSVNGLLEGTTYFIRAYATNSEG-------TGYGDAISFTT----------------------------------------------
+>SRR5690348_10369815	45	0.309	6.968E-02	58	99	146	6	40	109
+----------------------------------------------------------SLDLTGLQPGTTYHYRIVAANVDG-------TTYGADQTFTT----------------------------------------------
+>GraSoiStandDraft_58_1057296.scaffolds.fasta_scaffold5998300_1	45	0.324	6.968E-02	63	99	146	0	29	200
+---------------------------------------------------------------GLLPGTIYHVRAYATNSAG-------TAYGDDLTFTT----------------------------------------------
+>APPan5920702752_1055751.scaffolds.fasta_scaffold324235_1	45	0.354	6.968E-02	57	104	146	0	44	202
+---------------------------------------------------------FSKALTGLNPGTTYYYKAFAIYNDG---STDVTIVGSVLSFTTPAVPT-----------------------------------------
+>ETNmetMinimDraft_16_1059900.scaffolds.fasta_scaffold404871_1	45	0.285	6.968E-02	46	101	146	0	48	396
+----------------------------------------------STTEGVGAEGAFTSGMTGLTVSSTYYYRAYATNSEG-------TSYGAAQSFETLA--------------------------------------------
+>MGYP000861603520	45	0.270	6.968E-02	52	99	146	363	403	725
+----------------------------------------------------SASGAFSIDVSGLVCGATYHYRAYVTNQSG-------TGYGSDQSFTT----------------------------------------------
+>SRR4030042_4486348	45	0.291	9.472E-02	52	99	146	4	44	105
+----------------------------------------------------TNTAAFSATISGLTAGTTYYFRAKA-------AGGSETKYGSQATFTT----------------------------------------------
+>ERR1700710_2688939	45	0.357	9.472E-02	61	102	146	5	39	108
+-------------------------------------------------------------LAGLSPGTTYYYRVVATNASG-------TTFGTVGSFTTSGG-------------------------------------------
+>SRR3954468_5594562	45	0.295	9.472E-02	60	103	146	24	60	108
+------------------------------------------------------------PLEGLAPGTTYHFRVVATSGKG-------TTYGEDRAFTTPALP------------------------------------------
+>22688|scaffold_765213_c1_1|+1|11	45	0.362	9.472E-02	42	99	146	7	57	111
+------------------------------------------GAGVTNLTSAGTTGAFSLSISGLNPDTVYAYKAYATNSAG-------TSYSASGTFTT----------------------------------------------
+>SRR5689334_10355501	45	0.300	9.472E-02	54	103	146	3	45	162
+------------------------------------------------------TAAVSDAISGLTPGTVYHCRVVATNADG-------TTNGGDQSFTTPGPP------------------------------------------
+>SRR5262245_43661398	45	0.261	9.472E-02	58	99	146	1	35	185
+----------------------------------------------------------STDLNGLTPSTTYHYRVVATNVAG-------TTTGSDQTFTT----------------------------------------------
+>uvig_119197_22	45	0.322	9.472E-02	0	112	146	0	116	195
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0280213_2	45	0.322	9.472E-02	0	112	146	0	116	196
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0300003_29	45	0.322	9.472E-02	0	112	146	0	116	245
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGYP000480000973	45	0.322	9.472E-02	0	112	146	0	116	252
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>uvig_13651_34	45	0.322	9.472E-02	0	112	146	0	116	259
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0235350_6	45	0.322	9.472E-02	0	112	146	0	116	260
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0214856_38	45	0.322	9.472E-02	0	112	146	0	116	260
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>APHig6443717497_1056834.scaffolds.fasta_scaffold709505_1	45	0.309	9.472E-02	57	98	146	1	35	416
+---------------------------------------------------------YSSAVAGLTPGTTYFIRAYATNTAG-------TFYGNEVSFT-----------------------------------------------
+>MGYP001436929996	45	0.346	9.472E-02	62	110	146	0	41	572
+--------------------------------------------------------------TGLTPGETYYVRAYAINSFG-------TSYGNEVSFSALCFTSSVSGVY-----------------------------------
+>5147|scaffold413017_1|+3|10	44	0.320	1.287E-01	52	104	146	0	45	134
+----------------------------------------------------GTVTPFISSITGLTQGQTYNVRAYATNSEG-------TGYGNNITFFTLCGSP-----------------------------------------
+>MGYP000149453856	44	0.315	1.287E-01	0	107	146	0	107	161
+MASFYCTLSPVDGDGTQLNvyAKFTGGSDDYTfKRLIDVRITGVGTFEFNSTAVGGGESTFVGTITGLSPGTTYEW---VCNLYYWGGDWIVSDYSDEGTATTYSGGGGGG--------------------------------------
+>SRR4051794_18983038	44	0.294	1.287E-01	54	104	146	17	60	211
+------------------------------------------------------PTAYSEDLEGLQPGTTYYFRAVAANASGEV-------HSEIGSFSTQSGPP-----------------------------------------
+>uvig_326903_3	44	0.318	1.287E-01	0	103	146	0	104	240
+MATLSVTITpdSRDGTKAYLTGEFTGGSeDYDYARRLQVTILGATTYTINSKQTSGGYNTWALDITGLEPGVTYawsaemYYR--------TTGGWANSGYRDNGTFTTAPPP------------------------------------------
+>MGV-GENOME-0151504_21	44	0.344	1.287E-01	0	113	146	0	117	252
+MATFTVEITPdySNGTIAHAVGKFSGGSSSYKgQRRMDVTVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGSW-VTAGTQYDKSGSFTTKSGAAAHKTLVNGT--------------------------------
+>MGYP001375984416	44	0.351	1.287E-01	61	97	146	1	30	339
+-------------------------------------------------------------LTGLTPGETYYVRAYAVNSAG-------TSYGGEVNF------------------------------------------------
+>MGYP000966400525	44	0.320	1.287E-01	55	107	146	466	513	541
+-------------------------------------------------------TSFAVPPGGLAPGTRYYWRVRFADSGEVLSEW-----SEIWSFTTGGSSGGGG--------------------------------------
+>4897|Ga0209722_1001604_3|-2250|00	44	0.320	1.287E-01	55	107	146	466	513	541
+-------------------------------------------------------TSFAVPPGGLAPGTRYYWRVRFADSGEVLSEW-----SEIWSFTTGGSSGGGG--------------------------------------
+>MGV-GENOME-0291820_12	44	0.381	1.287E-01	0	104	146	0	108	592
+MATFTVEITPdySNGTIAHAVGKFSGGSSSYKgQRRMDVTISGVRTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGNW-VTAGTQYDKSGSFTTANSGT-----------------------------------------
+>MGYP000418045242	44	0.381	1.287E-01	0	104	146	0	108	613
+MATFTVEITPdySNGTIAHAVGKFSGGSSSYKgQRRMDVTISGVRTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGNW-VTAGTQYDKSGSFTTANSGT-----------------------------------------
+>GraSoiStandDraft_42_1057292.scaffolds.fasta_scaffold166886_1	44	0.307	1.287E-01	54	105	146	434	477	886
+------------------------------------------------------TGDFSANLTGLVPGSTYHFRAVAM--------GDGTSYGDDKTFDTPSGDPP----------------------------------------
+>SRR5947209_3295102	44	0.317	1.749E-01	61	101	146	8	41	107
+-------------------------------------------------------------ISGLTPGTTYHYRLVASNSAG-------TSVGKDSHFTTLP--------------------------------------------
+>SRR4051795_11423261	44	0.304	1.749E-01	58	103	146	3	41	107
+----------------------------------------------------------TASLTGLHPGTTYHYRCVASNSAG-------TSRGADATFATRGAP------------------------------------------
+>SRR4051795_3439017	44	0.304	1.749E-01	61	106	146	1	39	120
+-------------------------------------------------------------LSGLAPATTYHYRVVAVNGTG-------TSTGDDQTFTTSAGAAPG---------------------------------------
+>SRR5262249_56747102	44	0.350	1.749E-01	50	89	146	22	61	144
+--------------------------------------------------DSFTPQSASGSATGLTPGTTYHFRVVATNPDGTVDGTDQT--------------------------------------------------------
+>SRR4051812_36758775	44	0.319	1.749E-01	61	107	146	6	45	144
+-------------------------------------------------------------LNGLAPSTTYHYRLVATNGDG-------TALGGDQSFTTPSTGGGGG--------------------------------------
+>SRR5688572_26569238	44	0.294	1.749E-01	58	108	146	16	59	158
+----------------------------------------------------------TVEVTGLEPGSTYHYRVVATNASG-------TARSADAMFTTASAGPTVGP-------------------------------------
+>uvig_596032_9	44	0.315	1.749E-01	0	107	146	0	107	161
+MASFYCILSPVDGDGTQLNvyAKFTGGADDYTfKRLIDVRITGVGTFEFNSTAVGGGESTFVGTITGLTPGTTYEW---VCNLYYWGGDWIVSDYSDEGTATTYSGGGGGG--------------------------------------
+>ERR1043165_552694	44	0.269	1.749E-01	55	102	146	10	55	164
+-------------------------------------------------------GTFSSTeiipLTSLQPSTTYYFHVRNNCGGGNYSAWTTT------SFTTQPG-------------------------------------------
+>SRR5579875_1151264	44	0.280	1.749E-01	48	104	146	2	51	180
+------------------------------------------------PAGDGGQQTVSRALTGLTPGTVYHYRIVAVNDNG-------TTTSDDGTFQTGPAPT-----------------------------------------
+>13953|Ga0207665_11074588_1|+3|11	44	0.274	1.749E-01	46	107	146	6	60	213
+----------------------------------------------TKTTDGTNTGAFTSSINSLTPNTKYFYRAYVTTS-------VTTSYGAESNFTSLSNAPVIG--------------------------------------
+>SRR5688500_9299786	44	0.325	1.749E-01	60	99	146	173	207	432
+------------------------------------------------------------TINGLNPGTTYEWRIRANCNNGGESYW-----SSPVSFTT----------------------------------------------
+>SRR5918911_4279158	44	0.339	2.376E-01	52	104	146	31	76	100
+----------------------------------------------------GGTGVFTASVSGLVAGTTYSFAAYATNNAG-------TGYSSVGTFTTVTDPT-----------------------------------------
+>SRR3954471_15282142	44	0.347	2.376E-01	61	106	146	0	39	100
+-------------------------------------------------------------LTGLTPGTTYHYRVKSRDAAGNL------RTSADFSFTTATVGLPG---------------------------------------
+>SRR5580698_4922552	44	0.277	2.376E-01	51	104	146	5	51	102
+---------------------------------------------------SAGPEGVSTTLQYLVPGTTYHYRLAATNEDG-------TTYGADQSFTTPGVAT-----------------------------------------
+>MGYP001410921938	44	0.295	2.376E-01	55	98	146	7	43	112
+-------------------------------------------------------NDFTASISGLEPSKTYYYRAYAINEKG-------IGYGETKEFT-----------------------------------------------
+>SRR5690606_16310336	44	0.327	2.376E-01	52	109	146	15	65	115
+----------------------------------------------------GTTGVFTVNATGLSLGTDYSFKAYATNANG-------TGYSSVGTFTTLSDITPPTVV------------------------------------
+>SRR5690606_27462917	44	0.326	2.376E-01	51	99	146	45	86	127
+---------------------------------------------------SFEDGAYTKSLTGLSDGTTYFYRAYVQNSVG-------YTYSDERSFTT----------------------------------------------
+>ERR1700722_8628101	44	0.317	2.376E-01	63	103	146	0	34	146
+---------------------------------------------------------------GLQPSTTYHFRAVSTNSLG------LTGYSSDATFTTSAVP------------------------------------------
+>10179|Ga0257077_10008656_14|-19470|00	44	0.288	2.376E-01	55	99	146	30	67	171
+-------------------------------------------------------NSFSVSISGLTINTTYYTRVYVIDENG-------TYYGNEKTFTT----------------------------------------------
+>APCry1669190646_1035306.scaffolds.fasta_scaffold494252_1	44	0.307	2.376E-01	61	99	146	5	36	187
+-------------------------------------------------------------IKGLTPSTLYYVRAFASNSEG-------TAYGETVSFTT----------------------------------------------
+>SRR5213082_3579208	44	0.279	2.376E-01	58	100	146	2	37	233
+----------------------------------------------------------TANITGLSPSTVYHFRLVGTNSHG-------TSYGSDKTFTTP---------------------------------------------
+>SRR5213082_2550761	44	0.279	2.376E-01	58	100	146	2	37	236
+----------------------------------------------------------TANITGLSPSTVYHFRLVGTNSHG-------TSYGSDKTFTTP---------------------------------------------
+>MGYP000240889310	44	0.318	2.376E-01	0	103	146	0	104	240
+MATLSVTITpdSRDGTKAYLTGEFTGGSeDYDYARRLQVTILGATTYTIDSKQTSGGYNTWALDITGLEPGVTYawsaemYYR--------TTGGWANSGYRDNGTFTTAPPP------------------------------------------
+>MGYP001481526438	44	0.318	2.376E-01	64	107	146	9	47	259
+----------------------------------------------------------------LNPGEMYYWRVRARNEDGVWGDW-----GPVWSFVPEGPGVPLG--------------------------------------
+>7459|Ga0209427_12860573_1|-2|11	43	0.295	3.227E-01	39	99	146	0	52	93
+---------------------------------------PNYGYTWSTPEDGAKTTLHTVTITGLTPGTSYYWR--------PISQSSPEKLGDESSFST----------------------------------------------
+>uvig_470767_3	43	0.342	3.227E-01	42	114	146	45	113	141
+------------------------------------------TFEFTSAETGGGTSTFSGYITGLSPGTEYEW---VCNLYYWNGDWTVSDYSDEGTATTYSDSSSS-AVYINNQ-------------------------------
+>uvig_298558_15	43	0.306	3.227E-01	0	107	146	0	107	161
+MASFYCTLSPVDGDGTQLSvyAKFTGGSDDYTfKRLIDVRITGVGTFEFNSTAVGGGESTFVGTITGLSPGTTYEW---VCNLYYWGGDWIVSDYSDEGTATTYSGGGGGG--------------------------------------
+>GraSoiStandDraft_56_1057294.scaffolds.fasta_scaffold321367_2	43	0.325	3.227E-01	58	100	146	0	35	175
+----------------------------------------------------------TSSISGLAPNTTYYVRAFAT-------YNSVTYYGNQVSFTTP---------------------------------------------
+>SoimicMinimDraft_3_1059731.scaffolds.fasta_scaffold89503_1	43	0.333	3.227E-01	58	106	146	14	59	175
+----------------------------------------------------------TINISGLTPGTTYYWRYY-----GNLGTncNQTIVYSPTQSFTTLPASIPP---------------------------------------
+>uvig_489654_20	43	0.322	3.227E-01	0	112	146	0	116	259
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKNTSGGW-VTAGSQYDKSGSFTTKSKTLTLPKTLVN---------------------------------
+>13005|scaffold1024887_1|+2|11	43	0.318	3.227E-01	60	103	146	7	43	272
+------------------------------------------------------------TLSGLTPGTTYHARVVAHSARG-------TAYGRDVTFTTDAAG------------------------------------------
+>SRR3954462_12252700	43	0.333	3.227E-01	58	105	146	21	61	391
+----------------------------------------------------------TASLAGLAPGTTYHVRAVASNATG-------TTYGPDHAFTTTLPGAP----------------------------------------
+>MGYP001160734390	43	0.309	3.227E-01	64	105	146	134	170	397
+----------------------------------------------------------------LNPGTTYYWRVRAMDSHGVWGPW-----SRRWSFRCEGPGVP----------------------------------------
+>14423|Ga0335081_10001552_13|+13464|00	43	0.320	3.227E-01	58	107	146	863	906	913
+----------------------------------------------------------TVTITGLTPGTTYHWRPLVVDSNGNAAAY------ADQTFTTASGSGPGG--------------------------------------
+>SRR5262245_12133225	43	0.346	3.227E-01	64	89	146	686	711	963
+----------------------------------------------------------------LTPGQTYYWRVRAKDAQGVWGPWSAT--------------------------------------------------------
+>18083|scaffold00374_2|-474|00	43	0.346	3.227E-01	64	89	146	702	727	979
+----------------------------------------------------------------LTPGQTYYWRVRAKDAQGVWGPWSAT--------------------------------------------------------
+>3300009566.a:Ga0130025_1087991_21	43	0.289	3.227E-01	62	99	146	878	909	1048
+--------------------------------------------------------------SGLTPNTTYYYRVKAYNAAGN------SDYSNEANATT----------------------------------------------
+>MGYP001353625843	43	0.294	3.227E-01	54	104	146	6796	6839	6888
+------------------------------------------------------TGAFTHNLTGLTAGKLYHYRFKATNNGG-------SGYSDTNSFVTIGTPT-----------------------------------------
+>SRR5438105_7305948	43	0.291	4.382E-01	62	109	146	0	41	100
+--------------------------------------------------------------SGLSPGTTYHFRVRSTDASGN------SATSADGVFTTGATGTTPPVI------------------------------------
+>2311|scaffold2686663_1|-2|11	43	0.280	4.382E-01	51	100	146	8	50	109
+---------------------------------------------------GTTTGFYSASLTGMSAGVTYHVRAYAINS-------INTSYGDDKVFTTP---------------------------------------------
+>SRR5699024_1194761	43	0.368	4.382E-01	63	100	146	0	30	118
+---------------------------------------------------------------GLTPNTTYYVKAYVVNGVG-------TSYGEEMSFRTP---------------------------------------------
+>23823|Ga0209976_11164435_1|-3|11	43	0.305	4.382E-01	52	110	146	8	58	131
+----------------------------------------------------TGTGPFTTNVSGLTSETIYHLRAKA--------VGDGTAYGSDVAFTTDQGGSLSGAVY-----------------------------------
+>MGYP000044790803	43	0.342	4.382E-01	42	114	146	45	113	141
+------------------------------------------TFEFTSAETGGGTSTFSGYITGLSPGTEYEW---VCNLYYWNGDWTVSDYSDEGTATTYSDSSST-AVYINNQ-------------------------------
+>26207|Ga0315283_12987548_1|-3|11	43	0.324	4.382E-01	64	100	146	0	29	148
+----------------------------------------------------------------LSPGTTYHFRAVASNASG-------TVYGNDLTFTTP---------------------------------------------
+>SRR5262249_20067999	43	0.297	4.382E-01	50	86	146	29	65	155
+--------------------------------------------------DGRTDDTHTVGITGLRPNSTYYYRVQSVDAAGNATVW-----------------------------------------------------------
+>2125|scaffold819653_1|+1|11	43	0.350	4.382E-01	62	101	146	0	31	155
+--------------------------------------------------------------TGLTPGQTYYVKAYAANG--------TTGYGNEVTFTTLA--------------------------------------------
+>SRR4051812_40348875	43	0.285	4.382E-01	60	108	146	18	66	156
+------------------------------------------------------------TVTGLEPGTTYHYRIVALRFDLETDELVEAASGDEMTFTTTSPPAPEAT-------------------------------------
+>uvig_249714_18	43	0.303	4.382E-01	0	102	146	0	103	240
+MAILRVTITpdSNDGTIAHLSAVFSGGSeSYSYARQLRVTVLGNTTYTLNSAETSGGYNTWSATITGLEPNVTYswsaevYYR--------TTGGWANSGYRDNGTFTTAPP-------------------------------------------
+>MGYP000380461918	43	0.303	4.382E-01	0	102	146	0	103	240
+MAILRVTITpdSNDGTIAHLSAVFSGGSeSYSYARQLRVTVLGNTTYTLNSAETSGGYNTWSATITGLEPNVTYswsaevYYR--------TTGGWANSGYRDNGTFTTAPP-------------------------------------------
+>KNS2250_BmetaT_FD_contig_121_23177_length_246_multi_5_in_0_out_0_1	43	0.288	4.382E-01	61	110	146	15	59	316
+-------------------------------------------------------------LTGLRPGTTYHYRLVAVSSAG-------TNRGADATFTTSGVPeaVTGPVVY-----------------------------------
+>SRR5262245_10310928	43	0.314	4.382E-01	64	98	146	344	373	622
+----------------------------------------------------------------LTPGTRYYWRVRARSEKGVWGPWSKT-----WSFT-----------------------------------------------
+>ERR1051325_3283398	42	0.287	5.950E-01	6	70	146	35	99	100
+------SASSISTSTATLNGTITAtGGANATTRGFAYGLTTAYG-ATTTESGSFSTGAFTSSPTGLAPNTLY---------------------------------------------------------------------------
+>SRR3954471_24594731	42	0.400	5.950E-01	60	89	146	1	30	110
+------------------------------------------------------------TITGLTPGLTYHFRAVATNSDGTTNGADRT--------------------------------------------------------
+>9277|scaffold253869_1|-2|11	42	0.351	5.950E-01	63	99	146	0	29	112
+---------------------------------------------------------------GLTKDTTYYVRAYATNAEG-------TSYGTEKSFTT----------------------------------------------
+>2934|Ga0136611_11321266_1|+2|11	42	0.327	5.950E-01	52	106	146	3	50	136
+----------------------------------------------------GTTGVFTVAVTGLTQSTGYSFKAYATNGTG-------TSYSSVATFTTTPPDPTG---------------------------------------
+>SRR5580704_14260135	42	0.291	5.950E-01	55	101	146	9	49	136
+-------------------------------------------------------NSFTSTIsSGLTPGTTYYYVSYATNTAGK-------GYGTQSSFITLP--------------------------------------------
+>SRR5947209_6897522	42	0.333	5.950E-01	60	89	146	7	36	143
+------------------------------------------------------------TITGLTPGTTYHYRLVAQNATGTSDGADET--------------------------------------------------------
+>SRR5689334_2210687	42	0.313	5.950E-01	51	101	146	6	49	152
+---------------------------------------------------SGTNTSFSATLGGLASGATYHFRAVASNAFGVV-------FGADLTFTTLG--------------------------------------------
+>GraSoiStandDraft_53_1057289.scaffolds.fasta_scaffold5179206_1	42	0.266	5.950E-01	55	99	146	4	40	157
+-------------------------------------------------------TSHSVTITSLTPGTTYYWRA--------ISSGSPEVYGKELSFAT----------------------------------------------
+>uvig_292941_3	42	0.333	5.950E-01	42	107	146	45	107	160
+------------------------------------------TFEFNSTAVGGGESTFVGTITGLSPGTTYEW---VCNLYYWGGDWIVSDYSDEGTVTTYSGGGGSG--------------------------------------
+>MGYP000039955081	42	0.296	5.950E-01	57	120	146	0	51	178
+---------------------------------------------------------FTADVSGLTAGTGYSFRAYATSSAG-------TSYSEVWTFTTEAAVT-----HTNQELWRFAN-------------------------
+>ETN02SMinimDraft_2_1059926.scaffolds.fasta_scaffold274853_2	42	0.285	5.950E-01	60	101	146	1	37	183
+------------------------------------------------------------NMTGLNPNTTYEWRIRVWCTDGTVSSW-----SSPETFTTAC--------------------------------------------
+>SRR5450759_1860152	42	0.269	5.950E-01	48	99	146	65	109	250
+------------------------------------------------VVAAGGVGPFSAGISGLVPGTVYHFRAVVANIDG-------TIYGADATFVT----------------------------------------------
+>SRR5208282_2838290	42	0.261	5.950E-01	64	105	146	0	34	250
+----------------------------------------------------------------LTPGTLYHFRVVATNATG-------TTYGTDSTFTTASAPPD----------------------------------------
+>13263|scaffold57376_1|+3|10	42	0.333	5.950E-01	57	98	146	231	266	281
+---------------------------------------------------------HKITLTGLTPGTTYYYKVSSTDRSGN------TATSSEHSFT-----------------------------------------------
+>MGYP001189420059	42	0.307	5.950E-01	64	89	146	295	320	324
+----------------------------------------------------------------LNPGQTYYWRVRARNGGGLWGAWSST--------------------------------------------------------
+>MGV-GENOME-0374137_106	42	0.330	5.950E-01	0	112	146	0	116	377
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKGRRRMNVTVSGVGTFSAlSPETSGGENTFSLDITGLTPGTTYNWSAslYYKHTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>SRR5262245_8956331	42	0.255	5.950E-01	57	98	146	716	753	831
+---------------------------------------------------------YSVPYTGlLTPGREYYWRVRARNGEGGRGPW-----GQTWSFT-----------------------------------------------
+>SRR5574344_828510	42	0.313	5.950E-01	51	101	146	822	866	1367
+---------------------------------------------------SVTTASITTPLQGLLPNTTYYWRVRGYDGNGN-SPWSV-----VWSFNTEG--------------------------------------------
+>MGYP000479119879	42	0.358	5.950E-01	60	97	146	280	318	1474
+------------------------------------------------------------TITGLKPRTTYYFWIRARDDvDTNWSVWSDTSSATAGSF------------------------------------------------
+>MGYP001443326838	42	0.294	5.950E-01	54	104	146	3061	3104	3778
+------------------------------------------------------TGAFTHNLTGLTAGKLYHYRFKASNNGG-------SGYSDTSSFVTIGTPT-----------------------------------------
+>MGYP001466377986	42	0.294	5.950E-01	54	104	146	5214	5257	8428
+------------------------------------------------------TGAFTHNLTGLTAGKLYHYRFKASNNGG-------SGYSDTSSFVTIGTPT-----------------------------------------
+>MGYP001260482532	42	0.294	5.950E-01	54	104	146	5696	5739	8910
+------------------------------------------------------TGAFTHNLTGLTAGKLYHYRFKASNNGG-------SGYSDTSSFVTIGTPT-----------------------------------------
+>MGYP001356069215	42	0.294	5.950E-01	54	104	146	6780	6823	9468
+------------------------------------------------------TGAFTHNLTGLTAGKLYHYRFKASNNGG-------SGYSDTSSFVTIGTPT-----------------------------------------
+>8654|Ga0233362_1103061_1|-3|11	42	0.295	8.077E-01	61	104	146	0	36	92
+-------------------------------------------------------------LTGLTPATTYTFRGYATNSKG-------TTYSSTDTFTTSYSPT-----------------------------------------
+>SRR5674476_795898	42	0.272	8.077E-01	61	82	146	2	23	106
+-------------------------------------------------------------LTGLNPGTTYYFRVAATNSAGT---------------------------------------------------------------
+>SRR3954464_5855730	42	0.272	8.077E-01	58	101	146	108	145	147
+----------------------------------------------------------TITLTGLTPNTTYHWRPLATDASGNQAAFY------DQTFTTAA--------------------------------------------
+>MGV-GENOME-0287479_18	42	0.322	8.077E-01	0	112	146	0	116	260
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKKTSGVW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0166518_28	42	0.322	8.077E-01	0	112	146	0	116	370
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKHTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>3300003272.a:Cyano_1000157_12	42	0.309	8.077E-01	58	99	146	490	525	711
+----------------------------------------------------------TYTANGLQPNTQYFWRVRASDG----SNWGQ--YSSEWSFTT----------------------------------------------
+>SRR5579863_6400207	42	0.272	8.077E-01	58	101	146	862	899	901
+----------------------------------------------------------TVTVTGLTPNTTYHWRPLATDANGNMASF------QDQTFTTAA--------------------------------------------
+>SRR5690349_20677392	42	0.350	1.096E+00	62	81	146	0	19	106
+--------------------------------------------------------------TGLTPGTTYHFRVRAMNSAG----------------------------------------------------------------
+>SRR5215213_7138836	42	0.297	1.096E+00	60	106	146	3	42	123
+------------------------------------------------------------PLTGLTPFSTYHYRVVASNGG-------DISYGEDRMFTTTPGVPTG---------------------------------------
+>SRR3978361_1309930	42	0.280	1.096E+00	58	107	146	5	47	128
+----------------------------------------------------------SLAVSGLSPGRTYHFQLVAQNPSG-------ITYGDDLTFTTAASGPGEG--------------------------------------
+>ERR1035437_3221761	42	0.304	1.096E+00	64	86	146	29	51	150
+----------------------------------------------------------------LNPDTTYYWRVRAKDSNGVWGQW-----------------------------------------------------------
+>ERR1044071_4554999	42	0.324	1.096E+00	61	97	146	105	134	157
+-------------------------------------------------------------VTGLTPNTTYHYRAVAQNLSG-------TSYGADQTF------------------------------------------------
+>EndMetStandDraft_5_1072996.scaffolds.fasta_scaffold4341194_1	42	0.341	1.096E+00	59	99	146	1	35	163
+-----------------------------------------------------------VELAGLEPSTTYHFRARWRDSDGNVG------YSSDGTFTT----------------------------------------------
+>GraSoiStandDraft_14_1057315.scaffolds.fasta_scaffold02626_5	42	0.341	1.096E+00	59	99	146	1	35	163
+-----------------------------------------------------------VELAGLEPSTTYHFRARWRDSDGNVG------YSSDGTFTT----------------------------------------------
+>MGYP000933724827	42	0.297	1.096E+00	58	104	146	4	47	173
+----------------------------------------------------------SVNITGLAPGTSYQFQVRARCNPINWGAW---SPSSTNSFSTLAGST-----------------------------------------
+>MGYP000370808374	42	0.355	1.096E+00	0	112	146	0	116	244
+MATFTVEITPDSSngTIAHAVGKFSGGSSRYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSASLYYKK-TSGGWVTagSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGV-GENOME-0281847_39	42	0.338	1.096E+00	0	112	146	0	116	245
+MATFTVEITPDSSngTIAHAVGKFSRGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSASVYYKK-TSGGWVTagSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>MGYP001051593991	42	0.358	1.096E+00	0	111	146	0	115	265
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSASLYYQK-TSGSWVTAGSQFDksGSFTTKSGTPALPSGYT----------------------------------
+>MGV-GENOME-0285452_47	42	0.358	1.096E+00	0	111	146	0	115	376
+MATFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSASLYYQK-TSGSWVTAGSQFDksGSFTTKSGAPALPSGYT----------------------------------
+>23560|scaffold1048601_1|+3|11	42	0.358	1.096E+00	68	106	146	0	31	387
+--------------------------------------------------------------------TTYYYRAYATNGEG-------TSYGDEVSFTTEAGSTPD---------------------------------------
+>UPI0003FDD106	42	0.368	1.096E+00	64	101	146	381	413	417
+----------------------------------------------------------------LRPGTTYYWRVRYQDSHGAWSQW-----SEQSSFTTEA--------------------------------------------
+>A0A258AQE0	42	0.307	1.096E+00	62	100	146	193	224	1117
+--------------------------------------------------------------TGLAPATTYHFRAKAVNEQG-------TVYSADDTFTTP---------------------------------------------
+>MGYP000986886492	42	0.269	1.096E+00	64	89	146	2125	2150	2251
+----------------------------------------------------------------LSPNTTYYWRVRSFNSLGQFSSWSST--------------------------------------------------------
+>SRR6185295_11856262	41	0.320	1.487E+00	57	81	146	24	48	107
+---------------------------------------------------------FRRTVTGLTPGTEYHYRAYVSNSAG----------------------------------------------------------------
+>SRR6188508_1888265	41	0.306	1.487E+00	56	104	146	23	65	108
+--------------------------------------------------------THVRTLEGLAPGTTYHFRVVARDPQGDR------VVSDGHSFTTKAAAP-----------------------------------------
+>SRR4051812_40596730	41	0.347	1.487E+00	60	82	146	12	34	132
+------------------------------------------------------------TLDGLEPGTTYHWRVVATNGAGT---------------------------------------------------------------
+>SRR5207302_10215373	41	0.269	1.487E+00	56	107	146	3	47	136
+--------------------------------------------------------PLSAALNGLTPSTTYHYRVIATTVYG-------TATGEDRTFTTGVASTSGG--------------------------------------
+>16180|scaffold5671101_1|+1|11	41	0.372	1.487E+00	62	104	146	29	65	138
+--------------------------------------------------------------TGLTPNTLYYWRVCAIYPKG------FSEYSSVWSFTTSGGST-----------------------------------------
+>4513|Ga0265298_11272329_1|+114|00	41	0.305	1.487E+00	0	141	146	0	139	143
+MANFWCDITPTGTTTAHIDAEFTGGDASYTRYRYLKVTIGGVeRALIYSTTQGGADSTFSSDTAGLLAGTTYSWTA-VLCYEDADGDILETTYTDSGSFTTDA---DAGNIFIYDgSDWVNATPYIYNGSSWVQATPYIYNGAW----
+>SRR5688500_14806793	41	0.296	1.487E+00	55	81	146	32	58	155
+-------------------------------------------------------NSTSQEVTGLTPNTTYEYRVRALNSDG----------------------------------------------------------------
+>GraSoiStandDraft_17_1057272.scaffolds.fasta_scaffold4462659_2	41	0.325	1.487E+00	61	100	146	0	33	163
+-------------------------------------------------------------ISGLSANTIYYWRVRASNG-TNLSAW-----SNIWSFTTL---------------------------------------------
+>SRR6202167_4683137	41	0.314	1.487E+00	51	104	146	60	106	195
+---------------------------------------------------SGGVEAVSASLQFLIPGVTYHYRLVASNEDG-------TTYGQDMTFTTPGIPT-----------------------------------------
+>SRR3954468_14232241	41	0.256	1.487E+00	43	81	146	180	218	219
+-------------------------------------------YGQSTSLDSANVTAHSQTITGLTPGATYHYRVRSTWTNG----------------------------------------------------------------
+>SRR5215813_11194459	41	0.296	1.487E+00	56	82	146	37	63	230
+--------------------------------------------------------THTVPLTGLSPNTTYYYRVISVDKSGN---------------------------------------------------------------
+>MGYP001077534836	41	0.294	1.487E+00	48	81	146	387	420	429
+------------------------------------------------TEDGAGNGAYSSILTGLKPGTFYYLRAYAITSDG----------------------------------------------------------------
+>15325|Ga0326728_10029818_4|-4258|00	41	0.302	1.487E+00	57	98	146	803	840	1091
+---------------------------------------------------------YTLPLPGlLTPDRTYYWRVRAMNDKSVWGPWSKT-----WSFT-----------------------------------------------
+>SRR6266403_1097323	41	0.272	2.018E+00	56	99	146	64	100	101
+--------------------------------------------------------TFGAVASGLSPGTTYHFRALVTNTGG-------SAFGEDQTFTT----------------------------------------------
+>SRR5579884_3837790	41	0.282	2.018E+00	58	103	146	17	55	105
+----------------------------------------------------------SASISGLSPGKTYHFRIVVQNGAG-------TSYAGDATFITPKAP------------------------------------------
+>SRR5206468_3249731	41	0.326	2.018E+00	58	103	146	26	65	107
+----------------------------------------------------------TFALPELTPGTTYHYRLLATDGRGN------TSISADQTFTTPAGP------------------------------------------
+>SRR5215207_1708170	41	0.255	2.018E+00	64	106	146	2	37	107
+----------------------------------------------------------------LAPGTVYHYRAVATNFAG-------TTYGEDKTFLTPGPPAVD---------------------------------------
+>ERR1700747_2090847	41	0.300	2.018E+00	61	100	146	2	34	108
+-------------------------------------------------------------LASLSPSTTYHFQAFATNSVG-------TGYSSDVSFTTP---------------------------------------------
+>SRR5687768_9275398	41	0.318	2.018E+00	61	104	146	0	37	108
+-------------------------------------------------------------LASLTPATVYYFRAYAQNGGGN--DWADTS----ASFTTSAVGP-----------------------------------------
+>SRR3989338_8299567	41	0.315	2.018E+00	61	97	146	46	83	108
+-------------------------------------------------------------ITGLQPRTTYYFWVKARDADPSWSDvWSDTAPAQSGSF------------------------------------------------
+>SRR6516165_7124299	41	0.434	2.018E+00	58	80	146	108	130	131
+----------------------------------------------------------TANLTGLTPGTTYHFRAVATNAA-----------------------------------------------------------------
+>SRR5262245_30430355	41	0.320	2.018E+00	58	82	146	0	24	155
+----------------------------------------------------------TKTVTGLTPGTTYYYRIWAFNGSGT---------------------------------------------------------------
+>SRR5262249_42496056	41	0.347	2.018E+00	64	86	146	120	142	156
+----------------------------------------------------------------LNPGETYYWRVRAMNAVGIWSEW-----------------------------------------------------------
+>SRR5262245_45648771	41	0.322	2.018E+00	56	86	146	100	130	159
+--------------------------------------------------------THTVVAPGLKPGTTYYYRVQSADAAGNTTVW-----------------------------------------------------------
+>SRR3954471_22191215	41	0.344	2.018E+00	57	85	146	22	50	184
+---------------------------------------------------------HTVSLNGLTPNTTYYYRVVSVDPSGNAAD------------------------------------------------------------
+>26094|scaffold_1296305_c1_1|-71|01	41	0.350	2.018E+00	60	99	146	25	57	201
+------------------------------------------------------------NISGLAPGTTYHYRLVTANVSG-------TSYGTTQSFTT----------------------------------------------
+>SRR5512136_2481348	41	0.295	2.018E+00	56	99	146	0	35	232
+--------------------------------------------------------PFSSALSGLTPGTTYHFRAKAL--------GKLAAYGSDISFIT----------------------------------------------
+>OM-RGC.v1.002420210	41	0.301	2.018E+00	64	116	146	245	292	323
+----------------------------------------------------------------LRPGTTYYWRVRYQDSHGAWSQW-----SEESSLTTEAQEAAGDMNGINAASW-----------------------------
+>9560|Ga0209777_10066007_1|+1|10	41	0.313	2.018E+00	58	108	146	109	152	331
+----------------------------------------------------------SSSISNLKPATTYYWRVRAT--KPFRSQW-----SETQSFTTILGGPGAGP-------------------------------------
+>26205|Ga0315282_10253553_1|+2|11	41	0.319	2.018E+00	54	100	146	334	372	400
+------------------------------------------------------PGAFNATVENLTPGTTYHFCAKA--------DGDGTSYGNDMNFTTL---------------------------------------------
+>24416|TBL_comb48_EPIDRAFT_1001943_2|-1360|00	41	0.282	2.018E+00	58	103	146	201	239	1160
+----------------------------------------------------------SAKATGLAPGTTYHYRTKAVNAQG-------TVYSADNTFTMESGP------------------------------------------
+>SRR5664280_179748	41	0.282	2.018E+00	58	103	146	873	912	1292
+----------------------------------------------------------TVTLTGLTPNTTYHWRPLTTDASGNMAAY------HDQTFTTSAAG------------------------------------------
+>SRR5919108_2503734	40	0.295	2.736E+00	61	104	146	2	38	122
+-------------------------------------------------------------VSGLTTGTTYHYRVVATSSTG-------TTYGADQTFTPSGPPT-----------------------------------------
+>SRR3989338_889138	40	0.333	2.736E+00	39	77	146	28	66	137
+---------------------------------------PNYGYPFSTVLDASLVTGHSVSISGLTPGVTYYFRPVST--------------------------------------------------------------------
+>SRR5262249_1169470	40	0.270	2.736E+00	50	86	146	16	52	159
+--------------------------------------------------DGRTDDSHTVGIAGLRPNSTYYYRVQSADAAGNVTVW-----------------------------------------------------------
+>LakWasMeta2_LOW4_FD_contig_81_364884_length_856_multi_2_in_0_out_0_1	40	0.276	2.736E+00	7	70	146	129	193	195
+-------ASPVGSTTATLNGSVNSNGFSTTViFEWGLNTGYGNTETATQSPVTGSNTVVSAGLTGLTPNQTY---------------------------------------------------------------------------
+>TergutCu122P5_1016488.scaffolds.fasta_scaffold2141662_2	40	0.269	2.736E+00	57	82	146	23	48	237
+---------------------------------------------------------HSIALTGLTPNTTYYYRVISVDRSGN---------------------------------------------------------------
+>MGYP000924563012	40	0.255	2.736E+00	59	101	146	29	66	551
+-----------------------------------------------------------VTVNGFNPNTTYEWRVRANCWGGSYSNWTY-----PVVFTTTG--------------------------------------------
+>MGYP001502395682	40	0.312	2.736E+00	55	102	146	344	384	600
+-------------------------------------------------------GSFTQNLTGLVSGTTYRYRFLAQNSGG-------SSLSQTGSFTTIGP-------------------------------------------
+>MGYP000220989767	40	0.297	2.736E+00	55	101	146	380	419	837
+-------------------------------------------------------GEFNAYICNLNPGETYHFRAVVKNSKG-------TSYGSDETFNTLA--------------------------------------------
+>SRR5215208_5590059	40	0.375	3.711E+00	60	99	146	0	38	99
+------------------------------------------------------------TLEGLTPGTAYHWRVVATNTDPDLLG-TGTTPGDEQKFHT----------------------------------------------
+>SRR5215471_8418207	40	0.307	3.711E+00	61	99	146	0	32	104
+-------------------------------------------------------------LTGLAPGTTYYYRVVAAGPGGTVAD------SSAQSFTT----------------------------------------------
+>SRR3954447_13245968	40	0.285	3.711E+00	55	82	146	75	102	113
+-------------------------------------------------------GTTRTTLTGLTPGTTYYYRLRVSTDSGD---------------------------------------------------------------
+>SRR5438445_629493	40	0.269	3.711E+00	48	99	146	8	52	141
+------------------------------------------------VPDDSTDKNVSITLNGLSPGKTYHFRASASNAGGVTN-------GDDVAFTT----------------------------------------------
+>MGYP001095175776	40	0.314	3.711E+00	64	98	146	38	67	154
+----------------------------------------------------------------LVPGQTYYWRVRACDAQGTWSSW-----SHAWRFT-----------------------------------------------
+>SRR2546423_12662814	40	0.307	3.711E+00	61	99	146	0	31	156
+-------------------------------------------------------------VSGLKPGTTYHFRLTATNAGG-------TASSDDATFTT----------------------------------------------
+>MGYP001464332325	40	0.296	3.711E+00	64	90	146	9	35	231
+----------------------------------------------------------------LNPDQTYYWQVRARNGDGLWSGWSRTA-------------------------------------------------------
+>1237|scaffold_84269_c1_1|+1|11	40	0.363	3.711E+00	63	84	146	227	248	296
+---------------------------------------------------------------GLTPGTTYWYRVRAYNAVGNSS-------------------------------------------------------------
+>17938|scaffold_835019_c1_1|-1|11	40	0.333	3.711E+00	57	98	146	1	35	406
+---------------------------------------------------------FVDSIFGLSPGTHYHVRAYATSSVG-------TFYGDDLNFT-----------------------------------------------
+>23941|scaffold_348391_c1_1|+2|10	40	0.320	5.030E+00	55	79	146	7	31	35
+-------------------------------------------------------GSFWANISGLSPNTTYYFKAFAKNG------------------------------------------------------------------
+>ERR1700733_11972973	40	0.315	5.030E+00	64	101	146	7	37	99
+----------------------------------------------------------------LSPGTTYHYRLTASNEDG-------TAYGADQTFTTQG--------------------------------------------
+>SRR3979409_1618570	40	0.297	5.030E+00	61	107	146	3	43	115
+-------------------------------------------------------------INGLTPSTTYSYRVVSTDASGN------TATSATSTFTTAPPRTTPP--------------------------------------
+>SRR3954453_15664881	40	0.333	5.030E+00	58	81	146	1	24	122
+----------------------------------------------------------SERITGLTPDTTYHYRACASNADG----------------------------------------------------------------
+>SRR5205807_640611	40	0.333	5.030E+00	57	104	146	0	41	145
+---------------------------------------------------------HSQALTGLTPGLTYHVQAVSTD------DYAQTSLSTDASFTTIPAAP-----------------------------------------
+>MGYP000729965653	40	0.340	5.030E+00	61	104	146	1	37	168
+-------------------------------------------------------------VSGLTAGTGYSFRAYATNSAG-------TSYSEVGTFTTVAAAT-----------------------------------------
+>MGYP001342529734	40	0.304	5.030E+00	64	86	146	61	83	184
+----------------------------------------------------------------LNPDETYYWRVRARNAKGVWGEW-----------------------------------------------------------
+>SRR5262245_10172850	40	0.300	5.030E+00	63	82	146	3	22	204
+---------------------------------------------------------------GLSPGTTYYYRVRSTNPAGD---------------------------------------------------------------
+>SRR5487761_2175565	40	0.239	5.030E+00	58	103	146	4	42	246
+----------------------------------------------------------SRSLTGLSPATSYHFRVVAISS-------IQTTYGADVSFHTSAAP------------------------------------------
+>MGYP000290530927	40	0.300	5.030E+00	62	101	146	4	36	250
+--------------------------------------------------------------TGLSSNTTYYYAAYATNATG-------TTYSADGTFTTSA--------------------------------------------
+>14953|Ga0137363_10255117_1|+3|11	40	0.321	5.030E+00	55	82	146	187	214	474
+-------------------------------------------------------NATTFTDSGLTPGTLYYYRVVATNQVGD---------------------------------------------------------------
+>10822|scaffold55783_2|-851|00	40	0.325	5.030E+00	57	99	146	418	453	652
+---------------------------------------------------------FAYSLTNLVLGKTYYFRAVAQNPYG-------TSYGETKNFTT----------------------------------------------
+>11878|scaffold_4527052_c1_1|-1|11	39	0.270	6.818E+00	61	107	146	27	74	97
+-------------------------------------------------------------LAGLSPATTYHFRLRAADANDEGDAEVQLAHADaDQSFTTPGPGIEQP--------------------------------------
+>ERR1700683_3328398	39	0.307	6.818E+00	63	101	146	9	40	125
+---------------------------------------------------------------GLTPGTLYHYRLVATNASG-------TTDGDDQTFTTSA--------------------------------------------
+>SRR5690606_22727348	39	0.352	6.818E+00	40	73	146	17	50	129
+----------------------------------------NYGYAFSTVEDTNKVTDHSVTVTGLTPGTTYFFR------------------------------------------------------------------------
+>SRR5207244_3020018	39	0.280	6.818E+00	52	101	146	15	57	150
+----------------------------------------------------GSTEDLSSSLGNLRPGTTYHFRLVVTAPAG-------TSYGPDNTFTTLA--------------------------------------------
+>EPASupsiteSAE347_1022098.scaffolds.fasta_scaffold299991_1	39	0.302	6.818E+00	57	99	146	1	37	165
+---------------------------------------------------------HQVALAGLESSTTYHFRARWRDSDGNVG------YSSDGTFTT----------------------------------------------
+>GraSoiStandDraft_57_1057295.scaffolds.fasta_scaffold00072_40	39	0.269	6.818E+00	64	89	146	75	100	205
+----------------------------------------------------------------LAPGQKYYWRVKAMNDQGVWGPWSAT--------------------------------------------------------
+>MGYP001218852106	39	0.421	6.818E+00	63	81	146	98	116	220
+---------------------------------------------------------------GLTPGTTYFWRVYAYNAAG----------------------------------------------------------------
+>MGYP001062558130	39	0.317	6.818E+00	63	103	146	13	47	260
+---------------------------------------------------------------GLAPGTTYYYRAYAVNTVG------SSAASETVSVTTPGTG------------------------------------------
+>MGYP000062726347	39	0.312	6.818E+00	51	97	146	10	57	322
+---------------------------------------------------SATSGTFTATLTGLTEGQTYVYQAYAiVNGTGTHASEQQTFYASGTRF------------------------------------------------
+>HubBroStandDraft_3_1064219.scaffolds.fasta_scaffold1319809_2	39	0.346	6.818E+00	64	89	146	11	36	703
+----------------------------------------------------------------LTPSKTYYYRVRVIDSDGNRSGWSDT--------------------------------------------------------
+>16200|Ga0265296_1000245_90|+80188|00	39	0.326	6.818E+00	56	107	146	542	586	1104
+--------------------------------------------------------SFLSGITGLTSGTVYVYRAVAQNAAG-------TAFGSTLSFTATGGGGGGG--------------------------------------
+>GraSoiStandDraft_34_1057297.scaffolds.fasta_scaffold862050_3	39	0.333	6.818E+00	55	81	146	3120	3146	3299
+-------------------------------------------------------GEFSTSLSGLQPGETYYYRIGASNAGG----------------------------------------------------------------
+>MGYP001175987270	39	0.333	6.818E+00	55	81	146	1524	1550	3874
+-------------------------------------------------------GEFSTSLSGLQPGETYYYRIGASNAGG----------------------------------------------------------------
+>374|Ga0307499_12040577_1|-1|11	39	0.352	9.238E+00	89	121	146	2	35	95
+-----------------------------------------------------------------------------------------TSYGNEQSFTTSNVTPeVLPSVTIGTQIWMAENL------------------------
+>SRR5207248_11752490	39	0.325	9.238E+00	62	101	146	5	38	103
+--------------------------------------------------------------TGLTPSTTYNYRVRAYNQKGN------SAYSGVASATTQP--------------------------------------------
+>SRR3970040_810028	39	0.325	9.238E+00	64	103	146	68	102	103
+----------------------------------------------------------------LNPGQTYYWRVRSRNERGLWGLW-----SDVWHFTPQGPG------------------------------------------
+>23264|scaffold2403744_1|+1|10	39	0.281	9.238E+00	66	97	146	76	102	111
+------------------------------------------------------------------PGTTYYWRLRSKNFDGVWSEWT-----PVWSF------------------------------------------------
+>ThiBiocorrection_1091964.scaffolds.fasta_scaffold21896_1	39	0.280	9.238E+00	58	82	146	0	24	225
+----------------------------------------------------------SVALSGLTPNTTYYYRVISVDRSGN---------------------------------------------------------------
+>MGYP001060466013	39	0.340	9.238E+00	64	107	146	182	218	229
+----------------------------------------------------------------LTPGATYHYRAVAAYADG-------AVYGEDRTFTTPEIPPDPG--------------------------------------
+>MGV-GENOME-0276666_18	39	0.313	9.238E+00	0	112	146	0	116	256
+MDTFTVEITPDSSngTIAHAVGKFSGGSSSYKgQRRMDVAVSGVGTFSALSPETSGGENTFSLDITGLTPGTTYNWSAslYYKHTSGGW-VTAGSQYDKSGSFTTKSKTPTLPKTLVN---------------------------------
+>23262|scaffold13410_3|-2554|00	39	0.296	9.238E+00	64	90	146	576	602	832
+----------------------------------------------------------------LNPGQTYFWQVRARNGEGLWGPWSQTA-------------------------------------------------------
+>SRR5579863_6102710	39	0.272	9.238E+00	58	101	146	883	920	922
+----------------------------------------------------------TVTVTGLTPNTTYHWRPLTTDANGNMAAFM------DQTFTTAA--------------------------------------------
+>MGYP000374440380	39	0.324	9.238E+00	64	99	146	750	781	962
+----------------------------------------------------------------LKPSTTYYWRVKSRNSQGqEFGEW-----SDVWSFTT----------------------------------------------
+>22655|scaffold_146_c1_33|-34820|00	39	0.361	9.238E+00	64	99	146	1024	1053	1614
+----------------------------------------------------------------LLPNTTYFWKVHASNAAGN------SAYSTIWSFTT----------------------------------------------
