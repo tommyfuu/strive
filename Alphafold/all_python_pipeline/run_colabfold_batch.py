@@ -106,3 +106,13 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# input dircectory
+# output directory
+# number of GPUs
+#python run_colabfold_batch.py \
+#  first100.fasta \
+#  msa_result/processed_first100 \
+#  first100_predictions \
+#  2
+
