@@ -140,7 +140,7 @@ if __name__ == '__main__':
 #2nd argument is the output directory
 #3rd argument is the install directory
 #python run_msa_all.py \
-#  /home2/chl4034/test_training_pipeline/first100.fasta \
+#  /home2/chl4034/test_training_pipeline/processed_first100.fasta \
 #  /home2/chl4034/test_training_pipeline/msa_result \
 #  --install-dir /home2/chl4034/test_training_pipeline
 
