@@ -6,4 +6,16 @@ tar xzf diamond-linux64.tar.gz
 ./diamond makedb --in ref_database.fasta -d reference
 
 # running a search in blastp mode
-./diamond blastp -d reference -q queries.fasta -o matches.tsv
+./diamond blastp -p 40 \
+  --db /home2/hd374/alphafold \
+  --query selected_proteins.faa \
+  --top 10 \
+  --max-hsps 1 \
+  --max-target-seqs 1 \
+  --block-size 10 \
+  --very-sensitive \
+  -t ./ \ 
+  -o matches.tsv
+
+
+
