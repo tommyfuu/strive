@@ -1,0 +1,8 @@
+{
+    "action": "process_fasta",
+    "action_args": {
+      "input_fasta": "/app/example/processed_remain_1005.fasta", 
+      "output_fasta": "/app/example/example_output.fasta", 
+      "chunk_size": 2000
+    }
+  }

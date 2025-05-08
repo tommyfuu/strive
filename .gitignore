@@ -1,2 +1,15 @@
 .DS_Store
 **/.DS_Store
+## ignore collabfold cache and database 
+collabfold_cahce
+collabfold_db
+## ignore imports
+**/__pycache__/
+
+## ignore larger files for now 
+*.tar
+*.sif
+
+
+## misc 
+*.swp
