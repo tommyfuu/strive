@@ -48,6 +48,8 @@ def run_with_singulairity(
         "-B",
         f"{os.getcwd()}/example:/workspace/example",
         "-B",
+        f"{os.getcwd()}/source_data:/workspace/source_data",
+        "-B",
         f"{os.getcwd()}/alphafold_virome:/workspace/alphafold_virome",
         quote(os.path.join(os.getcwd(), "container", "alphafold_virome.sif")),
     ]
