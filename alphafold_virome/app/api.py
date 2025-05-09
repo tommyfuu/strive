@@ -3,7 +3,6 @@
 import json
 import shlex
 import subprocess
-from colabfold.download import download_alphafold_params
 from alphafold_virome.app.container import run_with_docker, run_with_singulairity
 
 
@@ -16,6 +15,7 @@ def parse_config(config_path: str):
 
 def model_setup():
     """downloads model weights adapted from https://github.com/sokrypton/ColabFold/blob/main/colabfold/download.py"""
+    from colabfold.download import download_alphafold_params
     download_alphafold_params("alphafold2_multimer_v3")
     download_alphafold_params("AlphaFold2-ptm")
 

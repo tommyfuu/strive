@@ -1,17 +1,7 @@
 from alphafold_virome.app.api import run_with_container
+# from alphafold_virome.app.container import build_singularity_image
 import os
 import argparse
-
-# config_path = os.path.join(
-#     os.getcwd(), "alphafold_virome", "app", "configs", "process.json"
-# )
-
-# ## MAYBE TODO: ARGPARSE
-# build = True
-# # interactive = True
-# interactive = False
-# # singularity = True
-# singularity = False
 
 ## replace the above options with an argparse
 parser = argparse.ArgumentParser(description="Run the pipeline")
@@ -19,13 +9,13 @@ parser.add_argument(
     "-o", "--option", help="Pipeline option, match or train. Currently only match is implemented", default='train'
 )
 parser.add_argument(
-    "-b", "--build", help="Build the docker image", action="store_true", default=True
+    "-b", "--build", help="Build the docker image", action="store_true", default=False
 )
 parser.add_argument(
     "-i", "--interactive", help="Run in interactive mode within the docker or singularity env", action="store_true", default=True
 )
 parser.add_argument(
-    "-s", "--singularity", help="Run with singularity, otherwise run with docker", action="store_true", default=False
+    "-s", "--singularity", help="Run with singularity, otherwise run with docker", action="store_true", default=True
 )
 
 tag = "0.1"
@@ -37,9 +27,10 @@ singularity = args.singularity
 
 if option == 'match':
     config_path = os.path.join(
-        os.getcwd(), "alphafold_virome", "app", "configs", "process.json"
+        os.getcwd(), "alphafold_virome", "app", "configs", "matching_pipeline.json"
     )
 elif option == 'train':
+    # TODO: to change - placeholder
     config_path = os.path.join(
         os.getcwd(), "alphafold_virome", "app", "configs", "process.json"
     )
@@ -55,3 +46,5 @@ if __name__ == "__main__":
         build=build,
         singularity=singularity,
     )
+    # build_singularity_image(
+    # )
