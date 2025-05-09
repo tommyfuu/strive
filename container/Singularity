@@ -1,0 +1,29 @@
+Bootstrap: docker
+From: ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
+
+%post
+    # Install CLI packages
+    apt-get update && apt-get install -y --no-install-recommends \
+        git wget vim \
+        rsync \
+        && rm -rf /var/lib/apt/lists/*
+
+    # Create necessary directories
+    mkdir -p /workspace/db /workspace/alphafold_virome /workspace/source_data /workspace/executables /workspace/pipeline_products
+
+    # Install necessary binaries (Diamond)
+    wget -P /workspace/executables http://github.com/bbuchfink/diamond/releases/download/v2.0.4/diamond-linux64.tar.gz
+    tar xzf /workspace/executables/diamond-linux64.tar.gz -C /workspace/executables
+    
+    pip install -e /workspace
+
+%files
+    /home2/cf497/Alphafold_virome/alphafold_virome /workspace/alphafold_virome
+    /home2/cf497/Alphafold_virome/source_data /workspace/source_data
+    /home2/cf497/Alphafold_virome/container/setup_databases.sh /workspace/setup_databases.sh
+    /home2/cf497/Alphafold_virome/pyproject.toml /workspace/pyproject.toml
+
+%environment
+    # Optionally set up the environment variables here
+    export PATH=/workspace/executables:$PATH
+    export PYTHONPATH=/workspace
