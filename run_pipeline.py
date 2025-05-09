@@ -6,13 +6,13 @@ import argparse
 ## replace the above options with an argparse
 parser = argparse.ArgumentParser(description="Run the pipeline")
 parser.add_argument(
-    "-o", "--option", help="Pipeline option, match or train. Currently only match is implemented", default='train'
+    "-o", "--option", help="Pipeline option, match or train. Currently only match is implemented", default='match'
 )
 parser.add_argument(
-    "-b", "--build", help="Build the docker image", action="store_true", default=False
+    "-b", "--build", help="Build the docker image", default='false', type=str
 )
 parser.add_argument(
-    "-i", "--interactive", help="Run in interactive mode within the docker or singularity env", action="store_true", default=True
+    "-i", "--interactive", help="Run in interactive mode within the docker or singularity env", default='true', type=str
 )
 parser.add_argument(
     "-s", "--singularity", help="Run with singularity, otherwise run with docker", action="store_true", default=True
@@ -21,8 +21,8 @@ parser.add_argument(
 tag = "0.1"
 args = parser.parse_args()
 option = args.option
-build = args.build
-interactive = args.interactive
+build = args.build.lower() == 'true'
+interactive = args.interactive.lower() == 'true'
 singularity = args.singularity
 
 if option == 'match':
@@ -46,5 +46,3 @@ if __name__ == "__main__":
         build=build,
         singularity=singularity,
     )
-    # build_singularity_image(
-    # )

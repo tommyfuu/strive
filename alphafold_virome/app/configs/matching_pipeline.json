@@ -1,0 +1,10 @@
+{   "action": "matching_pipeline",
+    "step1_diamond_search":
+        {
+        "action_args": {
+        "ref_fasta": "/workspace/source_data/ref_database.fasta", 
+        "query_fasta": "/workspace/source_data/remained_proteins_1005.fasta", 
+        "output": "/workspace/pipeline_products/step1_diamond_outputs/matchs.tsv"
+            }
+        }
+    }
