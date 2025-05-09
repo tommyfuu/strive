@@ -58,6 +58,8 @@ def run_with_docker(
         "-v",
         f"{os.getcwd()}/source_data:/workspace/source_data",
         "-v",
+        f"{os.getcwd()}/pipeline_products:/workspace/pipeline_products",
+        "-v",
         f"{os.getcwd()}/alphafold_virome:/workspace/alphafold_virome",
         f"alphafold_virome:{tag}",
         "bash",

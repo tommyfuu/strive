@@ -11,11 +11,21 @@ def build_singularity_image(
     tar_path: str = os.path.join(os.getcwd(), "container", "alphafold_virome.tar")
 ):
     """rebuilds the singularity image from a tar archive"""
+    # cmd = [
+    #     "singularity",
+    #     "build",
+    #     # "--platform",
+    #     # "linux/x86_64",
+    #     quote(os.path.join(os.getcwd(), "container", "alphafold_virome.sif")),
+    #     f"docker-archive:{quote(tar_path)}",
+    # ]
     cmd = [
         "singularity",
         "build",
+        # "--platform",
+        # "linux/x86_64",
         quote(os.path.join(os.getcwd(), "container", "alphafold_virome.sif")),
-        f"docker-archive:{quote(tar_path)}",
+        quote(os.path.join(os.getcwd(), "container", "Singularity")),
     ]
     print(f"running {cmd}")
     run(cmd)
@@ -44,11 +54,13 @@ def run_with_singulairity(
         "-B",
         f"{os.getcwd()}/collabfold_db:/workspace/db:rw",
         "-B",
-        f"{os.getcwd()}/collabfold_cahce:/workspace/cache:rw",
+        f"{os.getcwd()}/collabfold_cache:/workspace/cache:rw",
         "-B",
         f"{os.getcwd()}/example:/workspace/example",
         "-B",
         f"{os.getcwd()}/source_data:/workspace/source_data",
+        "-B",
+        f"{os.getcwd()}/pipeline_products:/workspace/pipeline_products",
         "-B",
         f"{os.getcwd()}/alphafold_virome:/workspace/alphafold_virome",
         quote(os.path.join(os.getcwd(), "container", "alphafold_virome.sif")),
