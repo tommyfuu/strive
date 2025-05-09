@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "alphafold_virome"
+requires-python = ">=3.8"
+license = "MIT"
+version = '0.1'
+dependencies = [
+	'bio'
+	]
+
+
+[tool.hatch.build.targets.wheel]
+packages =  ["alphafold_virome" ]
+
