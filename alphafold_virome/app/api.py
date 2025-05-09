@@ -1,8 +1,11 @@
 """helper code for API"""
+
 import json
 import shlex
 import subprocess
 from colabfold.download import download_alphafold_params
+from alphafold_virome.app.container import run_with_docker, run_with_singulairity
+
 
 def parse_config(config_path: str):
     """Read config file to dictionary"""
@@ -10,10 +13,12 @@ def parse_config(config_path: str):
         config = json.loads(f.read())
     return config
 
+
 def model_setup():
     """downloads model weights adapted from https://github.com/sokrypton/ColabFold/blob/main/colabfold/download.py"""
     download_alphafold_params("alphafold2_multimer_v3")
     download_alphafold_params("AlphaFold2-ptm")
+
 
 def db_setup():
     """download alpha fold db by running https://github.com/sokrypton/ColabFold/blob/main/setup_databases.sh"""
@@ -25,3 +30,21 @@ def setup():
     """download alphafold model weights and database"""
     model_setup()
     db_setup()
+
+
+def run_with_container(
+    config_path: str,
+    tag: str = 0.01,
+    interactive: bool = False,
+    build: bool = False,
+    singularity: bool = False,
+):
+    """thin wrapper for calling containers from either singularity or Docker"""
+    if singularity:
+        run_with_singulairity(
+            config_path=config_path, interactive=interactive, build=build
+        )
+    else:
+        run_with_docker(
+            config_path=config_path, tag=tag, interactive=interactive, build=build
+        )

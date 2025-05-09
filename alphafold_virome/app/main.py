@@ -1,12 +1,10 @@
 """Read in configuration and run sections of the pipeline"""
+
 import argparse
 from api import parse_config, setup
-from scripts.training_pipeline import process_fasta
+from alphafold_virome.scripts.training_pipeline import process_fasta
 
-dispatch = {
-    "process_fasta": process_fasta, 
-    "setup":setup
-    }
+dispatch = {"process_fasta": process_fasta, "setup": setup}
 
 actions = dispatch.keys()
 
