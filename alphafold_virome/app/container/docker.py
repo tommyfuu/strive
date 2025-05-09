@@ -12,6 +12,8 @@ def build_docker_image(tag: str = "0.1"):
     cmd = [
         "docker",
         "build",
+        "--platform",
+        "linux/x86_64",
         "-f",
         quote(os.path.join(os.getcwd(), "container", "Dockerfile")),
         "-t",
@@ -53,6 +55,8 @@ def run_with_docker(
         f"{os.getcwd()}/collabfold_cahce:/workspace/cache:rw",
         "-v",
         f"{os.getcwd()}/example:/workspace/example",
+        "-v",
+        f"{os.getcwd()}/source_data:/workspace/source_data",
         "-v",
         f"{os.getcwd()}/alphafold_virome:/workspace/alphafold_virome",
         f"alphafold_virome:{tag}",
