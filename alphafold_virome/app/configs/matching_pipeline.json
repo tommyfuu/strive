@@ -4,7 +4,24 @@
         "action_args": {
         "ref_fasta": "/workspace/source_data/ref_database.fasta", 
         "query_fasta": "/workspace/source_data/remained_proteins_1005.fasta", 
-        "output": "/workspace/pipeline_products/step1_diamond_outputs/matchs.tsv"
+        "output": "/workspace/pipeline_products/step1_diamond_outputs/matches.tsv"
+            },
+        "output_files": {
+            "matches": "/workspace/pipeline_products/step1_diamond_outputs/matches.tsv"
             }
         }
+    , "step2_create_viral_profile":
+        {
+        "action_args": {
+        "presence_absence": "/workspace/source_data/presence_absence_matrix_new.csv",
+        "combined": "/workspace/source_data/combined_data_updated.csv",
+        "matches": "/workspace/pipeline_products/step1_diamond_outputs/matches.tsv",
+        "virus_id": "new_virus_001",
+        "output": "/workspace/pipeline_products/step2_viral_profile/new_profile.csv"
+            },
+        "output_files": {
+            "viral_profile": "/workspace/pipeline_products/step2_viral_profile/new_profile.csv"
+            }
+        }
+
     }

@@ -3,18 +3,41 @@
 import argparse
 from api import parse_config, setup
 from alphafold_virome.scripts.training_pipeline import process_fasta
-from alphafold_virome.scripts.matching_pipeline import step1_diamond_searching
-
+from alphafold_virome.scripts.matching_pipeline import step1_diamond_searching, step2_create_viral_profile
+import os
 
 dispatch = {"process_fasta": process_fasta, "setup": setup,
-           "matching_pipeline": {'step1_diamond_search': step1_diamond_searching}}
+           "matching_pipeline": {'step1_diamond_search': step1_diamond_searching,
+                                 'step2_create_viral_profile': step2_create_viral_profile}}
 
 def dispatch_to_action(action: str):
     """Dispatch to the correct action based on the action name"""
     # check if dispatch[action] is a dict
     if isinstance(dispatch[action], dict):
         for step_name, step_func in dispatch[action].items():
-            return step_func(**config[step_name]["action_args"])
+            # check if step_name is in config
+            if step_name not in config:
+                print(f"Step {step_name} not found in config.")
+                continue
+            else:
+                # check if all outputs exists for this step
+                output_dict = config[step_name]["output_files"]
+                all_outputs_exist = True
+                for k, v in output_dict.items():
+                    if not os.path.exists(v):
+                        all_outputs_exist = False
+                        break
+                if all_outputs_exist:
+                    print(f"All output files for {step_name} already exist, skipping.")
+                    continue
+                else:
+                    print(f"Output files for {step_name} do not exist, running step.")
+                    print("DISPATCHING TO STEP:", step_name)
+                    print("DISPATCHING TO STEP:", step_name)
+                    print("DISPATCHING TO STEP:", step_name)
+                    print("DISPATCHING TO STEP:", step_name)
+                    print("DISPATCHING TO STEP:", step_name)
+                    step_func(**config[step_name]["action_args"])
     else:
         return dispatch[action](**config["action_args"])
 
