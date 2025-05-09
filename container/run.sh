@@ -3,8 +3,9 @@
 ## setup args 
 TAG=$2
 CONFIG_PATH=$4
-CONFIG_PATH_CONTAINER=/app/configs/$(basename $CONFIG_PATH)
-
+CONFIG_DIR=$(dirname $CONFIG_PATH)
+CONFIG_DIR_CONTAINER=/workspace/alphafold_virome/app/configs
+CONFIG_PATH_CONTAINER=$CONFIG_DIR_CONTAINER/$(basename $CONFIG_PATH)
 SINGULARITY=false
 BUILD=false
 INTERACTIVE=false
@@ -41,12 +42,12 @@ if $INTERACTIVE; then
    if $SINGULARITY; then 
 	    echo "running interactivly with singularity"
 	    singularity shell \
-		-B "$CONFIG_PATH:$CONFIG_PATH_CONTAINER" \
-		-B $(pwd)/collabfold_db:/db:rw \
-		-B $(pwd)/collabfold_cahce:/cache:rw \
-		-B $(pwd)/app:/app \
-		-B $(pwd)/scripts:/app/scripts \
-		-B $(pwd)/example:/app/example \
+		-B "$(pwd)/example:/app/example" \
+		-B "$CONFIG_DIR:$CONFIG_DIR_CONTAINER" \
+		-B $(pwd)/collabfold_db:/workspace/db:rw \
+		-B $(pwd)/collabfold_cahce:/workspace/cache:rw \
+		-B $(pwd)/example:/workspace/example \
+		-B $(pwd)/alphafold_virome:/workspace/alphafold_virome \
 		container/alphafold_virome.sif 
     else 
 	    echo "running interactive using docker"
@@ -55,10 +56,10 @@ if $INTERACTIVE; then
 		-it \
 		-v "$(pwd)/example:/app/example" \
 		-v "$CONFIG_PATH:$CONFIG_PATH_CONTAINER" \
-		-v $(pwd)/collabfold_db:/db:rw \
-		-v $(pwd)/collabfold_cahce:/cache:rw \
-		-v $(pwd)/app:/app \
-		-v $(pwd)/scripts:/app/scripts \
+		-v $(pwd)/collabfold_db:/workspace/db:rw \
+		-v $(pwd)/collabfold_cahce:/workspace/cache:rw \
+		-v $(pwd)/example:/workspace/example \
+		-v $(pwd)/alphafold_virome:/workspace/alphafold_virome \
 		alphafold_virome:$TAG \
 		bash 
 	fi
@@ -67,29 +68,27 @@ else
 	if $SINGULARITY; then 
 	    echo "running singularity image"
 	    singularity exec \
-		-B "$CONFIG_PATH:$CONFIG_PATH_CONTAINER" \
-		-B $(pwd)/collabfold_db:/db:rw \
-		-B $(pwd)/collabfold_cahce:/cache:rw \
-		-B $(pwd)/app:/app \
-		-B $(pwd)/scripts:/app/scripts \
-		-B $(pwd)/example:/app/example \
+		-B "$(pwd)/example:/app/example" \
+		-B "$CONFIG_DIR:$CONFIG_DIR_CONTAINER" \
+		-B $(pwd)/collabfold_db:/workspace/db:rw \
+		-B $(pwd)/collabfold_cahce:/workspace/cache:rw \
+		-B $(pwd)/example:/workspace/example \
+		-B $(pwd)/alphafold_virome:/workspace/alphafold_virome \
 		container/alphafold_virome.sif \
-		bash -c "python3 /app/main.py --config_path $CONFIG_PATH_CONTAINER"
+		bash -c "python3 /workspace/alphafold_virome/app/main.py --config_path $CONFIG_PATH_CONTAINER"
 	else
 	    echo "running docker image"
-	    echo $CONFIG_PATH
-	    echo $CONFIG_PATH_CONTAINER
 	    docker run \
 		--rm \
 		-v "$(pwd)/example:/app/example" \
 		-v "$CONFIG_PATH:$CONFIG_PATH_CONTAINER" \
-		-v $(pwd)/collabfold_db:/db:rw \
-		-v $(pwd)/collabfold_cahce:/cache:rw \
-		-v $(pwd)/app:/app \
-		-v $(pwd)/scripts:/app/scripts \
+		-v $(pwd)/collabfold_db:/workspace/db:rw \
+		-v $(pwd)/collabfold_cahce:/workspace/cache:rw \
+		-v $(pwd)/example:/workspace/example \
+		-v $(pwd)/alphafold_virome:/workspace/alphafold_virome \
 		alphafold_virome:$TAG \
 		bash -c " \
-		python3 /app/main.py \
+		python3 /workspace/alphafold_virome/app/main.py \
 		--config_path $CONFIG_PATH_CONTAINER"
 	fi
 fi

@@ -9,7 +9,7 @@
 # --interactive             : Run the container interactively (flag)
 
 TAG=0.1
-CONFIG_PATH=$(pwd)/app/configs/process.json
+CONFIG_PATH=$(pwd)/alphafold_virome/app/configs/process.json
 # CONFIG_PATH=$(pwd)/app/configs/setup.json
 
 
@@ -17,4 +17,5 @@ CONFIG_PATH=$(pwd)/app/configs/process.json
 bash container/run.sh \
     -tag $TAG \
     -config_path $CONFIG_PATH \
+    --build \
     --singularity
