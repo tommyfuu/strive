@@ -42,20 +42,6 @@ def get_representative_mapping(combined_data_path):
     return dict(zip(mapping_df['query_id'], mapping_df['representative']))
 
 def step2_create_viral_profile(matches, presence_absence, output, virus_id, combined):
-    # parser = argparse.ArgumentParser(description='Generate new viral presence/absence profile.')
-    # parser.add_argument('--matches', help='Path to matches CSV/TSV file with required columns')
-    # parser.add_argument('--presence_absence', required=True, help='Existing presence_absence_matrix_new.csv')
-    # parser.add_argument('--output', default='new_profile.csv', help='Output file path for new profile')
-    # parser.add_argument('--virus_id', default='new_virus_001', help='ID assigned to the new virus')
-    # parser.add_argument('--combined', required=True,
-    #                   help='Path to combined_data_updated.csv containing representative mappings')
-    # args = parser.parse_args()
-    # matches = args.matches
-    # presence_absence = args.presence_absence
-    # output = args.output
-    # virus_id = args.virus_id
-    # combined = args.combined
-
     # check if /workspace/pipeline_products/step2_viral_profile exists, if not create it
     os.makedirs('/workspace/pipeline_products/step2_viral_profile', exist_ok=True)
 
@@ -92,36 +78,53 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
         print("Applied representative mapping from combined_data_updated.csv")
     else:
         df = load_demo_data()
-        # print(f"Using demo matches data: DataFrame shape {df.shape}, columns {df.columns.tolist()}")
         print(f"Using demo matches data: DataFrame shape {df.shape}")
 
     df_sorted = df.sort_values(['pident','bitscore'], ascending=[False,False])
     best = df_sorted.drop_duplicates(subset=['qseqid'], keep='first').reset_index(drop=True)
-    # print(f"Selected best hits DataFrame: shape {best.shape}, sample:\n{best.head().to_string(index=False)}")
     print(f"Selected best hits DataFrame: shape {best.shape}")
 
-    pam = pd.read_csv(presence_absence, index_col=0)
-    # print(f"Loaded presence_absence matrix: shape {pam.shape}, columns {list(pam.columns)}")
-    print(f"Loaded presence_absence matrix: shape {pam.shape}")
 
-    reps = best[['representative']].drop_duplicates().copy()
-    reps['presence'] = 1
-    profile = reps.pivot(columns='representative',
-                         values='presence')\
-                    .fillna(0).astype(int)
-    # print(f"Pivoted profile DataFrame: shape {profile.shape}, columns {list(profile.columns)}")
-    print(f"Pivoted profile DataFrame: shape {profile.shape}")
-    profile.insert(0,'virus_id', virus_id)
+    query_to_virussubject_to_representative_dict = {}
+    for index, row in best.iterrows():
+        query_id = row['qseqid']
+        virus_subject_id = row['sseqid']
+        representative = row['representative']
 
-    all_cols = pam.columns.tolist()
-    for col in all_cols:
-        if col not in profile.columns:
-            profile[col] = 0
-    profile = profile[all_cols]
-    # print(f"Final aligned profile: shape {profile.shape}, columns {list(profile.columns)}")
-    print(f"Final aligned profile: shape {profile.shape}")
+        if query_id not in query_to_virussubject_to_representative_dict:
+            query_to_virussubject_to_representative_dict[query_id] = {}
 
-    profile.to_csv(output, index=False)
+        query_to_virussubject_to_representative_dict[query_id][virus_subject_id] = representative
+
+    # reverse generate a mapping from virussubject_id to representative
+    virussubject_to_queryandrepresentative_dict = {}
+    for query_id, virus_subject_to_representative in query_to_virussubject_to_representative_dict.items():
+        for virus_subject_id, representative in virus_subject_to_representative.items():
+            if virus_subject_id not in virussubject_to_queryandrepresentative_dict:
+                virussubject_to_queryandrepresentative_dict[virus_subject_id] = {'query_ids': set(), 'representative': set()}
+            # add to set
+            virussubject_to_queryandrepresentative_dict[virus_subject_id]['query_ids'].add(query_id)
+            virussubject_to_queryandrepresentative_dict[virus_subject_id]['representative'].add(representative)
+    print(f"Generated mapping from query_id to virus_subject_id and representative: {len(query_to_virussubject_to_representative_dict)} entries")
+    # Load presence/absence matrix
+    pam = pd.read_parquet(presence_absence)
+
+    # generate a new df where rows are virus_subject_id and columns are pam's columns, and values are 1 or 0 (1 only for this subject_id's representatives)
+    rows = []
+    all_pam_cols = pam.columns.tolist()
+    for virus_subject_id, virus_subject_to_representative in virussubject_to_queryandrepresentative_dict.items():
+        row = [0]*len(all_pam_cols)
+        for representative in virus_subject_to_representative['representative']:
+            row[all_pam_cols.index(representative)] = 1
+        row = [virus_subject_id, ','.join(virus_subject_to_representative['query_ids'])] + row
+        rows.append(row)
+    
+    profile_df = pd.DataFrame(rows, columns=['subject_id', 'mapped_query_ids'] + list(pam.columns))
+
+    print(f"Final aligned profile: shape {profile_df.shape} with {profile_df.shape[0]} best matched existing viruses and their representatives")
+
+    ## save to parquet
+    profile_df.to_parquet(output, index=False)
     print(f'New profile written to {output}')
 
 if __name__ == '__main__':
@@ -135,11 +138,3 @@ if __name__ == '__main__':
     args = parser.parse_args()
     step2_create_viral_profile(args.matches, args.presence_absence, args.output, args.virus_id, args.combined)
 
-
-# how to run the script
-# python3 create_viral_profile.py \
-#  --presence_absence /home2/cf497/Alphafold_virome/source_data/presence_absence_matrix_new.csv \
-#  --combined /home2/cf497/Alphafold_virome/source_data/combined_data_updated.csv \
-#  --matches /home2/cf497/Alphafold_virome/matching_pipeline/python_version/diamond_project/test_matches.tsv \
-#  --virus_id new_virus_001 \
-#  --output new_profile.csv
