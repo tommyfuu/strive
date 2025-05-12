@@ -84,54 +84,30 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
     best = df_sorted.drop_duplicates(subset=['qseqid'], keep='first').reset_index(drop=True)
     print(f"Selected best hits DataFrame: shape {best.shape}")
 
-
-    query_to_virussubject_to_representative_dict = {}
-    for index, row in best.iterrows():
-        query_id = row['qseqid']
-        virus_subject_id = row['sseqid']
-        representative = row['representative']
-
-        if query_id not in query_to_virussubject_to_representative_dict:
-            query_to_virussubject_to_representative_dict[query_id] = {}
-
-        query_to_virussubject_to_representative_dict[query_id][virus_subject_id] = representative
-
-    # reverse generate a mapping from virussubject_id to representative
-    virussubject_to_queryandrepresentative_dict = {}
-    for query_id, virus_subject_to_representative in query_to_virussubject_to_representative_dict.items():
-        for virus_subject_id, representative in virus_subject_to_representative.items():
-            if virus_subject_id not in virussubject_to_queryandrepresentative_dict:
-                virussubject_to_queryandrepresentative_dict[virus_subject_id] = {'query_ids': set(), 'representative': set()}
-            # add to set
-            virussubject_to_queryandrepresentative_dict[virus_subject_id]['query_ids'].add(query_id)
-            virussubject_to_queryandrepresentative_dict[virus_subject_id]['representative'].add(representative)
-    print(f"Generated mapping from query_id to virus_subject_id and representative: {len(query_to_virussubject_to_representative_dict)} entries")
+    all_representatives = list(set(best['representative'].tolist()))
+    
     # Load presence/absence matrix
     pam = pd.read_parquet(presence_absence)
 
-    # generate a new df where rows are virus_subject_id and columns are pam's columns, and values are 1 or 0 (1 only for this subject_id's representatives)
-    rows = []
-    all_pam_cols = pam.columns.tolist()
-    for virus_subject_id, virus_subject_to_representative in virussubject_to_queryandrepresentative_dict.items():
-        row = [0]*len(all_pam_cols)
-        for representative in virus_subject_to_representative['representative']:
-            row[all_pam_cols.index(representative)] = 1
-        row = [virus_subject_id, ','.join(virus_subject_to_representative['query_ids'])] + row
-        rows.append(row)
-    
-    profile_df = pd.DataFrame(rows, columns=['subject_id', 'mapped_query_ids'] + list(pam.columns))
+    all_pam_cols = pam.columns.tolist() 
+    row = [0]*len(all_pam_cols)
+    for i, protein_feature in enumerate(all_pam_cols):
+        if protein_feature in all_representatives:
+            row[i] = 1
+    row = [virus_id] + row
+    profile_df = pd.DataFrame([row], columns=['virus_id'] + all_pam_cols)
 
     print(f"Final aligned profile: shape {profile_df.shape} with {profile_df.shape[0]} best matched existing viruses and their representatives")
 
     ## save to parquet
-    profile_df.to_parquet(output, index=False)
+    profile_df.to_parquet(f'{output}/virus_id_{virus_id}.parquet', index=False)
     print(f'New profile written to {output}')
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Generate new viral presence/absence profile.')
     parser.add_argument('--matches', help='Path to matches CSV/TSV file with required columns')
     parser.add_argument('--presence_absence', required=True, help='Existing presence_absence_matrix_new.csv')
-    parser.add_argument('--output', default='new_profile.csv', help='Output file path for new profile')
+    parser.add_argument('--output', default='/workspace/pipeline_products/step2_viral_profile', help='Output file path for new profile')
     parser.add_argument('--virus_id', default='new_virus_001', help='ID assigned to the new virus')
     parser.add_argument('--combined', required=True,
                       help='Path to combined_data_updated.csv containing representative mappings')
