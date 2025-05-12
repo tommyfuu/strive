@@ -19,7 +19,7 @@ def run_command(cmd: list, cwd: str = None):
     print(result.stdout)
 
 
-def step1_diamond_searching(ref_fasta: str, query_fasta: str, output: str):
+def step1_diamond_searching(ref_fasta: str, query_fasta: str, virus_id: str, output: str):
 
     # 1. Locate the DIAMOND executable
     diamond = "/workspace/executables/diamond"
@@ -38,7 +38,7 @@ def step1_diamond_searching(ref_fasta: str, query_fasta: str, output: str):
     run_command([diamond, "makedb", "--in", ref_fasta, "-d", db_path])
 
     # 3. Run BLASTP search (single-threaded)
-    out_path = f'{output}'
+    out_path = f'{output}/matches_{virus_id}.tsv'
     cmd = [
         diamond,
         "blastp",
@@ -73,8 +73,9 @@ if __name__ == "__main__":
     parser.add_argument(
         "-q", "--query_fasta", required=True, help="Query FASTA (e.g. selected_proteins.faa)"
     )
-    parser.add_argument("--output", default="matches.tsv", help="blastp output file")
+    parser.add_argument('--virus_id', default='new_virus_001', help='ID assigned to the new virus')
+    parser.add_argument("--output", default="m/workspace/pipeline_products/step1_diamond_outputs", help="blastp output file")
     args = parser.parse_args()
-    step1_diamond_searching(args.ref_fasta, args.query_fasta, args.output)
+    step1_diamond_searching(args.ref_fasta, args.query_fasta, args.virus_id, args.output)
 
 
