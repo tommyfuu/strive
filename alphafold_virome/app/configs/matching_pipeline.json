@@ -3,7 +3,7 @@
         {
         "action_args": {
         "ref_fasta": "/workspace/source_data/ref_database.fasta", 
-        "query_fasta": "/workspace/source_data/remained_proteins_1005.fasta", 
+        "query_fasta": "/workspace/example/remained_proteins_1005.fasta", 
         "virus_id": "new_virus_001",
         "output": "/workspace/pipeline_products/step1_diamond_outputs"
             },

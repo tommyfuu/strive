@@ -11,7 +11,10 @@ dependencies = [
 	'bio',
 	'pandas',
 	'pyarrow',
-	'fastparquet'
+	'fastparquet',
+	'joblib',
+	'hdbscan',
+	'matplotlib',
 	]
 
 
