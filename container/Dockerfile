@@ -10,7 +10,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /workspace
 RUN mkdir /workspace/db  /workspace/alphafold_virome /workspace/source_data /workspace/executables /workspace/pipeline_products
 COPY alphafold_virome /workspace/alphafold_virome
-COPY source_data /workspace/source_data
 COPY container/setup_databases.sh /workspace/setup_databases.sh
 ## setup python env 
 COPY pyproject.toml /workspace/
