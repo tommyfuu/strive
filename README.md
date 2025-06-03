@@ -17,7 +17,7 @@ Specifically, it should do four things, please be sure that the paths are correc
 - Install the packaged code base for virome classification.
 - Install necesssary dependencies.
 
-#### 3 Run the containerized codes
+#### 3 Run the containerized code
 You can run the matching pipeline by:
 ```
 ### you need to be running the following code in a local env with python>=3.8
@@ -29,4 +29,4 @@ Arguments:
 - `-b` or `--build`: build (True) or not (False), has to be True the first time you run the pipeline to build the Docker/Singularity image.
 - `-i` or `--interactive`: load the interactive environment after finishing running the pipeline (True) or not (False).
 - `-s` or `--singularity`: Use singularity (True) or Docker (False).
-- `-config_path` : Path to a json configuration file for a given method (overrides -o argument).
+- `--config_path` : Path to a json configuration file for a given method, note this overrides the `-o` argument. See example configurations in `alphafold_virome/app/configs/`
