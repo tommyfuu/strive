@@ -16,6 +16,7 @@ def parse_config(config_path: str):
 def model_setup():
     """downloads model weights adapted from https://github.com/sokrypton/ColabFold/blob/main/colabfold/download.py"""
     from colabfold.download import download_alphafold_params
+
     download_alphafold_params("alphafold2_multimer_v3")
     download_alphafold_params("AlphaFold2-ptm")
 
