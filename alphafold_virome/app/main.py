@@ -3,12 +3,26 @@
 import argparse
 from api import parse_config, setup
 from alphafold_virome.scripts.training_pipeline import process_fasta
-from alphafold_virome.scripts.matching_pipeline import step1_diamond_searching, step2_create_viral_profile
+from alphafold_virome.scripts.matching_pipeline import (
+    step1_diamond_searching,
+    step2_create_viral_profile,
+    step3_hdbscan_prediction,
+)
 import os
 
-dispatch = {"process_fasta": process_fasta, "setup": setup,
-           "matching_pipeline": {'step1_diamond_search': step1_diamond_searching,
-                                 'step2_create_viral_profile': step2_create_viral_profile}}
+dispatch = {
+    "process_fasta": process_fasta,
+    "setup": setup,
+    "matching_pipeline": {
+        "step1_diamond_search": step1_diamond_searching,
+        "step2_create_viral_profile": step2_create_viral_profile,
+        "step3_hdbscan_prediction": step3_hdbscan_prediction,
+    },
+    "diamond_search": step1_diamond_searching,
+    "create_viral_profile": step2_create_viral_profile,
+    "hdbscan_prediction": step3_hdbscan_prediction,
+}
+
 
 def dispatch_to_action(action: str):
     """Dispatch to the correct action based on the action name"""
@@ -33,13 +47,10 @@ def dispatch_to_action(action: str):
                 else:
                     print(f"Output files for {step_name} do not exist, running step.")
                     print("DISPATCHING TO STEP:", step_name)
-                    print("DISPATCHING TO STEP:", step_name)
-                    print("DISPATCHING TO STEP:", step_name)
-                    print("DISPATCHING TO STEP:", step_name)
-                    print("DISPATCHING TO STEP:", step_name)
                     step_func(**config[step_name]["action_args"])
     else:
         return dispatch[action](**config["action_args"])
+
 
 actions = dispatch.keys()
 
