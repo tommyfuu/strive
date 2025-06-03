@@ -21,7 +21,7 @@ Specifically, it should do four things, please be sure that the paths are correc
 You can run the matching pipeline by:
 ```
 ### you need to be running the following code in a local env with python>=3.8
-python run_pipeline.py -o match -b True -i False -s True
+python run_pipeline.py -o match -b -i -s 
 ```
 
 Arguments:
@@ -29,3 +29,4 @@ Arguments:
 - `-b` or `--build`: build (True) or not (False), has to be True the first time you run the pipeline to build the Docker/Singularity image.
 - `-i` or `--interactive`: load the interactive environment after finishing running the pipeline (True) or not (False).
 - `-s` or `--singularity`: Use singularity (True) or Docker (False).
+- `-config_path` : Path to a json configuration file for a given method (overrides -o argument).
