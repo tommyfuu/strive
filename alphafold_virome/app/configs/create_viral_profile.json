@@ -1,0 +1,9 @@
+{   "action": "create_viral_profile",
+        "action_args": {
+		"presence_absence": "/workspace/source_data/presence_absence_matrix_new.fixed.parquet",
+		"combined": "/workspace/source_data/combined_data_updated.csv",
+		"matches": "/workspace/pipeline_products/step1_diamond_outputs/matches_new_virus_001.tsv",
+		"virus_id": "new_virus_001",
+		"output": "/workspace/pipeline_products/step2_viral_profile"
+            }
+}
