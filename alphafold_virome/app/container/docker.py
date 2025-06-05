@@ -46,13 +46,7 @@ def run_with_docker(
         cmd += ["-it"]
     cmd += [
         "-v",
-        f"{os.getcwd()}/example:/app/example",
-        "-v",
         f"{quote(config_path)}:{quote(config_path_container)}",
-        "-v",
-        f"{os.getcwd()}/collabfold_db:/workspace/db:rw",
-        "-v",
-        f"{os.getcwd()}/collabfold_cahce:/workspace/cache:rw",
         "-v",
         f"{os.getcwd()}/example:/workspace/example",
         "-v",
