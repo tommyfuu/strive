@@ -6,6 +6,8 @@ from subprocess import run
 import os
 from shlex import quote
 
+import logging
+logger = logging.getLogger(__name__)
 
 def build_singularity_image(
     tar_path: str = os.path.join(os.getcwd(), "container", "alphafold_virome.tar")
@@ -27,7 +29,7 @@ def build_singularity_image(
         quote(os.path.join(os.getcwd(), "container", "alphafold_virome.sif")),
         quote(os.path.join(os.getcwd(), "container", "Singularity")),
     ]
-    print(f"running {cmd}")
+    logger.info(f"running {cmd}")
     run(cmd)
 
 
@@ -65,5 +67,5 @@ def run_with_singulairity(
             "-c",
             f"python3 /workspace/alphafold_virome/app/main.py --config_path {config_path_container}",
         ]
-    print(f"running {cmd}")
+    logger.info(f"running {cmd}")
     run(cmd)
