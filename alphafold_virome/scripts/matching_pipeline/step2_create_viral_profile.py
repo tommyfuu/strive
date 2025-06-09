@@ -9,6 +9,9 @@ import pandas as pd
 import numpy as np
 import os
 
+import logging
+logger = logging.getLogger(__name__)
+
 
 def load_demo_data():
     # Create pseudo_matches dataset from R script demonstration
@@ -56,7 +59,7 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
     # check if /workspace/pipeline_products/step2_viral_profile exists, if not create it
     os.makedirs("/workspace/pipeline_products/step2_viral_profile", exist_ok=True)
 
-    print(
+    logger.info(
         f"Arguments parsed: matches={matches}, presence_absence={presence_absence}, "
         f"virus_id={virus_id}, output={output}, combined={combined}"
     )
@@ -64,13 +67,13 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
     # Load representative mapping
     try:
         rep_mapping = get_representative_mapping(combined)
-        print(f"Loaded representative mapping from {combined}")
+        logger.info(f"Loaded representative mapping from {combined}")
     except Exception as e:
-        print(f"Warning: Could not load representative mapping: {e}")
+        logger.warning(f"Warning: Could not load representative mapping: {e}")
         rep_mapping = {}
 
     if matches:
-        print(f"Reading matches file from: {matches}")
+        logger.info(f"Reading matches file from: {matches}")
         sep = "," if matches.lower().endswith(".csv") else "\t"
         # attempt to read with header; fall back to headerless DIAMOND TSV if needed
         try:
@@ -103,16 +106,16 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
         df["representative"] = df["sseqid"].map(rep_mapping)
         # If no mapping found for some sseqids, use sseqid as representative
         df["representative"] = df["representative"].fillna(df["sseqid"])
-        print("Applied representative mapping from combined_data_updated.csv")
+        logger.info("Applied representative mapping from combined_data_updated.csv")
     else:
         df = load_demo_data()
-        print(f"Using demo matches data: DataFrame shape {df.shape}")
+        logger.info(f"Using demo matches data: DataFrame shape {df.shape}")
 
     df_sorted = df.sort_values(["pident", "bitscore"], ascending=[False, False])
     best = df_sorted.drop_duplicates(subset=["qseqid"], keep="first").reset_index(
         drop=True
     )
-    print(f"Selected best hits DataFrame: shape {best.shape}")
+    logger.info(f"Selected best hits DataFrame: shape {best.shape}")
 
     all_representatives = list(set(best["representative"].tolist()))
 
@@ -127,13 +130,13 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
     row = [virus_id] + row
     profile_df = pd.DataFrame([row], columns=["virus_id"] + all_pam_cols)
 
-    print(
+    logger.info(
         f"Final aligned profile: shape {profile_df.shape} with {profile_df.shape[0]} best matched existing viruses and their representatives"
     )
 
     ## save to parquet
     profile_df.to_parquet(f"{output}/virus_id_{virus_id}.parquet", index=False)
-    print(f"New profile written to {output}")
+    logger.info(f"New profile written to {output}")
 
 
 if __name__ == "__main__":

@@ -7,16 +7,19 @@ import urllib.request
 import tarfile
 import subprocess
 
+import logging
+logger = logging.getLogger(__name__)
+
 
 def run_command(cmd: list, cwd: str = None):
-    print(f"> {' '.join(cmd)}")
+    logger.info(f"> {' '.join(cmd)}")
     result = subprocess.run(
         cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     if result.returncode != 0:
-        print(f"ERROR ({result.returncode}):\n{result.stdout}", file=sys.stderr)
+        logger.error(f"ERROR ({result.returncode}):\n{result.stdout}", file=sys.stderr)
         sys.exit(result.returncode)
-    print(result.stdout)
+    logger.info(result.stdout)
 
 
 def step1_diamond_searching(
@@ -32,7 +35,7 @@ def step1_diamond_searching(
     os.makedirs(diamond_outputs, exist_ok=True)
 
     if not os.path.isfile(diamond):
-        print(f"Cannot find diamond executable at {diamond}", file=sys.stderr)
+        logger.error(f"Cannot find diamond executable at {diamond}", file=sys.stderr)
         sys.exit(1)
 
     # 2. Create DIAMOND database from the reference FASTA
@@ -62,7 +65,7 @@ def step1_diamond_searching(
     ]
     run_command(cmd)
 
-    print(f"Done! Results in {out_path}")
+    logger.info(f"Done! Results in {out_path}")
 
 
 if __name__ == "__main__":
