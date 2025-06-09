@@ -9,6 +9,8 @@ from alphafold_virome.scripts.matching_pipeline import (
     step3_hdbscan_prediction,
 )
 import os
+import logging
+logger = logging.getLogger(__name__)
 
 dispatch = {
     "process_fasta": process_fasta,
@@ -31,7 +33,7 @@ def dispatch_to_action(action: str):
         for step_name, step_func in dispatch[action].items():
             # check if step_name is in config
             if step_name not in config:
-                print(f"Step {step_name} not found in config.")
+                logger.warning(f"Step {step_name} not found in config.")
                 continue
             else:
                 # check if all outputs exists for this step
@@ -42,26 +44,27 @@ def dispatch_to_action(action: str):
                         all_outputs_exist = False
                         break
                 if all_outputs_exist:
-                    print(f"All output files for {step_name} already exist, skipping.")
+                    logger.info(f"All output files for {step_name} already exist, skipping.")
                     continue
                 else:
-                    print(f"Output files for {step_name} do not exist, running step.")
-                    print("DISPATCHING TO STEP:", step_name)
+                    logger.warning(f"Output files for {step_name} do not exist, running step.")
+                    logger.info(f"DISPATCHING TO STEP: {step_name}")
                     step_func(**config[step_name]["action_args"])
     else:
         return dispatch[action](**config["action_args"])
 
+def main(config):
+    logger.info(f"Parsed config: {config}")
+    action = config["action"]
+    logger.info(f"Running action: {action}")
+    assert action in actions
+    dispatch_to_action(action)
 
 actions = dispatch.keys()
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Kick off pipeline run")
     parser.add_argument("--config_path", help="Path to the pipeline configuration file")
     args = parser.parse_args()
     config = parse_config(config_path=args.config_path)
-    print("Parsed config:", config)
-    action = config["action"]
-    print("Running action:", action)
-    assert action in actions
-    dispatch_to_action(action)
+    main(config)

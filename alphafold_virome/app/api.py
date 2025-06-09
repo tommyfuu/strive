@@ -4,7 +4,8 @@ import json
 import shlex
 import subprocess
 from alphafold_virome.app.container import run_with_docker, run_with_singulairity
-
+import logging
+logger = logging.getLogger(__name__)
 
 def parse_config(config_path: str):
     """Read config file to dictionary"""

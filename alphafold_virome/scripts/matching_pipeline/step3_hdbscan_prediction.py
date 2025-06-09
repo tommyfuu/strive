@@ -12,6 +12,9 @@ import matplotlib.patheffects as PathEffects
 from datetime import datetime
 import os
 
+import logging
+logger = logging.getLogger(__name__)
+
 # Fixed model parameters
 MIN_CLUSTER_SIZE = 10
 EPS = 0.1
@@ -53,8 +56,8 @@ def process_new_points(new_profile_path, clusterer, original_data):
     noise_data = X_new[~valid_mask]
     valid_indices = new_points.index[valid_mask]
 
-    print("\nDetailed clustering results for new points:")
-    print("----------------------------------------")
+    logger.info("\nDetailed clustering results for new points:")
+    logger.info("----------------------------------------")
     for i, (idx, label) in enumerate(zip(new_points.index, labels)):
         sample_id = (
             new_points.iloc[i].name
@@ -62,13 +65,13 @@ def process_new_points(new_profile_path, clusterer, original_data):
             else idx
         )
         status = "CLUSTERED" if label != -1 else "NOISE"
-        print(f"Sample {i+1}: ID={sample_id}, Status={status}, Cluster={label}")
+        logger.info(f"Sample {i+1}: ID={sample_id}, Status={status}, Cluster={label}")
 
     if len(valid_labels) == 0:
-        print("\nAll new points are labeled as noise (-1). No valid clusters assigned.")
+        logger.info("\nAll new points are labeled as noise (-1). No valid clusters assigned.")
     if len(noise_data) > 0:
-        print(f"\nNoise points (label=-1): {len(noise_data)}")
-        print("Noise point indices:", [i for i, l in enumerate(labels) if l == -1])
+        logger.info(f"\nNoise points (label=-1): {len(noise_data)}")
+        logger.info(f"Noise point indices: {[i for i, l in enumerate(labels) if l == -1]}")
 
     return valid_data, valid_labels, noise_data, valid_indices
 
@@ -107,7 +110,7 @@ def summarize_new_points_to_csv(
         )
     summary_df = pd.DataFrame(rows)
     summary_df.to_csv(csv_path, index=False)
-    print(f"Saved new points summary to {csv_path}")
+    logger.info(f"Saved new points summary to {csv_path}")
     return summary_df
 
 
@@ -173,8 +176,8 @@ def plot_default_tsne(
     # 8) Overlay valid new points (purple X)
     if valid_data is not None and len(valid_data) > 0:
         v_coords = coords[n_orig:]
-        print("New valid points t-SNE coords:", v_coords)
-        print("New valid points features:", valid_data)
+        logger.info(f"New valid points t-SNE coords: {v_coords}")
+        logger.info(f"New valid points features: {valid_data}")
         plt.scatter(
             v_coords[:, 0],
             v_coords[:, 1],
@@ -214,7 +217,7 @@ def plot_default_tsne(
     filename = f"{out_prefix}_{min_cluster_size}_{eps}_{min_samples}_thr{threshold}_{current_date}.png"
     plt.savefig(filename, dpi=300)
     plt.show()
-    print(f"Saved t-SNE plot to {filename}")
+    logger.info(f"Saved t-SNE plot to {filename}")
 
 
 def step3_hdbscan_prediction(
@@ -229,21 +232,21 @@ def step3_hdbscan_prediction(
     ## make output directory if it does not already exist
     os.makedirs(output, exist_ok=True)
     # Load the trained model
-    print(f"Loading HDBSCAN model from {model_path}...")
+    logger.info(f"Loading HDBSCAN model from {model_path}...")
     clusterer = load_hdbscan_model(model_path)
     # Load original data
-    print("Loading original data...")
+    logger.info("Loading original data...")
     original_df = pd.read_parquet(presence_absence_matrix_path)
     # Add cluster labels to original_df
     feat_cols = [c for c in original_df.columns if c != "cluster"]
     original_df["cluster"] = clusterer.labels_
     # Process new points
-    print("Processing new points...")
+    logger.info("Processing new points...")
     valid_data, valid_labels, noise_data, valid_indices = process_new_points(
         new_profile, clusterer, original_df
     )
     # Generate summary
-    print("Generating summary...")
+    logger.info("Generating summary...")
     summary_df = summarize_new_points_to_csv(
         clusterer,
         original_df,
@@ -254,9 +257,9 @@ def step3_hdbscan_prediction(
     )
     if visualize:
         # Plot visualizations
-        print("Generating visualizations...")
+        logger.info("Generating visualizations...")
         if len(valid_data) == 0:
-            print("All new points are noise. Skipping t-SNE visualization.")
+            logger.info("All new points are noise. Skipping t-SNE visualization.")
         else:
             plot_default_tsne(
                 original_df,
@@ -268,7 +271,7 @@ def step3_hdbscan_prediction(
                 threshold=tsne_threshold,
                 out_prefix=os.path.join(output, "tsne_cluster_plot"),
             )
-    print("Done! Check the output files for results.")
+    logger.info("Done! Check the output files for results.")
 
 
 # ------------------- MAIN -------------------
