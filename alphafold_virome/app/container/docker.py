@@ -6,6 +6,8 @@ from subprocess import check_call, run
 import os
 from shlex import quote
 
+import logging
+logger = logging.getLogger(__name__)
 
 def build_docker_image(tag: str = "0.1"):
     """rebuilds the docker image with a given tag"""
@@ -20,7 +22,7 @@ def build_docker_image(tag: str = "0.1"):
         quote(f"alphafold_virome:{tag}"),
         quote(os.getcwd()),
     ]
-    print(f"running {cmd}")
+    logger.info(f"running {cmd}")
     check_call(cmd)
 
 
@@ -64,5 +66,5 @@ def run_with_docker(
             f"python3 /workspace/alphafold_virome/app/main.py "
             f"--config_path {config_path_container}",
         ]
-    print(f"running {cmd}")
+    logger.info(f"running {cmd}")
     run(cmd)
