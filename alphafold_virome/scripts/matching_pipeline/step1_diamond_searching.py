@@ -17,13 +17,13 @@ def run_command(cmd: list, cwd: str = None):
         cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True
     )
     if result.returncode != 0:
-        logger.error(f"ERROR ({result.returncode}):\n{result.stdout}", file=sys.stderr)
+        logger.error(f"ERROR ({result.returncode}):\n{result.stdout}")
         sys.exit(result.returncode)
     logger.info(result.stdout)
 
 
 def step1_diamond_searching(
-    ref_fasta: str, query_fasta: str, virus_id: str, output: str
+    ref_fasta: str, query_fasta: str, virus_id: str
 ):
 
     # 1. Locate the DIAMOND executable
@@ -35,15 +35,15 @@ def step1_diamond_searching(
     os.makedirs(diamond_outputs, exist_ok=True)
 
     if not os.path.isfile(diamond):
-        logger.error(f"Cannot find diamond executable at {diamond}", file=sys.stderr)
+        logger.error(f"Cannot find diamond executable at {diamond}")
         sys.exit(1)
 
     # 2. Create DIAMOND database from the reference FASTA
-    db_path = f"{diamond_outputs}/reference.dmnd"
+    db_path = f"reference.dmnd"
     run_command([diamond, "makedb", "--in", ref_fasta, "-d", db_path])
 
     # 3. Run BLASTP search (single-threaded)
-    out_path = f"{output}/matches_{virus_id}.tsv"
+    out_path = f"matches_{virus_id}.tsv"
     cmd = [
         diamond,
         "blastp",
@@ -87,12 +87,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--virus_id", default="new_virus_001", help="ID assigned to the new virus"
     )
-    parser.add_argument(
-        "--output",
-        default="m/workspace/pipeline_products/step1_diamond_outputs",
-        help="blastp output file",
-    )
     args = parser.parse_args()
     step1_diamond_searching(
-        args.ref_fasta, args.query_fasta, args.virus_id, args.output
+        args.ref_fasta, args.query_fasta, args.virus_id
     )
