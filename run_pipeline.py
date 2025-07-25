@@ -24,7 +24,7 @@ parser.add_argument(
     "--singularity",
     help="Run with singularity, otherwise run with docker",
     action="store_true",
-    default=True,
+    default=False,
 )
 parser.add_argument(
     "--config_path",
