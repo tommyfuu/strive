@@ -51,17 +51,18 @@ def get_representative_mapping(combined_data_path):
     if not os.path.exists(combined_data_path):
         raise FileNotFoundError(f"Combined data file not found: {combined_data_path}")
 
-    mapping_df = pd.read_csv(combined_data_path, index_col=0)
+    # mapping_df = pd.read_csv(combined_data_path, index_col=0, dtype=dtype_spec)
+    mapping_df = pd.read_csv(combined_data_path, usecols=["query_id", "representative"])
     return dict(zip(mapping_df["query_id"], mapping_df["representative"]))
 
 
-def step2_create_viral_profile(matches, presence_absence, output, virus_id, combined):
+def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
     # check if /workspace/pipeline_products/step2_viral_profile exists, if not create it
     os.makedirs("/workspace/pipeline_products/step2_viral_profile", exist_ok=True)
 
     logger.info(
         f"Arguments parsed: matches={matches}, presence_absence={presence_absence}, "
-        f"virus_id={virus_id}, output={output}, combined={combined}"
+        f"virus_id={virus_id}, combined={combined}"
     )
 
     # Load representative mapping
@@ -135,8 +136,8 @@ def step2_create_viral_profile(matches, presence_absence, output, virus_id, comb
     )
 
     ## save to parquet
-    profile_df.to_parquet(f"{output}/virus_id_{virus_id}.parquet", index=False)
-    logger.info(f"New profile written to {output}")
+    profile_df.to_parquet(f"virus_id_{virus_id}.parquet", index=False)
+    logger.info(f"New profile written to virus_id_{virus_id}.parquet")
 
 
 if __name__ == "__main__":
@@ -152,11 +153,6 @@ if __name__ == "__main__":
         help="Existing presence_absence_matrix_new.csv",
     )
     parser.add_argument(
-        "--output",
-        default="/workspace/pipeline_products/step2_viral_profile",
-        help="Output file path for new profile",
-    )
-    parser.add_argument(
         "--virus_id", default="new_virus_001", help="ID assigned to the new virus"
     )
     parser.add_argument(
@@ -166,5 +162,5 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     step2_create_viral_profile(
-        args.matches, args.presence_absence, args.output, args.virus_id, args.combined
+        args.matches, args.presence_absence, args.virus_id, args.combined
     )
