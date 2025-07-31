@@ -7,7 +7,8 @@
 process step1_diamond_searching {
 
     publishDir "pipeline_products/step1_diamond_outputs", mode: 'copy'
-    container 'alphafold_virome:0.1'
+    // container 'alphafold_virome:0.1' // Docker container 
+    container 'container/alphafold_virome.sif' // Apptainer container 
 
 
     input:
@@ -31,7 +32,8 @@ process step1_diamond_searching {
 process step2_create_viral_profile {
 
     publishDir "pipeline_products/step2_viral_profile", mode: 'copy'
-    container 'alphafold_virome:0.1'
+    // container 'alphafold_virome:0.1'
+    container 'container/alphafold_virome.sif' // Apptainer container 
 
 
     input:
