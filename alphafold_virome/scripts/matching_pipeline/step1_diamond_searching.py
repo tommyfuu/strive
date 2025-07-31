@@ -28,7 +28,7 @@ def step1_diamond_searching(
 
     # 1. Locate the DIAMOND executable
     diamond = "/workspace/executables/diamond"
-    output_dir = "/workspace/pipeline_products"
+    output_dir = "./pipeline_products"
     # mkdir if f'{output_dir}/step1_diamond_outputs' not exist
     os.makedirs(output_dir, exist_ok=True)
     diamond_outputs = f"{output_dir}/step1_diamond_outputs"
