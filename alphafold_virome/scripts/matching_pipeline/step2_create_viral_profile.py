@@ -58,7 +58,7 @@ def get_representative_mapping(combined_data_path):
 
 def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
     # check if /workspace/pipeline_products/step2_viral_profile exists, if not create it
-    os.makedirs("/workspace/pipeline_products/step2_viral_profile", exist_ok=True)
+    os.makedirs("./pipeline_products/step2_viral_profile", exist_ok=True)
 
     logger.info(
         f"Arguments parsed: matches={matches}, presence_absence={presence_absence}, "
