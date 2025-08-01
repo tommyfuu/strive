@@ -264,8 +264,11 @@ def extract_nonzero_features(new_profile_path, output_path=None):
         
         nonzero_summary.append({
             'sample_name': sample_name,
-            'non_zero_features': nonzero_features_str,
-            'feature_count': len(nonzero_cols)
+            # change column name
+            #'non_zero_features': nonzero_features_str,
+            'protein_super_families': nonzero_features_str,
+            #'feature_count': len(nonzero_cols)
+            'num_of_protein': len(nonzero_cols)
         })
         
         # Print progress for every 100 samples
@@ -277,10 +280,13 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     
     # Save to file
     if output_path is None:
-        output_path = new_profile_path.replace('.csv', '_nonzero_features.csv')
+        #output_path = new_profile_path.replace('.csv', 'nonzero_features.csv')
+
+        output_path = new_profile_path.replace('.csv', '_encoded_protein_superfamilies.csv')
     
     summary_df.to_csv(output_path, index=False)
-    print(f"Saved non-zero features summary to {output_path}")
+    #print(f"Saved non-zero features summary to {output_path}")
+    print(f"Saved encoded protein superfamilies summary to {output_path}")
     print(f"Summary: {len(summary_df)} samples processed")
     
     return summary_df
@@ -333,7 +339,9 @@ def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
         v_coords = coords[n_orig:]
         plt.scatter(
             v_coords[:, 0], v_coords[:, 1],
-            c='#7B1FA2',
+            ## First change from color purple to green
+            #c='#7B1FA2',
+            c='#1fa246',
             marker='+', s=150, linewidths=3,
             label='New valid', zorder=2
         )
