@@ -80,7 +80,6 @@ process step3_hdbscan_prediction {
     python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
         --new_profile ${virus_profile} \
         --model_path ${model_path} \
-        --output_dir ${publishedDir} \
         --presence_absence_og ${presence_absence_og} \
         --tsne_threshold ${tsne_threshold} \
         --min_cluster_size ${min_cluster_size} \
@@ -104,8 +103,10 @@ params.presence_absence = "${projectDir}/source_data/presence_absence_matrix_new
 params.combined = "${projectDir}/source_data/combined_data_updated.csv"
 
 // step 3 parameters
+// params.virus_profile = "${projectDir}/pipeline_products/step2_viral_profile/virus_id_${params.virus_id}.parquet" // this is correct but replaced by the following for temporary testing
+params.virus_profile = "${projectDir}/source_data/cluster_164_159_samples_epi0.csv"
 params.model_path = "${projectDir}/source_data/hdbscan_model_5_0_5_dedup_0623.pkl"
-params.presence_absence_og = "${projectDir}/source_data/presence_absence_matrix_og.fixed.parquet"
+params.presence_absence_og = "${projectDir}/source_data/presence_absence_dedup_oneliner.parquet"
 params.tsne_threshold = 50
 params.min_cluster_size = 5
 params.min_samples = 5
@@ -129,7 +130,8 @@ workflow {
     )
 
     step3_hdbscan_prediction(
-        step2_create_viral_profile.output[0],
+        // step2_create_viral_profile.output[0],
+        params.virus_profile,
         params.model_path,
         params.presence_absence_og,
         params.tsne_threshold,
