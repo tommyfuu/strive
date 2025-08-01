@@ -55,6 +55,42 @@ process step2_create_viral_profile {
     """
 }
 
+process step3_hdbscan_prediction {
+
+    publishDir "pipeline_products/step3_hdbscan_prediction", mode: 'copy'
+    // container 'alphafold_virome:0.1'
+    container 'container/alphafold_virome.sif' // Apptainer container 
+
+    input:
+        path virus_profile
+        path model_path
+        path presence_absence_og
+        val tsne_threshold
+        val min_cluster_size
+        val min_samples 
+        val eps
+        val run_jaccard
+        val extract_nonzero
+
+    output:
+        path "new_points_summary.csv"
+
+    script:
+    """
+    python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
+        --new_profile ${virus_profile} \
+        --model_path ${model_path} \
+        --output_dir ${publishedDir} \
+        --presence_absence_og ${presence_absence_og} \
+        --tsne_threshold ${tsne_threshold} \
+        --min_cluster_size ${min_cluster_size} \
+        --min_samples ${min_samples} \
+        --eps ${eps} \
+        --run_jaccard ${run_jaccard} \
+        --extract_nonzero ${extract_nonzero}
+    """
+
+}
 
 // Primary input (file of input files, one per line)
 
@@ -66,6 +102,17 @@ params.virus_id = "new_virus_001"
 // step 2 parameters 
 params.presence_absence = "${projectDir}/source_data/presence_absence_matrix_new.fixed.parquet"
 params.combined = "${projectDir}/source_data/combined_data_updated.csv"
+
+// step 3 parameters
+params.model_path = "${projectDir}/source_data/hdbscan_model_5_0_5_dedup_0623.pkl"
+params.presence_absence_og = "${projectDir}/source_data/presence_absence_matrix_og.fixed.parquet"
+params.tsne_threshold = 50
+params.min_cluster_size = 5
+params.min_samples = 5
+params.eps = 0
+params.run_jaccard = true
+params.extract_nonzero = true
+
 
 workflow {
     step1_diamond_searching(
@@ -79,5 +126,17 @@ workflow {
         params.combined,
         step1_diamond_searching.output[0],
         params.virus_id
+    )
+
+    step3_hdbscan_prediction(
+        step2_create_viral_profile.output[0],
+        params.model_path,
+        params.presence_absence_og,
+        params.tsne_threshold,
+        params.min_cluster_size,
+        params.min_samples,
+        params.eps,
+        params.run_jaccard,
+        params.extract_nonzero
     )
 }
