@@ -683,6 +683,109 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     
 #     return filtered_df, feat_cols, id_col
 
+def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_cluster_size, eps, min_samples, tsne_threshold,
+                            run_jaccard='false', extract_nonzero='false'):
+    """
+    Main function to run HDBSCAN prediction and analysis
+    """
+    
+    # Optional: Extract non-zero features first if requested
+    os.makedirs("./pipeline_products/step3_hdbscan_prediction", exist_ok=True)
+    if extract_nonzero.lower() == 'true':
+        print("=== Extracting Non-Zero Features ===")
+        # nonzero_output_path = args.nonzero_output
+        # if nonzero_output_path is None:
+        #     nonzero_output_path = args.new_profile.replace('.csv', '_nonzero_features.csv')
+        
+        # nonzero_summary = extract_nonzero_features(args.new_profile, f'{args.output_dir}/nonzero_features_summary.csv')
+        nonzero_summary = extract_nonzero_features(new_profile, 'nonzero_features_summary.csv')
+        print("Non-zero features extraction completed.\n")
+
+    # 1) Load the HDBSCAN model
+    # model_path = os.path.join(args.model_dir, MODEL_FILENAME)
+    clusterer = load_hdbscan_model(model_path)
+
+    # 2) Preprocess the original dataset so features align exactly as during training
+    original_df, feat_cols, id_col = preprocess_original_data(presence_absence_og, clusterer)
+
+    # 3) Process new points using the same feat_cols
+    print("\nProcessing new points...")
+    valid_data, valid_labels, noise_data, valid_indices, valid_names = process_new_points(
+        new_profile, clusterer, feat_cols
+    )
+
+    # 4) Save summary CSV for valid new points (ONLY CALL ONCE)
+    # summary_output_path = f'{args.output_dir}/new_points_summary.csv'
+    summary_output_path = f'new_points_summary.csv'
+    summary_results = None  # Initialize
+    
+    if valid_data is not None and len(valid_data) > 0:
+        summary_results = summarize_new_points_to_csv(
+            clusterer, original_df,
+            valid_data, valid_labels,
+            csv_path=summary_output_path,
+            valid_indices=valid_indices,
+            valid_names=valid_names
+        )
+    else:
+        print("No valid new points to summarize (all predicted as noise).")
+
+    # 5) Generate t-SNE visualization if there are valid points
+    if valid_data is None or len(valid_data) == 0:
+        print("All new points are predicted as noise. Skipping t-SNE visualization.")
+    else:
+        plot_default_tsne(
+            original_df,
+            feat_cols,
+            # MIN_CLUSTER_SIZE, EPS, MIN_SAMPLES,
+            min_cluster_size, eps, min_samples,
+            valid_data=valid_data,
+            valid_labels=valid_labels,
+            threshold=tsne_threshold,
+            # out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
+            out_prefix= "tsne_cluster_plot"
+        )
+
+    # 6) Run Jaccard analysis if requested
+    if run_jaccard.lower() == 'true':
+        if summary_results is not None:  # Reuse results from step 4
+            
+            # Process each cluster that has new samples
+            for cluster_id, (original_members, new_members) in summary_results['cluster_info'].items():
+                print(f"\n=== Processing Cluster {cluster_id} ===")
+                print(f"Original members: {len(original_members)}")
+                print(f"New members: {len(new_members)}")
+                
+                # Get new samples data for this cluster
+                new_samples_data = summary_results['new_samples_data'][cluster_id]
+                
+                # Run Jaccard analysis with new samples highlighted
+                jaccard_results = jaccard_analysis_integrated(
+                    original_df, 
+                    feat_cols,
+                    id_col,
+                    cluster_id,
+                    # MIN_CLUSTER_SIZE,
+                    # EPS,
+                    # MIN_SAMPLES,
+                    min_cluster_size,
+                    eps,
+                    min_samples,
+                    new_samples=(new_members, new_samples_data),
+                    # output_dir=args.output_dir
+                    output_dir="./",
+                )
+                
+                if jaccard_results:
+                    print(f"Completed Jaccard analysis for cluster {cluster_id}")
+                    # print(f"Files saved in: {args.output_dir}")
+                else:
+                    print(f"Jaccard analysis failed for cluster {cluster_id}")
+        else:
+            print("\nNo valid new points to analyze. Skipping Jaccard analysis.")
+
+    print("Done! Check the output CSV and any generated plots.")
+
 # -----------------------------------------------------------------------------
 # MAIN SCRIPT
 # -----------------------------------------------------------------------------
@@ -697,8 +800,8 @@ if __name__ == "__main__":
                         help='the HDBSCAN model file path')
     # parser.add_argument('--output_summary', default='new_points_summary.csv',
     #                     help='Filename to save prediction summary (CSV)')
-    parser.add_argument('--output_dir', default='/home2/cf497/Alphafold_virome/pipeline_products/step3_hdbscan_prediction',
-                        help='Directory to save output files')
+    # parser.add_argument('--output_dir', default='/home2/cf497/Alphafold_virome/pipeline_products/step3_hdbscan_prediction',
+    #                     help='Directory to save output files')
     parser.add_argument('--tsne_threshold', type=int, default=50,
                         help='Cluster size threshold for t-SNE visualization')
     parser.add_argument('--min_cluster_size', type=int, default=5, help='Minimum cluster size for HDBSCAN')
@@ -728,95 +831,106 @@ if __name__ == "__main__":
     #                     help='Output path for non-zero features summary')
     
     args = parser.parse_args()
+    step3_hdbscan_prediction(args.model_path, args.new_profile, args.presence_absence_og,
+                            args.min_cluster_size, args.eps, args.min_samples,
+                            args.tsne_threshold,
+                            run_jaccard=args.run_jaccard,
+                            extract_nonzero=args.extract_nonzero)
+                            
 
-    # Optional: Extract non-zero features first if requested
-    if args.extract_nonzero.lower() == 'true':
-        print("=== Extracting Non-Zero Features ===")
-        # nonzero_output_path = args.nonzero_output
-        # if nonzero_output_path is None:
-        #     nonzero_output_path = args.new_profile.replace('.csv', '_nonzero_features.csv')
-        
-        nonzero_summary = extract_nonzero_features(args.new_profile, f'{args.output_dir}/nonzero_features_summary.csv')
-        print("Non-zero features extraction completed.\n")
-
-    # 1) Load the HDBSCAN model
-    # model_path = os.path.join(args.model_dir, MODEL_FILENAME)
-    clusterer = load_hdbscan_model(args.model_path)
-
-    # 2) Preprocess the original dataset so features align exactly as during training
-    original_df, feat_cols, id_col = preprocess_original_data(args.presence_absence_og, clusterer)
-
-    # 3) Process new points using the same feat_cols
-    print("\nProcessing new points...")
-    valid_data, valid_labels, noise_data, valid_indices, valid_names = process_new_points(
-        args.new_profile, clusterer, feat_cols
-    )
-
-    # 4) Save summary CSV for valid new points (ONLY CALL ONCE)
-    summary_output_path = f'{args.output_dir}/new_points_summary.csv'
-    summary_results = None  # Initialize
+# def step3_hdbscan_prediction(args):
+#     """
+#     Main function to run HDBSCAN prediction and analysis
+#     """
     
-    if valid_data is not None and len(valid_data) > 0:
-        summary_results = summarize_new_points_to_csv(
-            clusterer, original_df,
-            valid_data, valid_labels,
-            csv_path=summary_output_path,
-            valid_indices=valid_indices,
-            valid_names=valid_names
-        )
-    else:
-        print("No valid new points to summarize (all predicted as noise).")
+#     # Optional: Extract non-zero features first if requested
+#     if args.extract_nonzero.lower() == 'true':
+#         print("=== Extracting Non-Zero Features ===")
+#         # nonzero_output_path = args.nonzero_output
+#         # if nonzero_output_path is None:
+#         #     nonzero_output_path = args.new_profile.replace('.csv', '_nonzero_features.csv')
+        
+#         nonzero_summary = extract_nonzero_features(args.new_profile, f'{args.output_dir}/nonzero_features_summary.csv')
+#         print("Non-zero features extraction completed.\n")
 
-    # 5) Generate t-SNE visualization if there are valid points
-    if valid_data is None or len(valid_data) == 0:
-        print("All new points are predicted as noise. Skipping t-SNE visualization.")
-    else:
-        plot_default_tsne(
-            original_df,
-            feat_cols,
-            # MIN_CLUSTER_SIZE, EPS, MIN_SAMPLES,
-            args.min_cluster_size, args.eps, args.min_samples,
-            valid_data=valid_data,
-            valid_labels=valid_labels,
-            threshold=args.tsne_threshold,
-            out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
-        )
+#     # 1) Load the HDBSCAN model
+#     # model_path = os.path.join(args.model_dir, MODEL_FILENAME)
+#     clusterer = load_hdbscan_model(args.model_path)
 
-    # 6) Run Jaccard analysis if requested
-    if args.run_jaccard.lower() == 'true':
-        if summary_results is not None:  # Reuse results from step 4
+#     # 2) Preprocess the original dataset so features align exactly as during training
+#     original_df, feat_cols, id_col = preprocess_original_data(args.presence_absence_og, clusterer)
+
+#     # 3) Process new points using the same feat_cols
+#     print("\nProcessing new points...")
+#     valid_data, valid_labels, noise_data, valid_indices, valid_names = process_new_points(
+#         args.new_profile, clusterer, feat_cols
+#     )
+
+#     # 4) Save summary CSV for valid new points (ONLY CALL ONCE)
+#     summary_output_path = f'{args.output_dir}/new_points_summary.csv'
+#     summary_results = None  # Initialize
+    
+#     if valid_data is not None and len(valid_data) > 0:
+#         summary_results = summarize_new_points_to_csv(
+#             clusterer, original_df,
+#             valid_data, valid_labels,
+#             csv_path=summary_output_path,
+#             valid_indices=valid_indices,
+#             valid_names=valid_names
+#         )
+#     else:
+#         print("No valid new points to summarize (all predicted as noise).")
+
+#     # 5) Generate t-SNE visualization if there are valid points
+#     if valid_data is None or len(valid_data) == 0:
+#         print("All new points are predicted as noise. Skipping t-SNE visualization.")
+#     else:
+#         plot_default_tsne(
+#             original_df,
+#             feat_cols,
+#             # MIN_CLUSTER_SIZE, EPS, MIN_SAMPLES,
+#             args.min_cluster_size, args.eps, args.min_samples,
+#             valid_data=valid_data,
+#             valid_labels=valid_labels,
+#             threshold=args.tsne_threshold,
+#             out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
+#         )
+
+#     # 6) Run Jaccard analysis if requested
+#     if args.run_jaccard.lower() == 'true':
+#         if summary_results is not None:  # Reuse results from step 4
             
-            # Process each cluster that has new samples
-            for cluster_id, (original_members, new_members) in summary_results['cluster_info'].items():
-                print(f"\n=== Processing Cluster {cluster_id} ===")
-                print(f"Original members: {len(original_members)}")
-                print(f"New members: {len(new_members)}")
+#             # Process each cluster that has new samples
+#             for cluster_id, (original_members, new_members) in summary_results['cluster_info'].items():
+#                 print(f"\n=== Processing Cluster {cluster_id} ===")
+#                 print(f"Original members: {len(original_members)}")
+#                 print(f"New members: {len(new_members)}")
                 
-                # Get new samples data for this cluster
-                new_samples_data = summary_results['new_samples_data'][cluster_id]
+#                 # Get new samples data for this cluster
+#                 new_samples_data = summary_results['new_samples_data'][cluster_id]
                 
-                # Run Jaccard analysis with new samples highlighted
-                jaccard_results = jaccard_analysis_integrated(
-                    original_df, 
-                    feat_cols,
-                    id_col,
-                    cluster_id,
-                    # MIN_CLUSTER_SIZE,
-                    # EPS,
-                    # MIN_SAMPLES,
-                    args.min_cluster_size,
-                    args.eps,
-                    args.min_samples,
-                    new_samples=(new_members, new_samples_data),
-                    output_dir=args.output_dir
-                )
+#                 # Run Jaccard analysis with new samples highlighted
+#                 jaccard_results = jaccard_analysis_integrated(
+#                     original_df, 
+#                     feat_cols,
+#                     id_col,
+#                     cluster_id,
+#                     # MIN_CLUSTER_SIZE,
+#                     # EPS,
+#                     # MIN_SAMPLES,
+#                     args.min_cluster_size,
+#                     args.eps,
+#                     args.min_samples,
+#                     new_samples=(new_members, new_samples_data),
+#                     output_dir=args.output_dir
+#                 )
                 
-                if jaccard_results:
-                    print(f"Completed Jaccard analysis for cluster {cluster_id}")
-                    print(f"Files saved in: {args.output_dir}")
-                else:
-                    print(f"Jaccard analysis failed for cluster {cluster_id}")
-        else:
-            print("\nNo valid new points to analyze. Skipping Jaccard analysis.")
+#                 if jaccard_results:
+#                     print(f"Completed Jaccard analysis for cluster {cluster_id}")
+#                     print(f"Files saved in: {args.output_dir}")
+#                 else:
+#                     print(f"Jaccard analysis failed for cluster {cluster_id}")
+#         else:
+#             print("\nNo valid new points to analyze. Skipping Jaccard analysis.")
 
-    print("Done! Check the output CSV and any generated plots.")
+#     print("Done! Check the output CSV and any generated plots.")
