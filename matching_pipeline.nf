@@ -95,7 +95,8 @@ process step3_hdbscan_prediction {
 
 // step 1 parameters 
 params.ref_fasta = "${projectDir}/source_data/ref_database.fasta"
-params.query_fasta = "${projectDir}/example/remained_proteins_1005.fasta"
+// params.query_fasta = "${projectDir}/example/remained_proteins_1005.fasta"
+params.query_fasta = "${projectDir}/source_data/matching_pipeline_test.fasta" 
 params.virus_id = "new_virus_001"
 
 // step 2 parameters 
@@ -104,7 +105,7 @@ params.combined = "${projectDir}/source_data/combined_data_updated.csv"
 
 // step 3 parameters
 // params.virus_profile = "${projectDir}/pipeline_products/step2_viral_profile/virus_id_${params.virus_id}.parquet" // this is correct but replaced by the following for temporary testing
-params.virus_profile = "${projectDir}/source_data/cluster_164_159_samples_epi0.csv"
+// params.virus_profile = "${projectDir}/source_data/cluster_164_159_samples_epi0.csv"
 params.model_path = "${projectDir}/source_data/hdbscan_model_5_0_5_dedup_0623.pkl"
 params.presence_absence_og = "${projectDir}/source_data/presence_absence_dedup_oneliner.parquet"
 params.tsne_threshold = 50
@@ -130,8 +131,8 @@ workflow {
     )
 
     step3_hdbscan_prediction(
-        // step2_create_viral_profile.output[0],
-        params.virus_profile,
+        step2_create_viral_profile.output[0],
+        // params.virus_profile,
         params.model_path,
         params.presence_absence_og,
         params.tsne_threshold,
