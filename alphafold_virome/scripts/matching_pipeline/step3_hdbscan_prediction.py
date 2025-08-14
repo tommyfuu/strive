@@ -107,8 +107,8 @@ def process_new_points(new_profile_path, clusterer, feat_cols):
         valid_names: actual names/IDs of valid new points
     """
     print(f"Loading new points from {new_profile_path}...")
-    new_points = pd.read_csv(new_profile_path)
-    # new_points = pd.read_parquet(new_profile_path)
+    # new_points = pd.read_csv(new_profile_path)
+    new_points = pd.read_parquet(new_profile_path)
     
     # Handle ID column
     id_col = None
@@ -119,6 +119,11 @@ def process_new_points(new_profile_path, clusterer, feat_cols):
     else:
         id_col = 'sample_id'
         sample_names = new_points.index.values
+        
+    if 'virus_id' in new_points.columns:
+        id_col = 'virus_id'
+        sample_names = new_points['virus_id'].values
+        new_points = new_points.drop(columns=['virus_id'])
     
     # Step 2: Ensure we have all feat_cols; fill missing columns with 0
     for c in feat_cols:
@@ -238,7 +243,9 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     pd.DataFrame: DataFrame with columns ['sample_name', 'non_zero_features']
     """
     print(f"Loading new profile data from {new_profile_path}...")
-    new_points = pd.read_csv(new_profile_path)
+    # new_points = pd.read_csv(new_profile_path)
+    # read in parquet file
+    new_points = pd.read_parquet(new_profile_path)
     
     # Handle ID column
     if 'Unnamed: 0' in new_points.columns:
@@ -247,6 +254,10 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     else:
         sample_names = new_points.index.values
         feature_data = new_points
+
+    if 'virus_id' in feature_data.columns:
+        sample_names = feature_data['virus_id'].values
+        feature_data = feature_data.drop(columns=['virus_id'])
     
     print(f"Processing {len(sample_names)} samples with {feature_data.shape[1]} features...")
     
@@ -792,10 +803,10 @@ def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_c
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description='Predict clusters for new samples using HDBSCAN approximate_predict')
-    # parser.add_argument('--new_profile', default='/home2/cf497/Alphafold_virome/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet',
-    #                     help='Path to new virome profile file (Parquet format)')
-    parser.add_argument('--new_profile', default='/home2/cf497/Alphafold_virome/source_data/cluster_164_159_samples_epi0.csv',
+    parser.add_argument('--new_profile', default='/home2/cf497/Alphafold_virome/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet',
                         help='Path to new virome profile file (Parquet format)')
+    # parser.add_argument('--new_profile', default='/home2/cf497/Alphafold_virome/source_data/cluster_164_159_samples_epi0.csv',
+    #                     help='Path to new virome profile file (Parquet format)')
     parser.add_argument('--model_path', default='/home2/cf497/Alphafold_virome/source_data/hdbscan_model_5_0_5_dedup_0623.pkl',
                         help='the HDBSCAN model file path')
     # parser.add_argument('--output_summary', default='new_points_summary.csv',
