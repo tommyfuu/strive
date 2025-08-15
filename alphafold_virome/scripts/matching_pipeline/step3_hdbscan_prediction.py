@@ -299,7 +299,7 @@ def extract_nonzero_features(new_profile_path, output_path=None):
 
 def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
                       valid_data=None, valid_labels=None,
-                      threshold=50, perplexity=5, random_state=42,
+                      threshold=50, perplexity=5, random_state=42, 
                       out_prefix="tsne_cluster_plot"):
     """
     Plot 2D t-SNE for non-noise original samples (colored by cluster size).
@@ -753,8 +753,8 @@ def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_c
             valid_data=valid_data,
             valid_labels=valid_labels,
             threshold=tsne_threshold,
-            # out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
-            out_prefix= "tsne_cluster_plot"
+            out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
+            # out_prefix= "tsne_cluster_plot"
         )
 
     # 6) Run Jaccard analysis if requested
