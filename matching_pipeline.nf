@@ -6,7 +6,7 @@
 
 process step1_diamond_searching {
 
-    publishDir "pipeline_products/step1_diamond_outputs", mode: 'copy'
+    publishDir "${params.output_dir}/step1_diamond_outputs", mode: 'copy'
     // container 'alphafold_virome:0.1' // Docker container 
     container 'container/alphafold_virome.sif' // Apptainer container 
 
@@ -31,7 +31,7 @@ process step1_diamond_searching {
 
 process step2_create_viral_profile {
 
-    publishDir "pipeline_products/step2_viral_profile", mode: 'copy'
+    publishDir "${params.output_dir}/step2_viral_profile", mode: 'copy'
     // container 'alphafold_virome:0.1'
     container 'container/alphafold_virome.sif' // Apptainer container 
 
@@ -57,7 +57,7 @@ process step2_create_viral_profile {
 
 process step3_hdbscan_prediction {
 
-    publishDir "pipeline_products/step3_hdbscan_prediction", mode: 'copy'
+    publishDir "${params.output_dir}/step3_hdbscan_prediction", mode: 'copy'
     // container 'alphafold_virome:0.1'
     container 'container/alphafold_virome.sif' // Apptainer container 
 
@@ -100,26 +100,16 @@ process step3_hdbscan_prediction {
 // Primary input (file of input files, one per line)
 
 // step 1 parameters 
-params.ref_fasta = "${projectDir}/source_data/ref_database.fasta"
-// params.query_fasta = "${projectDir}/example/remained_proteins_1005.fasta"
-params.query_fasta = "${projectDir}/source_data/matching_pipeline_test.fasta" 
-params.virus_id = "new_virus_001"
+params.ref_fasta = "${params.source_data_folder}/ref_database.fasta"
+params.query_fasta = "${params.source_data_folder}/${params.query_fasta_name}" 
 
 // step 2 parameters 
-params.presence_absence = "${projectDir}/source_data/presence_absence_matrix_new.fixed.parquet"
-params.combined = "${projectDir}/source_data/combined_data_updated.csv"
+params.presence_absence = "${params.source_data_folder}/presence_absence_matrix_new.fixed.parquet"
+params.combined = "${params.source_data_folder}/combined_data_updated.csv"
 
 // step 3 parameters
-// params.virus_profile = "${projectDir}/pipeline_products/step2_viral_profile/virus_id_${params.virus_id}.parquet" // this is correct but replaced by the following for temporary testing
-// params.virus_profile = "${projectDir}/source_data/cluster_164_159_samples_epi0.csv"
-params.model_path = "${projectDir}/source_data/hdbscan_model_5_0_5_dedup_0623.pkl"
-params.presence_absence_og = "${projectDir}/source_data/presence_absence_dedup_oneliner.parquet"
-params.tsne_threshold = 50
-params.min_cluster_size = 5
-params.min_samples = 5
-params.eps = 0
-params.run_jaccard = true
-params.extract_nonzero = true
+params.model_path = "${params.source_data_folder}/hdbscan_model_5_0_5_dedup_0623.pkl"
+params.presence_absence_og = "${params.source_data_folder}/presence_absence_dedup_oneliner.parquet"
 
 
 workflow {
@@ -138,7 +128,6 @@ workflow {
 
     step3_hdbscan_prediction(
         step2_create_viral_profile.output[0],
-        // params.virus_profile,
         params.model_path,
         params.presence_absence_og,
         params.tsne_threshold,
