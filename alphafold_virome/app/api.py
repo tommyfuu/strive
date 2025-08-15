@@ -3,7 +3,7 @@
 import json
 import shlex
 import subprocess
-from alphafold_virome.app.container import run_with_docker, run_with_singulairity
+from alphafold_virome.app.container import build_singularity_image, build_docker_image, run_with_docker, run_with_singulairity
 import logging
 logger = logging.getLogger(__name__)
 
@@ -33,7 +33,6 @@ def setup():
     model_setup()
     db_setup()
 
-
 def run_with_container(
     config_path: str,
     tag: str = 0.01,
@@ -50,3 +49,16 @@ def run_with_container(
         run_with_docker(
             config_path=config_path, tag=tag, interactive=interactive, build=build
         )
+
+def build_container(
+    config_path: str,
+    tag: str = 0.01,
+    interactive: bool = False,
+    build: bool = False,
+    singularity: bool = False,
+):
+    """Thin wrapper for building docker and singularity containers"""
+    if singularity:
+        build_singularity_image()
+    else:
+        build_docker_image(tag = tag)
