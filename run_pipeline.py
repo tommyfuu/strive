@@ -1,4 +1,4 @@
-from alphafold_virome.app.api import run_with_container
+from alphafold_virome.app.api import run_with_container, build_container
 
 # from alphafold_virome.app.container import build_singularity_image
 import os
@@ -60,10 +60,19 @@ else:
 
 
 if __name__ == "__main__":
-    run_with_container(
-        config_path=config_path,
-        tag=tag,
-        interactive=interactive,
-        build=build,
-        singularity=singularity,
-    )
+    if build:
+        build_container(
+            config_path=config_path,
+            tag=tag,
+            interactive=interactive,
+            build=build,
+            singularity=singularity,
+        )
+    else:
+        run_with_container(
+            config_path=config_path,
+            tag=tag,
+            interactive=interactive,
+            build=build,
+            singularity=singularity,
+        )
