@@ -83,6 +83,8 @@ process step3_hdbscan_prediction {
 
     script:
     """
+    export MPLCONFIGDIR=\$PWD/mpl_cache
+    mkdir -p \$MPLCONFIGDIR
     python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
         --new_profile ${virus_profile} \
         --model_path ${model_path} \
@@ -113,6 +115,9 @@ params.presence_absence_og = "${params.source_data_folder}/presence_absence_dedu
 
 
 workflow {
+
+    
+
     step1_diamond_searching(
         params.ref_fasta,
         params.query_fasta,
