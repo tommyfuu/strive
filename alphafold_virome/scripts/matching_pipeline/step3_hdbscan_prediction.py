@@ -753,8 +753,7 @@ def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_c
             valid_data=valid_data,
             valid_labels=valid_labels,
             threshold=tsne_threshold,
-            out_prefix=os.path.join(args.output_dir, "tsne_cluster_plot")
-            # out_prefix= "tsne_cluster_plot"
+            out_prefix= "tsne_cluster_plot"
         )
 
     # 6) Run Jaccard analysis if requested
