@@ -7,9 +7,6 @@
 process step1_diamond_searching {
 
     publishDir "${params.output_dir}/step1_diamond_outputs", mode: 'copy'
-    // container 'alphafold_virome:0.1' // Docker container 
-    container 'container/alphafold_virome.sif' // Apptainer container 
-
 
     input:
         path ref_fasta
@@ -32,8 +29,6 @@ process step1_diamond_searching {
 process step2_create_viral_profile {
 
     publishDir "${params.output_dir}/step2_viral_profile", mode: 'copy'
-    // container 'alphafold_virome:0.1'
-    container 'container/alphafold_virome.sif' // Apptainer container 
 
 
     input:
@@ -58,8 +53,6 @@ process step2_create_viral_profile {
 process step3_hdbscan_prediction {
 
     publishDir "${params.output_dir}/step3_hdbscan_prediction", mode: 'copy'
-    // container 'alphafold_virome:0.1'
-    container 'container/alphafold_virome.sif' // Apptainer container 
 
     input:
         path virus_profile
