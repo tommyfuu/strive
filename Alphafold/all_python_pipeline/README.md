@@ -16,6 +16,10 @@ This pipeline automates the entire process of protein structure prediction, from
 
 ## Pipeline Workflow
 
+![Training Pipeline Flowchart](training_pipeline_flowchart.png)
+
+### Core Pipeline Steps
+
 ```
 1. process_fasta.py
    └─> Split long sequences into chunks (default: 2000 aa)
@@ -32,6 +36,8 @@ This pipeline automates the entire process of protein structure prediction, from
 5. matching_0425.py
    └─> Filter by sequence length & rename PDB files
 ```
+
+The flowchart above shows the complete training pipeline including downstream clustering and analysis steps. The scripts documented in this README focus on the core AlphaFold prediction workflow (steps 1-5 above).
 
 ## Prerequisites
 
