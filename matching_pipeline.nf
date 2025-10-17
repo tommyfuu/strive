@@ -57,13 +57,14 @@ process step3_hdbscan_prediction {
     input:
         path virus_profile
         path model_path
-        path presence_absence_og
+        path original_data
         val tsne_threshold
         val min_cluster_size
         val min_samples 
         val eps
         val run_jaccard
         val extract_nonzero
+        val generate_tsne
 
     output:
         path("new_points_summary.csv")
@@ -81,13 +82,14 @@ process step3_hdbscan_prediction {
     python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
         --new_profile ${virus_profile} \
         --model_path ${model_path} \
-        --presence_absence_og ${presence_absence_og} \
+        --original_data ${original_data} \
         --tsne_threshold ${tsne_threshold} \
         --min_cluster_size ${min_cluster_size} \
         --min_samples ${min_samples} \
         --eps ${eps} \
         --run_jaccard ${run_jaccard} \
-        --extract_nonzero ${extract_nonzero}
+        --extract_nonzero ${extract_nonzero} \
+        --generate_tsne ${params.generate_tsne}
     """
 
 }
@@ -104,7 +106,7 @@ params.combined = "${params.source_data_folder}/combined_data_updated.csv"
 
 // step 3 parameters
 params.model_path = "${params.source_data_folder}/hdbscan_model_5_0_5_dedup_0623.pkl"
-params.presence_absence_og = "${params.source_data_folder}/presence_absence_dedup_oneliner.parquet"
+params.original_data = "${params.source_data_folder}/presence_absence_dedup_oneliner.parquet"
 
 
 workflow {
@@ -127,12 +129,13 @@ workflow {
     step3_hdbscan_prediction(
         step2_create_viral_profile.output[0],
         params.model_path,
-        params.presence_absence_og,
+        params.original_data,
         params.tsne_threshold,
         params.min_cluster_size,
         params.min_samples,
         params.eps,
         params.run_jaccard,
-        params.extract_nonzero
+        params.extract_nonzero,
+        params.generate_tsne
     )
 }
