@@ -171,8 +171,8 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
     """
     Build a DataFrame where each row corresponds to a unique cluster:
       - cluster: cluster ID
-      - existing_members: comma-separated list of original-data sample names in that cluster
-      - new_members: comma-separated list of newly predicted sample names in that cluster
+      - protein_super_families: comma-separated list of original-data sample names in that cluster
+      - newly_matched_virus: comma-separated list of newly predicted sample names in that cluster
     Each cluster will appear only once in the output.
     
     Returns:
@@ -203,8 +203,8 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
         # Create separate columns for existing and new members (CSV output only)
         summary_data.append({
             'cluster': lbl,
-            'existing_members': ", ".join(map(str, original_members)),
-            'new_members': ", ".join(map(str, new_members))
+            'protein_super_families': ", ".join(map(str, original_members)),
+            'newly_matched_virus': ", ".join(map(str, new_members))
         })
     
     # Convert to DataFrame for CSV output
@@ -215,7 +215,7 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
     
     summary_df.to_csv(csv_path, index=False)
     print(f"Saved cluster summary to {csv_path} ({len(summary_df)} unique clusters)")
-    print(f"Format: cluster | existing_members | new_members")
+    print(f"Format: cluster | protein_super_families | newly_matched_virus")
     
     # *** VERIFICATION: Print structure for debugging ***
     print(f"cluster_info structure (for Jaccard compatibility):")
@@ -267,18 +267,22 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     for i, sample_name in enumerate(sample_names):
         # Get the row data
         row_data = feature_data.iloc[i]
-        
         # Find columns where value is non-zero (> 0)
         nonzero_cols = row_data[row_data > 0].index.tolist()
         
         # Join column names with commas
         nonzero_features_str = ",".join(nonzero_cols)
         
+        
         nonzero_summary.append({
             'sample_name': sample_name,
-            'non_zero_features': nonzero_features_str,
-            'feature_count': len(nonzero_cols)
+            # change column name
+            #'non_zero_features': nonzero_features_str,
+            'protein_super_families': nonzero_features_str,
+            #'feature_count': len(nonzero_cols)
+            'num_of_protein': len(nonzero_cols)
         })
+        
         
         # Print progress for every 100 samples
         if (i + 1) % 100 == 0 or (i + 1) == len(sample_names):
@@ -289,7 +293,7 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     
     # Save to file
     if output_path is None:
-        output_path = new_profile_path.replace('.csv', '_nonzero_features.csv')
+        output_path = new_profile_path.replace('.csv', '_encoded_protein_superfamilies.csv')
     
     summary_df.to_csv(output_path, index=False)
     print(f"Saved non-zero features summary to {output_path}")
@@ -299,7 +303,7 @@ def extract_nonzero_features(new_profile_path, output_path=None):
 
 def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
                       valid_data=None, valid_labels=None,
-                      threshold=50, perplexity=5, random_state=42, 
+                      threshold=50, perplexity=5, random_state=42,
                       out_prefix="tsne_cluster_plot"):
     """
     Plot 2D t-SNE for non-noise original samples (colored by cluster size).
@@ -345,22 +349,30 @@ def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
         v_coords = coords[n_orig:]
         plt.scatter(
             v_coords[:, 0], v_coords[:, 1],
-            c='#7B1FA2',
+            ## First change from color purple to green
+            #c='#7B1FA2',
+            c='#1fa246',
             marker='+', s=150, linewidths=3,
-            label='New valid', zorder=2
+            label='New valid', alpha=0.9
         )
-
+    
+    # Get clusters that have new samples for highlighting
+    clusters_with_new_samples = set(valid_labels) if valid_labels is not None and len(valid_labels) > 0 else set()
+    
     unique_labels_tsne = np.unique(cluster_labels)
     for lbl in unique_labels_tsne:
         pts = coords[:n_orig][cluster_labels == lbl]
         if len(pts) == 0:
             continue
         centroid = pts.mean(axis=0)
+        # Use green color for clusters with new samples, black otherwise
+        label_color = '#1fa246' if lbl in clusters_with_new_samples else 'black'
         plt.text(
             centroid[0], centroid[1], str(lbl),
-            fontsize=14, color='black',
+            fontsize=14, color=label_color,
             ha='center', va='center', weight='bold',
-            path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')]
+            path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            zorder=1
         )
 
     plt.title(f'Cluster Visualization with t-SNE (size ≥ {threshold})')
@@ -609,92 +621,93 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     print(f"=== Jaccard Analysis Complete for Cluster {cluster_id} ===\n")
     return results
 
-# def load_data_for_jaccard_analysis(matrix_path, cluster_summary_path, target_cluster):
-#     """
-#     Load data specifically for Jaccard analysis from separate files
+def load_data_for_jaccard_analysis(matrix_path, cluster_summary_path, target_cluster):
+    """
+    Load data specifically for Jaccard analysis from separate files
     
-#     Parameters:
-#     -----------
-#     matrix_path : str
-#         Path to presence_absence_matrix.parquet
-#     cluster_summary_path : str  
-#         Path to cluster summary CSV
-#     target_cluster : int
-#         Target cluster ID to analyze
+    Parameters:
+    -----------
+    matrix_path : str
+        Path to presence_absence_matrix.parquet
+    cluster_summary_path : str  
+        Path to cluster summary CSV
+    target_cluster : int
+        Target cluster ID to analyze
         
-#     Returns:
-#     --------
-#     tuple : (filtered_df, feat_cols, id_col) or (None, None, None) if cluster not found
-#     """
-#     print(f"Loading presence-absence matrix from {matrix_path}...")
-#     df_matrix = pd.read_parquet(matrix_path)
-#     print(f"Matrix loaded. Shape: {df_matrix.shape}")
+    Returns:
+    --------
+    tuple : (filtered_df, feat_cols, id_col) or (None, None, None) if cluster not found
+    """
+    print(f"Loading presence-absence matrix from {matrix_path}...")
+    df_matrix = pd.read_parquet(matrix_path)
+    print(f"Matrix loaded. Shape: {df_matrix.shape}")
     
-#     print(f"Loading cluster summary from {cluster_summary_path}...")
-#     cluster_summary = pd.read_csv(cluster_summary_path)
-#     print(f"Cluster summary loaded. Shape: {cluster_summary.shape}")
+    print(f"Loading cluster summary from {cluster_summary_path}...")
+    cluster_summary = pd.read_csv(cluster_summary_path)
+    print(f"Cluster summary loaded. Shape: {cluster_summary.shape}")
     
-#     # Extract target cluster sample IDs
-#     target_row = cluster_summary[cluster_summary['cluster'] == target_cluster]
-#     if target_row.empty:
-#         print(f"No data found for cluster {target_cluster} in summary file")
-#         return None, None, None
+    # Extract target cluster sample IDs
+    target_row = cluster_summary[cluster_summary['cluster'] == target_cluster]
+    if target_row.empty:
+        print(f"No data found for cluster {target_cluster} in summary file")
+        return None, None, None
     
-#     sample_ids_str = target_row['AllSampleIDs'].iloc[0]
-#     sample_ids = [id.strip() for id in sample_ids_str.split(',')]
-#     print(f"Found {len(sample_ids)} sample IDs for cluster {target_cluster}")
+    sample_ids_str = target_row['AllSampleIDs'].iloc[0]
+    sample_ids = [id.strip() for id in sample_ids_str.split(',')]
+    print(f"Found {len(sample_ids)} sample IDs for cluster {target_cluster}")
     
-#     # Check ID column name (should be 'Unnamed: 0' based on your data structure)
-#     id_col = 'Unnamed: 0'
-#     if id_col not in df_matrix.columns:
-#         print(f"Warning: Expected ID column '{id_col}' not found")
-#         print(f"Available columns: {list(df_matrix.columns[:5])}...")
-#         # Try to find the ID column  
-#         possible_id_cols = [col for col in df_matrix.columns if 'unnamed' in col.lower() or 'id' in col.lower()]
-#         if possible_id_cols:
-#             id_col = possible_id_cols[0]
-#             print(f"Using '{id_col}' as ID column")
-#         else:
-#             print("No suitable ID column found")
-#             return None, None, None
+    # Check ID column name (should be 'Unnamed: 0' based on your data structure)
+    id_col = 'Unnamed: 0'
+    if id_col not in df_matrix.columns:
+        print(f"Warning: Expected ID column '{id_col}' not found")
+        print(f"Available columns: {list(df_matrix.columns[:5])}...")
+        # Try to find the ID column  
+        possible_id_cols = [col for col in df_matrix.columns if 'unnamed' in col.lower() or 'id' in col.lower()]
+        if possible_id_cols:
+            id_col = possible_id_cols[0]
+            print(f"Using '{id_col}' as ID column")
+        else:
+            print("No suitable ID column found")
+            return None, None, None
     
-#     # Get available IDs and find matches
-#     available_ids = df_matrix[id_col].tolist()
-#     matched_ids = [id for id in sample_ids if id in available_ids]
+    # Get available IDs and find matches
+    available_ids = df_matrix[id_col].tolist()
+    matched_ids = [id for id in sample_ids if id in available_ids]
     
-#     print(f"Matched {len(matched_ids)} out of {len(sample_ids)} sample IDs")
-#     if len(matched_ids) == 0:
-#         print("No matching sample IDs found between cluster summary and matrix")
-#         return None, None, None
+    print(f"Matched {len(matched_ids)} out of {len(sample_ids)} sample IDs")
+    if len(matched_ids) == 0:
+        print("No matching sample IDs found between cluster summary and matrix")
+        return None, None, None
     
-#     # Filter matrix for these samples
-#     filtered_df = df_matrix[df_matrix[id_col].isin(matched_ids)].copy()
-#     feat_cols = [col for col in df_matrix.columns if col != id_col]
+    # Filter matrix for these samples
+    filtered_df = df_matrix[df_matrix[id_col].isin(matched_ids)].copy()
+    feat_cols = [col for col in df_matrix.columns if col != id_col]
     
-#     print(f"Filtered matrix shape: {filtered_df.shape}")
-#     print(f"Number of feature columns: {len(feat_cols)}")
+    print(f"Filtered matrix shape: {filtered_df.shape}")
+    print(f"Number of feature columns: {len(feat_cols)}")
     
-#     filtered_df['cluster'] = target_cluster
+    filtered_df['cluster'] = target_cluster
 
     
-#     # Verify all samples got cluster assignments
-#     unassigned = filtered_df['cluster'].isna().sum()
-#     if unassigned > 0:
-#         print(f"Warning: {unassigned} samples couldn't be assigned to clusters")
-#     else:
-#         print(f"Successfully assigned cluster information to all {len(filtered_df)} samples")
+    # Verify all samples got cluster assignments
+    unassigned = filtered_df['cluster'].isna().sum()
+    if unassigned > 0:
+        print(f"Warning: {unassigned} samples couldn't be assigned to clusters")
+    else:
+        print(f"Successfully assigned cluster information to all {len(filtered_df)} samples")
     
-#     # Show cluster distribution
-#     cluster_counts = filtered_df['cluster'].value_counts()
-#     print(f"Cluster distribution: {dict(cluster_counts)}")
+    # Show cluster distribution
+    cluster_counts = filtered_df['cluster'].value_counts()
+    print(f"Cluster distribution: {dict(cluster_counts)}")
     
-#     # Convert to boolean for Jaccard distance (like the original code)
-#     filtered_df[feat_cols] = (filtered_df[feat_cols] >= 1).astype(bool)
-#     print("Converted feature columns to boolean for Jaccard distance.")
+    # Convert to boolean for Jaccard distance (like the original code)
+    filtered_df[feat_cols] = (filtered_df[feat_cols] >= 1).astype(bool)
+    print("Converted feature columns to boolean for Jaccard distance.")
     
-#     return filtered_df, feat_cols, id_col
+    return filtered_df, feat_cols, id_col
 
-def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_cluster_size, eps, min_samples, tsne_threshold,
+
+def step3_hdbscan_prediction(model_path, new_profile, original_data, min_cluster_size, eps, min_samples, tsne_threshold,
                             run_jaccard='false', extract_nonzero='false'):
     """
     Main function to run HDBSCAN prediction and analysis
@@ -717,7 +730,7 @@ def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_c
     clusterer = load_hdbscan_model(model_path)
 
     # 2) Preprocess the original dataset so features align exactly as during training
-    original_df, feat_cols, id_col = preprocess_original_data(presence_absence_og, clusterer)
+    original_df, feat_cols, id_col = preprocess_original_data(original_data, clusterer)
 
     # 3) Process new points using the same feat_cols
     print("\nProcessing new points...")
@@ -748,7 +761,6 @@ def step3_hdbscan_prediction(model_path, new_profile, presence_absence_og, min_c
         plot_default_tsne(
             original_df,
             feat_cols,
-            # MIN_CLUSTER_SIZE, EPS, MIN_SAMPLES,
             min_cluster_size, eps, min_samples,
             valid_data=valid_data,
             valid_labels=valid_labels,
@@ -817,7 +829,7 @@ if __name__ == "__main__":
     parser.add_argument('--min_cluster_size', type=int, default=5, help='Minimum cluster size for HDBSCAN')
     parser.add_argument('--eps', type=float, default=0, help='Epsilon parameter for HDBSCAN')
     parser.add_argument('--min_samples', type=int, default=5, help='Minimum samples parameter for HDBSCAN')
-    parser.add_argument('--presence_absence_og', default='/home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner.parquet',
+    parser.add_argument('--original_data', default='/home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner.parquet',
                         help='Path to the original Parquet file used for training')
     
     # Add new arguments for Jaccard analysis
@@ -841,7 +853,7 @@ if __name__ == "__main__":
     #                     help='Output path for non-zero features summary')
     
     args = parser.parse_args()
-    step3_hdbscan_prediction(args.model_path, args.new_profile, args.presence_absence_og,
+    step3_hdbscan_prediction(args.model_path, args.new_profile, args.original_data,
                             args.min_cluster_size, args.eps, args.min_samples,
                             args.tsne_threshold,
                             run_jaccard=args.run_jaccard,
@@ -868,7 +880,7 @@ if __name__ == "__main__":
 #     clusterer = load_hdbscan_model(args.model_path)
 
 #     # 2) Preprocess the original dataset so features align exactly as during training
-#     original_df, feat_cols, id_col = preprocess_original_data(args.presence_absence_og, clusterer)
+#     original_df, feat_cols, id_col = preprocess_original_data(args.original_data, clusterer)
 
 #     # 3) Process new points using the same feat_cols
 #     print("\nProcessing new points...")
