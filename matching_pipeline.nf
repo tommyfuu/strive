@@ -13,8 +13,7 @@ process step1_diamond_searching {
         tuple val(virus_id), path(query_fasta)
 
     output:
-        path "matches_${virus_id}.tsv"
-        path 'reference.dmnd'
+        tuple path("matches_${virus_id}.tsv"), val(virus_id)
 
     script:
     """
@@ -33,28 +32,43 @@ process step2_create_viral_profile {
     input:
         path presence_absence
         path combined
-        path matches
-        val virus_id
+        tuple path(matches), val(virus_id)
 
     output:
-        path "virus_id_new_virus_001.parquet"
+        path "virus_id_${virus_id}.parquet"
 
     script:
     """
     python /workspace/alphafold_virome/scripts/matching_pipeline/step2_create_viral_profile.py \
         --matches ${matches} \
         --presence_absence ${presence_absence} \
-        --virus_id ${virus_id} \
+        --virus_id "${virus_id}" \
         --combined ${combined}
     """
 }
+
+
+process step2b_merge_viral_profiles {
+
+    input:
+      path virus_profiles
+      path virus_dir
+    output:
+      path "${virus_dir}"
+    script:
+    """
+    python /workspace/alphafold_virome/scripts/matching_pipeline/step2b_merge_viral_profiles.py \
+        --step_2_output_folder "${virus_dir}/step2_viral_profile"
+    """
+}
+
 
 process step3_hdbscan_prediction {
 
     publishDir "${params.output_dir}/step3_hdbscan_prediction", mode: 'copy'
 
     input:
-        path virus_profile
+        path virus_dir
         path model_path
         path original_data
         val tsne_threshold
@@ -79,7 +93,7 @@ process step3_hdbscan_prediction {
     export MPLCONFIGDIR=\$PWD/mpl_cache
     mkdir -p \$MPLCONFIGDIR
     python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
-        --new_profile ${virus_profile} \
+        --new_profile "${virus_dir}/step2_viral_profile/combined_viral_profiles.parquet" \
         --model_path ${model_path} \
         --original_data ${original_data} \
         --tsne_threshold ${tsne_threshold} \
@@ -119,23 +133,27 @@ workflow {
         virus_channel,
     )
 
-    // step2_create_viral_profile(
-    //     params.presence_absence,
-    //     params.combined,
-    //     step1_diamond_searching.output[0],
-    //     params.virus_id
-    // )
+    step2_profiles = step2_create_viral_profile(
+        params.presence_absence,
+        params.combined,
+        step1_diamond_searching.output
+    )
 
-    // step3_hdbscan_prediction(
-    //     step2_create_viral_profile.output[0],
-    //     params.model_path,
-    //     params.original_data,
-    //     params.tsne_threshold,
-    //     params.min_cluster_size,
-    //     params.min_samples,
-    //     params.eps,
-    //     params.run_jaccard,
-    //     params.extract_nonzero,
-    //     params.generate_tsne
-    // )
+    step2b_merge_viral_profiles(
+        step2_profiles.collect(), 
+        params.output_dir
+    )
+    
+    step3_hdbscan_prediction(
+        step2b_merge_viral_profiles.output[0],
+        params.model_path,
+        params.original_data,
+        params.tsne_threshold,
+        params.min_cluster_size,
+        params.min_samples,
+        params.eps,
+        params.run_jaccard,
+        params.extract_nonzero,
+        params.generate_tsne
+    )
 }

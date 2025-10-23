@@ -25,6 +25,15 @@
             "viral_profile": "/workspace/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet"
             }
         }
+    , "step2b_merge_viral_profiles":
+        {
+        "action_args": {
+            "step_2_output_folder" : "/workspace/pipeline_products/step2_viral_profile/"
+            },
+        "output_files": {
+            "viral_profile": "/workspace/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet"
+            }
+        }
     , "step3_hdbscan_prediction":
         {
         "action_args": {
