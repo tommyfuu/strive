@@ -6,6 +6,7 @@ from alphafold_virome.scripts.training_pipeline import process_fasta
 from alphafold_virome.scripts.matching_pipeline import (
     step1_diamond_searching,
     step2_create_viral_profile,
+    step2b_merge_viral_profiles,
     step3_hdbscan_prediction,
 )
 import os
@@ -18,11 +19,13 @@ dispatch = {
     "matching_pipeline": {
         "step1_diamond_search": step1_diamond_searching,
         "step2_create_viral_profile": step2_create_viral_profile,
+        "step2b_merge_viral_profiles": step2b_merge_viral_profiles,
         "step3_hdbscan_prediction": step3_hdbscan_prediction,
     },
     "diamond_search": step1_diamond_searching,
     "create_viral_profile": step2_create_viral_profile,
     "hdbscan_prediction": step3_hdbscan_prediction,
+    "merge_viral_profiles" : step2b_merge_viral_profiles,
 }
 
 
