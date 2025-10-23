@@ -28,12 +28,16 @@
     , "step3_hdbscan_prediction":
         {
         "action_args": {
-		"model_path":"/workspace/source_data/hdbscan/hdbscan_model_10_0.1_5.pkl",
-		"presence_absence_matrix_path" :"/workspace/source_data/presence_absence_matrix_new.fixed.parquet", 
-		"new_profile": "/workspace/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet",
-		"output":"/workspace/pipeline_products/step3_hdbscan_prediction",
-		"visualize":true,
-		"tsne_threshold":50
+            "new_profile": "/workspace/pipeline_products/step2_viral_profile/virus_id_new_virus_001.parquet",
+            "model_path":"/workspace/source_data/hdbscan_model_5_0_5_dedup_0623.pkl",
+            "tsne_threshold":50,
+            "min_cluster_size": 5,
+            "min_samples": 5,
+            "eps": 0,
+            "presence_absence_og": "/workspace/source_data/presence_absence_dedup_oneliner.parquet",
+            "run_jaccard": true,
+            "jaccard_clusters": "196",
+            "extract_nonzero": true
             },
         "output_files": {
             "viral_profile": "/workspace/pipeline_products/step3_hdbscan_prediction/new_points_summary.csv"
