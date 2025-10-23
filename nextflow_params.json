@@ -1,14 +1,13 @@
 {   "_comment1": "The source folder contains the provided ref_database.fasta, presence_absence_matrix_new.fixed.parquet, hdbscan_model_5_0_5_dedup_0623.pkl, presence_absence_dedup_oneliner.parquet as provided. It should also contain the user-provided viral genome fasta file (the query file). Please also ensure that the output_dir exists and is writable by the user running the pipeline.",
     "_comment2": "The rest of the arguments (min_cluster_size, min_samples, cluster_selection_epsilon, run_jacard, jacard_threshold) are arguments for step 3 of the pipeline for t-SNE plot generation.",
-    "source_data_folder": "/home2/cf497/Alphafold_virome/source_data",
-    "query_fasta_name": "GCA_038425495.1(Escherichia_phage_KS_A8_protein.fasta",
-    "virus_id": "new_virus_001",
-    "output_dir": "/home2/cf497/Alphafold_virome/pipeline_products",
+    "source_data_folder": "/home/wog4001/Alphafold_virome/source_data",
+    "output_dir": "/home/wog4001/Alphafold_virome/pipeline_products",
     "tsne_threshold": 50,
     "min_cluster_size": 5,
     "min_samples": 5,
     "eps": 0,
     "run_jaccard": true,
     "extract_nonzero": true,
-    "generate_tsne": false
+    "generate_tsne": false,
+    "virus_folder":"/home/wog4001/Alphafold_virome/source_data/viruses/"
 }
