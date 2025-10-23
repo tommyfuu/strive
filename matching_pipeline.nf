@@ -10,8 +10,7 @@ process step1_diamond_searching {
 
     input:
         path ref_fasta
-        path query_fasta
-        val virus_id
+        tuple val(virus_id), path(query_fasta)
 
     output:
         path "matches_${virus_id}.tsv"
@@ -22,7 +21,7 @@ process step1_diamond_searching {
     python /workspace/alphafold_virome/scripts/matching_pipeline/step1_diamond_searching.py \
         --ref_fasta ${ref_fasta} \
         --query_fasta ${query_fasta} \
-        --virus_id ${virus_id}
+        --virus_id "${virus_id}"
     """
 }
 
@@ -97,9 +96,11 @@ process step3_hdbscan_prediction {
 // Primary input (file of input files, one per line)
 
 // step 1 parameters 
-params.ref_fasta = "${params.source_data_folder}/ref_database.fasta"
-params.query_fasta = "${params.source_data_folder}/${params.query_fasta_name}" 
+params.ref_fasta = "${params.source_data_folder}/ref_database.fasta"    
 
+params.virus_files = "${params.virus_folder}/*.fasta"
+virus_channel = Channel.fromPath( params.virus_files, checkIfExists: true )
+                      .map { it -> [it.baseName, it] }
 // step 2 parameters 
 params.presence_absence = "${params.source_data_folder}/presence_absence_matrix_new.fixed.parquet"
 params.combined = "${params.source_data_folder}/combined_data_updated.csv"
@@ -115,27 +116,26 @@ workflow {
 
     step1_diamond_searching(
         params.ref_fasta,
-        params.query_fasta,
-        params.virus_id,
+        virus_channel,
     )
 
-    step2_create_viral_profile(
-        params.presence_absence,
-        params.combined,
-        step1_diamond_searching.output[0],
-        params.virus_id
-    )
+    // step2_create_viral_profile(
+    //     params.presence_absence,
+    //     params.combined,
+    //     step1_diamond_searching.output[0],
+    //     params.virus_id
+    // )
 
-    step3_hdbscan_prediction(
-        step2_create_viral_profile.output[0],
-        params.model_path,
-        params.original_data,
-        params.tsne_threshold,
-        params.min_cluster_size,
-        params.min_samples,
-        params.eps,
-        params.run_jaccard,
-        params.extract_nonzero,
-        params.generate_tsne
-    )
+    // step3_hdbscan_prediction(
+    //     step2_create_viral_profile.output[0],
+    //     params.model_path,
+    //     params.original_data,
+    //     params.tsne_threshold,
+    //     params.min_cluster_size,
+    //     params.min_samples,
+    //     params.eps,
+    //     params.run_jaccard,
+    //     params.extract_nonzero,
+    //     params.generate_tsne
+    // )
 }
