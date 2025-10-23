@@ -171,8 +171,8 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
     """
     Build a DataFrame where each row corresponds to a unique cluster:
       - cluster: cluster ID
-      - protein_super_families: comma-separated list of original-data sample names in that cluster
-      - newly_matched_virus: comma-separated list of newly predicted sample names in that cluster
+      - existing_viral_genomes: comma-separated list of original-data sample names in that cluster
+      - new_viral_genomes: comma-separated list of newly predicted sample names in that cluster
     Each cluster will appear only once in the output.
     
     Returns:
@@ -203,8 +203,8 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
         # Create separate columns for existing and new members (CSV output only)
         summary_data.append({
             'cluster': lbl,
-            'protein_super_families': ", ".join(map(str, original_members)),
-            'newly_matched_virus': ", ".join(map(str, new_members))
+            'existing_viral_genomes': ", ".join(map(str, original_members)),
+            'new_viral_genomes': ", ".join(map(str, new_members))
         })
     
     # Convert to DataFrame for CSV output
@@ -215,7 +215,7 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
     
     summary_df.to_csv(csv_path, index=False)
     print(f"Saved cluster summary to {csv_path} ({len(summary_df)} unique clusters)")
-    print(f"Format: cluster | protein_super_families | newly_matched_virus")
+    print(f"Format: cluster | existing_viral_genomes | new_viral_genomes")
     
     # *** VERIFICATION: Print structure for debugging ***
     print(f"cluster_info structure (for Jaccard compatibility):")
