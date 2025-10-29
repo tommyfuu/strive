@@ -13,38 +13,6 @@ import logging
 logger = logging.getLogger(__name__)
 
 
-def load_demo_data():
-    # Create pseudo_matches dataset from R script demonstration
-    data = {
-        "qseqid": ["new_prot1"] * 3 + ["new_prot2"] * 3 + ["new_prot3"] * 3,
-        "sseqid": [
-            "MGV-GENOME-0329325_33",
-            "MGV-GENOME-0332866_17",
-            "MGV-GENOME-0328101_32",
-            "MGV-GENOME-4428942_17",
-            "MGV-GENOME-0363650_33",
-            "MGV-GENOME-0276673_39",
-            "MGV-GENOME-4429729_32",
-            "MGV-GENOME-0326504_14",
-            "MGV-GENOME-0331094_20",
-        ],
-        "representative": ["MGV-GENOME-0209656_32"] * 9,
-        "pident": [98.5, 75.2, 82.3, 90.1, 90.1, 88.7, 60.4, 60.4, 99.9],
-        "length": [210, 210, 210, 150, 150, 150, 320, 320, 320],
-    }
-    df = pd.DataFrame(data)
-    df["mismatch"] = df["length"] - (df["length"] * df["pident"] / 100).round().astype(
-        int
-    )
-    df["gapopen"] = np.random.choice([0, 1, 2], size=len(df))
-    df["qstart"] = 1
-    df["qend"] = [210] * 3 + [150] * 3 + [320] * 3
-    df["sstart"] = 1
-    df["send"] = [210] * 3 + [150] * 3 + [320] * 3
-    df["evalue"] = [1e-50, 1e-10, 1e-20, 1e-5, 1e-6, 1e-4, 1e-2, 1e-3, 1e-100]
-    df["bitscore"] = [500, 200, 300, 250, 260, 240, 100, 110, 600]
-    return df
-
 
 def get_representative_mapping(combined_data_path):
     """Load and create mapping from query_id to representative."""
@@ -108,9 +76,9 @@ def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
         # If no mapping found for some sseqids, use sseqid as representative
         df["representative"] = df["representative"].fillna(df["sseqid"])
         logger.info("Applied representative mapping from combined_data_updated.csv")
-    else:
-        df = load_demo_data()
-        logger.info(f"Using demo matches data: DataFrame shape {df.shape}")
+    # else:
+    #     df = load_demo_data()
+    #     logger.info(f"Using demo matches data: DataFrame shape {df.shape}")
 
     df_sorted = df.sort_values(["pident", "bitscore"], ascending=[False, False])
     best = df_sorted.drop_duplicates(subset=["qseqid"], keep="first").reset_index(

@@ -87,8 +87,10 @@ def preprocess_original_data(parquet_path, clusterer):
 
     # Add cluster labels
     df['cluster'] = clusterer.labels_
-
-    print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
+    try:
+        print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
+    except:
+        print(f"Finished preprocessing original data. All noise.")
     return df, feat_cols, id_col
 
 def process_new_points(new_profile_path, clusterer, feat_cols):
@@ -593,9 +595,6 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     print(f"Leaf node order saved to {leaf_order_path}")
 
     # Save pairwise comparisons
-    pairs_path = f"{output_dir}/{base_name}_pairwise.csv"
-    jaccard_pairs.to_csv(pairs_path, index=False)
-    print(f"Pairwise comparisons saved to {pairs_path}")
     
     # Save Jaccard matrix
     jaccard_df = pd.DataFrame(jaccard_mat, index=ids, columns=ids)
@@ -612,7 +611,6 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
         'new_samples': new_sample_names,
         'files': {
             'dendrogram': dendrogram_path,
-            'pairwise': pairs_path,
             'matrix': matrix_path,
             'leaf_order': leaf_order_path
         }

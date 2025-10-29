@@ -84,7 +84,6 @@ process step3_hdbscan_prediction {
         path("*_dendrogram.png", optional: true)
         path("*_leaf_order.csv", optional: true)
         path("*_matrix.csv", optional: true)
-        path("*_pairwise.csv", optional: true)
         path("tsne_cluster_plot_*.png", optional: true)
         path("*nonzero_feature_summary.csv", optional: true)
 
