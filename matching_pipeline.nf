@@ -33,7 +33,7 @@ process step2_create_viral_profile {
         path presence_absence
         path combined
         path matches_dir
-        tuple path(matches), val(virus_id)
+        val x
 
     output:
         path "combined_viral_profiles.parquet"
