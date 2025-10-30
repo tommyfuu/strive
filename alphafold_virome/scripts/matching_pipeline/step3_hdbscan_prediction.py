@@ -87,10 +87,11 @@ def preprocess_original_data(parquet_path, clusterer):
 
     # Add cluster labels
     df['cluster'] = clusterer.labels_
-    try:
-        print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
-    except:
-        print(f"Finished preprocessing original data. All noise.")
+    print(f"Finished preprocessing original data.")
+    # try:
+    #     print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
+    # except:
+    #     print(f"Finished preprocessing original data. All noise.")
     return df, feat_cols, id_col
 
 def process_new_points(new_profile_path, clusterer, feat_cols):
@@ -751,6 +752,13 @@ def step3_hdbscan_prediction(model_path, new_profile, original_data, min_cluster
         )
     else:
         print("No valid new points to summarize (all predicted as noise).")
+        # generate summary CSV with 'No valid new points' message
+        summary_df = pd.DataFrame([{
+            'cluster': 'N/A',
+            'existing_viral_genomes': 'N/A',
+            'new_viral_genomes': 'No valid new points (all predicted as noise)'
+        }])
+        summary_df.to_csv(summary_output_path, index=False)
 
     # 5) Generate t-SNE visualization if there are valid points
     if valid_data is None or len(valid_data) == 0:
