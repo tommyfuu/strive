@@ -32,43 +32,27 @@ process step2_create_viral_profile {
     input:
         path presence_absence
         path combined
+        path matches_dir
         tuple path(matches), val(virus_id)
 
     output:
-        path "virus_id_${virus_id}.parquet"
+        path "combined_viral_profiles.parquet"
 
     script:
     """
     python /workspace/alphafold_virome/scripts/matching_pipeline/step2_create_viral_profile.py \
-        --matches ${matches} \
+        --matches ${matches_dir} \
         --presence_absence ${presence_absence} \
-        --virus_id "${virus_id}" \
         --combined ${combined}
     """
 }
-
-
-process step2b_merge_viral_profiles {
-
-    input:
-      path virus_profiles
-      path virus_dir
-    output:
-      path "${virus_dir}"
-    script:
-    """
-    python /workspace/alphafold_virome/scripts/matching_pipeline/step2b_merge_viral_profiles.py \
-        --step_2_output_folder "${virus_dir}/step2_viral_profile"
-    """
-}
-
 
 process step3_hdbscan_prediction {
 
     publishDir "${params.output_dir}/step3_hdbscan_prediction", mode: 'copy'
 
     input:
-        path virus_dir
+        path combined_viral_profiles
         path model_path
         path original_data
         val tsne_threshold
@@ -92,7 +76,7 @@ process step3_hdbscan_prediction {
     export MPLCONFIGDIR=\$PWD/mpl_cache
     mkdir -p \$MPLCONFIGDIR
     python /workspace/alphafold_virome/scripts/matching_pipeline/step3_hdbscan_prediction.py \
-        --new_profile "${virus_dir}/step2_viral_profile/combined_viral_profiles.parquet" \
+        --new_profile ${combined_viral_profiles} \
         --model_path ${model_path} \
         --original_data ${original_data} \
         --tsne_threshold ${tsne_threshold} \
@@ -117,34 +101,34 @@ virus_channel = Channel.fromPath( params.virus_files, checkIfExists: true )
 // step 2 parameters 
 params.presence_absence = "${params.source_data_folder}/presence_absence_matrix_new.fixed.parquet"
 params.combined = "${params.source_data_folder}/combined_data_updated.csv"
+params.matches_dir = "${params.output_dir}/step1_diamond_outputs/"
 
 // step 3 parameters
 params.model_path = "${params.source_data_folder}/hdbscan_model_5_0_5_dedup_0623.pkl"
 params.original_data = "${params.source_data_folder}/presence_absence_dedup_oneliner.parquet"
 
-
 workflow {
 
     
 
-    step1_diamond_searching(
+    step1_matches = step1_diamond_searching(
         params.ref_fasta,
         virus_channel,
     )
 
-    step2_profiles = step2_create_viral_profile(
+    // step1_matches.collect()
+
+    step2_profile = step2_create_viral_profile(
         params.presence_absence,
         params.combined,
-        step1_diamond_searching.output
+        // step1_diamond_searching.output[0],
+        params.matches_dir,
+        step1_matches.collect(),
+        // params.virus_id
     )
 
-    step2b_merge_viral_profiles(
-        step2_profiles.collect(), 
-        params.output_dir
-    )
-    
     step3_hdbscan_prediction(
-        step2b_merge_viral_profiles.output[0],
+        step2_create_viral_profile.output[0],
         params.model_path,
         params.original_data,
         params.tsne_threshold,

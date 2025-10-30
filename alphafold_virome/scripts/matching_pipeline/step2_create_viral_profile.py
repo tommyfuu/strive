@@ -24,12 +24,14 @@ def get_representative_mapping(combined_data_path):
     return dict(zip(mapping_df["query_id"], mapping_df["representative"]))
 
 
-def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
+# def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
+def step2_create_viral_profile(matches, pam, virus_id, combined):
     # check if /workspace/pipeline_products/step2_viral_profile exists, if not create it
     os.makedirs("./pipeline_products/step2_viral_profile", exist_ok=True)
 
     logger.info(
-        f"Arguments parsed: matches={matches}, presence_absence={presence_absence}, "
+        # f"Arguments parsed: matches={matches}, presence_absence={presence_absence}, "
+        f"Arguments parsed: matches={matches},  "
         f"virus_id={virus_id}, combined={combined}"
     )
 
@@ -88,8 +90,8 @@ def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
 
     all_representatives = list(set(best["representative"].tolist()))
 
-    # Load presence/absence matrix
-    pam = pd.read_parquet(presence_absence)
+    # # Load presence/absence matrix
+    # pam = pd.read_parquet(presence_absence)
 
     all_pam_cols = pam.columns.tolist()
     row = [0] * len(all_pam_cols)
@@ -106,29 +108,66 @@ def step2_create_viral_profile(matches, presence_absence, virus_id, combined):
     ## save to parquet
     profile_df.to_parquet(f"virus_id_{virus_id}.parquet", index=False)
     logger.info(f"New profile written to virus_id_{virus_id}.parquet")
+    return profile_df
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Generate new viral presence/absence profile."
     )
+    # parser.add_argument(
+    #     "--matches", help="Path to matches CSV/TSV file with required columns"
+    # )
     parser.add_argument(
-        "--matches", help="Path to matches CSV/TSV file with required columns"
+        "--matches", help="Path to the folder containing matches CSV/TSV file with required columns"
     )
     parser.add_argument(
         "--presence_absence",
         required=True,
         help="Existing presence_absence_matrix_new.csv",
     )
-    parser.add_argument(
-        "--virus_id", default="new_virus_001", help="ID assigned to the new virus"
-    )
+    # parser.add_argument(
+    #     "--virus_id", default="new_virus_001", help="ID assigned to the new virus"
+    # )
     parser.add_argument(
         "--combined",
         required=True,
         help="Path to combined_data_updated.csv containing representative mappings",
     )
     args = parser.parse_args()
-    step2_create_viral_profile(
-        args.matches, args.presence_absence, args.virus_id, args.combined
+    pam = pd.read_parquet(args.presence_absence)
+    # read in all the matches files from the matches folder and run step2_create_viral_profile for each
+    output_profiles = []
+    for matches_file in os.listdir(args.matches):
+        current_virus_id = matches_file.split("matches_")[1].split(".tsv")[0]
+        included_matches = os.path.join(args.matches, matches_file)
+        current_profile = step2_create_viral_profile(
+            # args.matches, args.presence_absence, args.virus_id, args.combined
+            included_matches, pam, current_virus_id, args.combined
+        )
+        output_profiles.append(current_profile)
+
+    # concatenate all the output parquet files into a single parquet file
+    combined_profiles = pd.concat(output_profiles, ignore_index=True)
+    combined_profiles.to_parquet(
+        "combined_viral_profiles.parquet",
+        index=False,
     )
+    # parquet_files = [
+    #     f
+    #     for f in os.listdir("./pipeline_products/step2_viral_profile")
+    #     if f.startswith("virus_id_") and f.endswith(".parquet")
+    # ]
+    # combined_profiles = pd.concat(
+    #     [
+    #         pd.read_parquet(
+    #             os.path.join("./pipeline_products/step2_viral_profile", f)
+    #         )
+    #         for f in parquet_files
+    #     ],
+    #     ignore_index=True,
+    # )
+    # combined_profiles.to_parquet(
+    #     "./pipeline_products/step2_viral_profile/combined_viral_profiles.parquet",
+    #     index=False,
+    # )
