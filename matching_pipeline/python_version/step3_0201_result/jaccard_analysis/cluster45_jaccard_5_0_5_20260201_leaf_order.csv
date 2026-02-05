@@ -1,0 +1,13 @@
+position,sample_id,sample_type
+1,MGV-GENOME-0377591,existing
+2,MGV-GENOME-0377588,existing
+3,MGV-GENOME-0377569,existing
+4,MGV-GENOME-0377451,existing
+5,MGV-GENOME-0377602,existing
+6,"MGV-GENOME-0377637, MGV-GENOME-0377638, MGV-GENOME-0377639",existing
+7,MGV-GENOME-0377573,existing
+8,Escherichia_phage_WG01_protein,new
+9,Escherichia_phage_QL01_protein,new
+10,Escherichia_phage_MX01_protein,new
+11,Escherichia_phage_HX01_protein,new
+12,Yersinia_phage_vB_YenM_TG1_protein,new
