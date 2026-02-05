@@ -1,0 +1,306 @@
+/lustre1/home2/wodanling_lab/chl4034/0609_parquetfile/step3_hdbscan_prediction_0201.py:204: FutureWarning: Series.__getitem__ treating keys as positions is deprecated. In a future version, integer keys will always be treated as labels (consistent with DataFrame behavior). To access a value by position, use `ser.iloc[pos]`
+  print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+/home/chl4034/.local/lib/python3.9/site-packages/sklearn/metrics/pairwise.py:2466: DataConversionWarning: Data was converted to boolean for metric jaccard
+  warnings.warn(msg, DataConversionWarning)
+Loading HDBSCAN model from /home2/chl4034/0609_parquetfile/hdbscan_model_5_0_5_dedup_0623.pkl...
+
+Checking model attributes:
+Has prediction_data_: True
+raw_data shape: (22153, 54465)
+core_distances shape: (22153,)
+cluster_tree shape: (1788,)
+
+============================================================
+[DEBUG] CLUSTER TREE LAMBDA THRESHOLDS
+============================================================
+condensed_tree_ type: <class 'hdbscan.plots.CondensedTree'>
+Columns: ['parent', 'child', 'lambda_val', 'child_size']
+First few rows:
+   parent  child  lambda_val  child_size
+0   22153      2         1.0           1
+1   22153      6         1.0           1
+2   22153      5         1.0           1
+3   22153      4         1.0           1
+4   22153      3         1.0           1
+
+Total points in model: 22153
+Total clusters found: 1788
+
+Cluster birth lambda stats:
+  Min lambda (earliest birth): 1.074286
+  Max lambda (latest birth):   41.500000
+  Mean lambda: 2.206213
+  Median lambda: 1.561479
+
+Sample cluster birth lambdas (first 10):
+  Cluster internal_id=22154 (label=N/A): birth_lambda=1.074286
+  Cluster internal_id=22155 (label=0): birth_lambda=1.074286
+  Cluster internal_id=22156 (label=N/A): birth_lambda=1.082192
+  Cluster internal_id=22157 (label=1): birth_lambda=1.082192
+  Cluster internal_id=22158 (label=N/A): birth_lambda=1.083056
+  Cluster internal_id=22159 (label=N/A): birth_lambda=1.083056
+  Cluster internal_id=22160 (label=N/A): birth_lambda=1.083333
+  Cluster internal_id=22161 (label=2): birth_lambda=1.083333
+  Cluster internal_id=22162 (label=N/A): birth_lambda=1.083624
+  Cluster internal_id=22163 (label=3): birth_lambda=1.083624
+
+--- Clusters of interest (45, 46, 104) ---
+  Cluster 45: birth_lambda=3.000000
+  Cluster 46: birth_lambda=3.000000
+  Cluster 104: birth_lambda=1.170588
+
+max_lambdas (cluster stability):
+  Type: <class 'dict'>
+  Number of clusters: 976
+  Cluster 45 (internal 22258.0): max_lambda=3.500000
+  Cluster 46 (internal 22259.0): max_lambda=8.550000
+  Cluster 104 (internal 22385.0): max_lambda=7.538462
+============================================================
+
+Loading original data from /home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner.parquet...
+Using '_orig_id' as ID column
+Finished preprocessing original data. Shape: (22153, 54467), feature dtype: float64
+
+================================================================================
+Output directory: /home2/chl4034/0609_parquetfile/step3_0201_result
+================================================================================
+
+
+Processing new points...
+Using max Jaccard distance threshold: 0.75
+Loading new points from /home2/chl4034/0609_parquetfile/combined_viral_profiles.parquet...
+Loading Parquet file: /home2/chl4034/0609_parquetfile/combined_viral_profiles.parquet
+
+Predicting on new data...
+
+[Cluster Avg Jaccard Predict - IGNORE NOISE] Processing 10 points with k=10 valid neighbors required
+  Point 0: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(45), '0.6541'), (np.int64(46), '0.7314'), (np.int64(104), '0.9154'), (np.int64(36), '0.9220'), (np.int64(346), '0.9324')]
+    Candidate clusters from 10 valid neighbors: [45 46]
+      Cluster 45: avg_distance=0.6541 (7 points)
+      Cluster 46: avg_distance=0.7314 (7 points)
+    -> Assigned to cluster 45 (avg distance 0.6541 < threshold 0.7500)
+  Point 1: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(45), '0.6419'), (np.int64(46), '0.7317'), (np.int64(104), '0.9107'), (np.int64(36), '0.9235'), (np.int64(103), '0.9314')]
+    Candidate clusters from 10 valid neighbors: [45 46]
+      Cluster 45: avg_distance=0.6419 (7 points)
+      Cluster 46: avg_distance=0.7317 (7 points)
+    -> Assigned to cluster 45 (avg distance 0.6419 < threshold 0.7500)
+  Point 2: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(45), '0.6525'), (np.int64(46), '0.7338'), (np.int64(104), '0.9137'), (np.int64(36), '0.9210'), (np.int64(346), '0.9304')]
+    Candidate clusters from 10 valid neighbors: [45 46]
+      Cluster 45: avg_distance=0.6525 (7 points)
+      Cluster 46: avg_distance=0.7338 (7 points)
+    -> Assigned to cluster 45 (avg distance 0.6525 < threshold 0.7500)
+  Point 3: Found 7/10 valid in initial query (3 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(206), '0.9002'), (np.int64(321), '0.9098'), (np.int64(34), '0.9122'), (np.int64(213), '0.9124'), (np.int64(33), '0.9167')]
+    Candidate clusters from 10 valid neighbors: [205 206 213 321]
+      Cluster 205: avg_distance=0.9235 (12 points)
+      Cluster 206: avg_distance=0.9002 (6 points)
+      Cluster 213: avg_distance=0.9124 (42 points)
+      Cluster 321: avg_distance=0.9098 (9 points)
+    -> Marked as NOISE (min avg distance 0.9002 >= threshold 0.7500)
+  Point 4: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(45), '0.6634'), (np.int64(46), '0.7343'), (np.int64(104), '0.9154'), (np.int64(36), '0.9213'), (np.int64(128), '0.9305')]
+    Candidate clusters from 10 valid neighbors: [45 46]
+      Cluster 45: avg_distance=0.6634 (7 points)
+      Cluster 46: avg_distance=0.7343 (7 points)
+    -> Assigned to cluster 45 (avg distance 0.6634 < threshold 0.7500)
+  Point 5: Found 10/10 valid in initial query (0 noise)
+    Top 5 nearest clusters: [(np.int64(104), '0.6674'), (np.int64(432), '0.9229'), (np.int64(45), '0.9258'), (np.int64(46), '0.9259'), (np.int64(674), '0.9271')]
+    Candidate clusters from 10 valid neighbors: [104]
+      Cluster 104: avg_distance=0.6674 (19 points)
+    -> Assigned to cluster 104 (avg distance 0.6674 < threshold 0.7500)
+  Point 6: Found 10/10 valid in initial query (0 noise)
+    Top 5 nearest clusters: [(np.int64(103), '0.8509'), (np.int64(719), '0.9196'), (np.int64(720), '0.9202'), (np.int64(437), '0.9218'), (np.int64(438), '0.9231')]
+    Candidate clusters from 10 valid neighbors: [103]
+      Cluster 103: avg_distance=0.8509 (13 points)
+    -> Marked as NOISE (min avg distance 0.8509 >= threshold 0.7500)
+  Point 7: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(45), '0.6990'), (np.int64(46), '0.7462'), (np.int64(104), '0.9165'), (np.int64(36), '0.9222'), (np.int64(346), '0.9227')]
+    Candidate clusters from 10 valid neighbors: [45 46]
+      Cluster 45: avg_distance=0.6990 (7 points)
+      Cluster 46: avg_distance=0.7462 (7 points)
+    -> Assigned to cluster 45 (avg distance 0.6990 < threshold 0.7500)
+  Point 8: Found 8/10 valid in initial query (2 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(204), '0.8964'), (np.int64(205), '0.9060'), (np.int64(206), '0.9138'), (np.int64(213), '0.9194'), (np.int64(180), '0.9288')]
+    Candidate clusters from 10 valid neighbors: [204]
+      Cluster 204: avg_distance=0.8964 (28 points)
+    -> Marked as NOISE (min avg distance 0.8964 >= threshold 0.7500)
+  Point 9: Found 5/10 valid in initial query (5 noise)
+    -> Found 10 valid neighbors after extending search
+    Top 5 nearest clusters: [(np.int64(205), '0.9204'), (np.int64(206), '0.9208'), (np.int64(180), '0.9310'), (np.int64(204), '0.9334'), (np.int64(37), '0.9334')]
+    Candidate clusters from 10 valid neighbors: [204 205 213 219 253 352]
+      Cluster 204: avg_distance=0.9334 (28 points)
+      Cluster 205: avg_distance=0.9204 (12 points)
+      Cluster 213: avg_distance=0.9367 (42 points)
+      Cluster 219: avg_distance=0.9414 (9 points)
+      Cluster 253: avg_distance=0.9359 (11 points)
+      Cluster 352: avg_distance=0.9439 (8 points)
+    -> Marked as NOISE (min avg distance 0.9204 >= threshold 0.7500)
+
+Predicted labels: [ 45  45  45  -1  45 104  -1  45  -1  -1]
+Saved cluster summary to /home2/chl4034/0609_parquetfile/step3_0201_result/new_points_summary_ignore_noise_minimal_jaccard.csv (2 unique clusters)
+Format: cluster | protein_super_families | newly_matched_virus
+cluster_info structure (for Jaccard compatibility):
+  Cluster 45: (7 original, 5 new)
+  Cluster 104: (19 original, 1 new)
+Saved t-SNE plot to /home2/chl4034/0609_parquetfile/step3_0201_result/tsne_cluster_plot_5_0_5_thr50_20260201.png
+
+================================================================================
+Generating individual t-SNE plots and presence-absence matrices for each new virus
+================================================================================
+t-SNE output directory: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot
+Presence-absence matrix output directory: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence
+Loading Parquet file: /home2/chl4034/0609_parquetfile/combined_viral_profiles.parquet
+
+Prediction summary:
+  Total viruses: 10
+  Assigned to clusters: 6
+  Marked as noise: 4
+
+Processing 6 matched viruses (skipping 4 noise viruses)...
+
+[1/10] Escherichia_phage_QL01_protein - MATCHED to cluster 45
+  Generating t-SNE for Escherichia_phage_QL01_protein (5 nearest clusters: [np.int64(45), np.int64(46), np.int64(104), np.int64(36), np.int64(346)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Escherichia_phage_QL01_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Escherichia_phage_QL01_protein (cluster 45)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Escherichia_phage_QL01_protein_presence_absence.csv
+    Matrix shape: (8, 213) (8 viruses x 213 protein superfamilies)
+
+[2/10] Escherichia_phage_HX01_protein - MATCHED to cluster 45
+  Generating t-SNE for Escherichia_phage_HX01_protein (5 nearest clusters: [np.int64(45), np.int64(46), np.int64(104), np.int64(36), np.int64(103)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Escherichia_phage_HX01_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Escherichia_phage_HX01_protein (cluster 45)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Escherichia_phage_HX01_protein_presence_absence.csv
+    Matrix shape: (8, 213) (8 viruses x 213 protein superfamilies)
+
+[3/10] Escherichia_phage_WG01_protein - MATCHED to cluster 45
+  Generating t-SNE for Escherichia_phage_WG01_protein (5 nearest clusters: [np.int64(45), np.int64(46), np.int64(104), np.int64(36), np.int64(346)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Escherichia_phage_WG01_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Escherichia_phage_WG01_protein (cluster 45)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Escherichia_phage_WG01_protein_presence_absence.csv
+    Matrix shape: (8, 212) (8 viruses x 212 protein superfamilies)
+
+[4/10] Escherichia_phage_Gostya9_protein - SKIPPED (marked as noise)
+
+[5/10] Escherichia_phage_MX01_protein - MATCHED to cluster 45
+  Generating t-SNE for Escherichia_phage_MX01_protein (5 nearest clusters: [np.int64(45), np.int64(46), np.int64(104), np.int64(36), np.int64(128)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Escherichia_phage_MX01_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Escherichia_phage_MX01_protein (cluster 45)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Escherichia_phage_MX01_protein_presence_absence.csv
+    Matrix shape: (8, 214) (8 viruses x 214 protein superfamilies)
+
+[6/10] Escherichia_phage_HY02_protein - MATCHED to cluster 104
+  Generating t-SNE for Escherichia_phage_HY02_protein (5 nearest clusters: [np.int64(104), np.int64(432), np.int64(45), np.int64(46), np.int64(674)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Escherichia_phage_HY02_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Escherichia_phage_HY02_protein (cluster 104)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Escherichia_phage_HY02_protein_presence_absence.csv
+    Matrix shape: (20, 218) (20 viruses x 218 protein superfamilies)
+
+[7/10] Escherichia_phage_Av_05_protein - SKIPPED (marked as noise)
+
+[8/10] Yersinia_phage_vB_YenM_TG1_protein - MATCHED to cluster 45
+  Generating t-SNE for Yersinia_phage_vB_YenM_TG1_protein (5 nearest clusters: [np.int64(45), np.int64(46), np.int64(104), np.int64(36), np.int64(346)])
+    Saved to /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot/Yersinia_phage_vB_YenM_TG1_protein_tsne_5_0_5_20260201.png
+  Generating presence-absence matrix for Yersinia_phage_vB_YenM_TG1_protein (cluster 45)
+    Saved presence-absence matrix: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence/Yersinia_phage_vB_YenM_TG1_protein_presence_absence.csv
+    Matrix shape: (8, 211) (8 viruses x 211 protein superfamilies)
+
+[9/10] Escherichia_phage_172_1_protein - SKIPPED (marked as noise)
+
+[10/10] Salmonella_phage_SE131_protein - SKIPPED (marked as noise)
+
+Completed individual visualizations!
+  - Individual t-SNE plots: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_tsne_plot
+  - Presence-absence matrices: /home2/chl4034/0609_parquetfile/step3_0201_result/new_virus_presence_absence
+
+================================================================================
+Starting Jaccard Analysis for clusters with new samples
+================================================================================
+
+=== Processing Cluster 45 ===
+Original members: 7
+New members: 5
+
+=== Starting Jaccard Analysis for Cluster 45 ===
+Found 7 samples in cluster 45
+Added 5 new samples to the analysis
+Creating binary matrix with 12 samples and 54465 features...
+Calculating Jaccard similarity matrix...
+Creating pairwise comparisons...
+Created 66 pairwise comparisons
+
+existing-existing comparisons:
+  Range: 0.698 - 0.969
+  Mean: 0.812
+
+existing-new comparisons:
+  Range: 0.282 - 0.402
+  Mean: 0.338
+
+new-new comparisons:
+  Range: 0.711 - 0.960
+  Mean: 0.828
+Performing hierarchical clustering...
+Creating dendrogram...
+Dendrogram saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster45_jaccard_5_0_5_20260201_dendrogram.png
+Leaf node order saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster45_jaccard_5_0_5_20260201_leaf_order.csv
+Pairwise comparisons saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster45_jaccard_5_0_5_20260201_pairwise.csv
+Jaccard matrix saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster45_jaccard_5_0_5_20260201_matrix.csv
+=== Jaccard Analysis Complete for Cluster 45 ===
+
+Completed Jaccard analysis for cluster 45
+Files saved in: /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis
+
+=== Processing Cluster 104 ===
+Original members: 19
+New members: 1
+
+=== Starting Jaccard Analysis for Cluster 104 ===
+Found 19 samples in cluster 104
+Added 1 new samples to the analysis
+Creating binary matrix with 20 samples and 54465 features...
+Calculating Jaccard similarity matrix...
+Creating pairwise comparisons...
+Created 190 pairwise comparisons
+
+existing-existing comparisons:
+  Range: 0.297 - 0.989
+  Mean: 0.601
+
+existing-new comparisons:
+  Range: 0.193 - 0.404
+  Mean: 0.333
+Performing hierarchical clustering...
+Creating dendrogram...
+Dendrogram saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster104_jaccard_5_0_5_20260201_dendrogram.png
+Leaf node order saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster104_jaccard_5_0_5_20260201_leaf_order.csv
+Pairwise comparisons saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster104_jaccard_5_0_5_20260201_pairwise.csv
+Jaccard matrix saved to /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis/cluster104_jaccard_5_0_5_20260201_matrix.csv
+=== Jaccard Analysis Complete for Cluster 104 ===
+
+Completed Jaccard analysis for cluster 104
+Files saved in: /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis
+
+Completed Jaccard analysis!
+  - Jaccard analysis outputs: /home2/chl4034/0609_parquetfile/step3_0201_result/jaccard_analysis
+
+Done! Check the output CSV and any generated plots.
