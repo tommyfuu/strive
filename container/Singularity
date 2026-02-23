@@ -11,10 +11,14 @@ From: ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
     # Create necessary directories
     mkdir -p /workspace/db /workspace/alphafold_virome /workspace/source_data /workspace/executables /workspace/pipeline_products
 
-    # Install necessary binaries (Diamond)
+    # Install necessary binaries
+    ## 1. Diamon (likely  need to remove later)
     wget -P /workspace/executables http://github.com/bbuchfink/diamond/releases/download/v2.0.4/diamond-linux64.tar.gz
     tar xzf /workspace/executables/diamond-linux64.tar.gz -C /workspace/executables
     
+    ## 2. # Foldseak setup
+    wget -P /workspace/executables https://mmseqs.com/foldseek/foldseek-linux-gpu.tar.gz
+    tar xvfz /workspace/executables/foldseek-linux-gpu.tar.gz -C /workspace/executables
     pip install -e /workspace
 
 %files
@@ -25,4 +29,5 @@ From: ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
 %environment
     # Optionally set up the environment variables here
     export PATH=/workspace/executables:$PATH
+    export PATH=/workspace/executables/foldseek/bin:$PATH
     export PYTHONPATH=/workspace
