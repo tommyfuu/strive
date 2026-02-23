@@ -4,9 +4,9 @@
  * Pipeline parameters
  */
 
-process step1_diamond_searching {
+process step1_create_query_db {
 
-    publishDir "${params.output_dir}/step1_diamond_outputs", mode: 'copy'
+    publishDir "${params.output_dir}/step1_create_query_db", mode: 'copy'
 
     input:
         path ref_fasta
