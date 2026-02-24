@@ -12,16 +12,15 @@ process step1_create_query_db {
         path input_viruses
         path prostt5_weights
 
-
     output:
-        path "foldseek_output/query_db_ss"
+        path "foldseek_output/query_db/" 
 
     script:
     """
-    mkdir -p foldseek_output/ && \
+    mkdir -p foldseek_output/query_db/ && \
     foldseek createdb \
        ${input_viruses} \
-       foldseek_output/query_db \
+       foldseek_output/query_db/query_db \
        --prostt5-model ${prostt5_weights} \
        --gpu ${params.gpu} \
        --threads 40 -v 3
@@ -35,42 +34,40 @@ process step_2_search_query_db {
     publishDir "${params.output_dir}/step_2_search_query_db", mode: 'copy'
 
     input:
-        path query_db_ss
-        path ref_db_ss
+        path query_db_dir
+        path ref_db_dir
 
     output:
-        path "foldseek_output/search_result"
+        path "foldseek_output/search_result/"
 
     script:
     """
-    mkdir -p foldseek_output/ && \
+
+    mkdir -p foldseek_output/search_result && \
     foldseek search \
-       ${query_db_ss} \
-       ${ref_db_ss} \
-       foldseek_output/search_result \
+       ${query_db_dir}/query_db \
+       ${ref_db_dir}/ref_db \
+       foldseek_output/search_result/search_result \
        tmp \
        --max-seqs 1 \
        --threads 40 -v 3
     """
 }
-// Primary input (file of input files, one per line)
 
 params.prostt5_weights = "${params.source_data_folder}/prostt5_weights" 
-// it's "true" or "false" in the config file, but we want it to be 1 or 0 for the command line argument
 
 workflow {
     
-    step1_matches = step1_create_query_db(
+    step1_matches_dir = step1_create_query_db(
         params.input_viruses,
         params.prostt5_weights,
     )
 
-    // step2_results = step_2_search_query_db(
-    //     step1_matches,
-    //     params.ref_db_ss
-    // )
+    step2_results = step_2_search_query_db(
+        step1_matches_dir,
+        params.ref_db_dir
+    )
 
-    // step1_matches.collect()
 
 
 }
