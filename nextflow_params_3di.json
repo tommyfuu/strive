@@ -3,6 +3,6 @@
     "source_data_folder": "/home/wog4001/Alphafold_virome/source_data",
     "output_dir": "/home/wog4001/Alphafold_virome/pipeline_products",
     "input_viruses":"/home/wog4001/Alphafold_virome/source_data/10_testing_viruses_sequence.fasta",
-    "ref_db_dir": "/home/wog4001/Alphafold_virome/source_data/home2/chl4034/3di_matching/foldseek_output_latest",
+    "ref_db_dir": "/home/wog4001/Alphafold_virome/source_data/3di_reference_db",
     "gpu": 0
 }

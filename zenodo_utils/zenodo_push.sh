@@ -3,7 +3,7 @@
 
 TOKEN=$(cat zenodo.cert)
 
-for FNAME in presence_absence_matrix_new.fixed.parquet combined_data_updated.csv matching_pipeline_test.fasta hdbscan_model_5_0_5_dedup_0623.pkl presence_absence_dedup_oneliner.parquet ref_database.fasta; do
+for FNAME in 10_testing_viruses_sequence.fasta 3di_reference_db; do
      echo "compressing $FNAME"
      tar -czf $FNAME.tar.gz source_data/$FNAME
      echo "uploading $FNAME"
@@ -11,6 +11,6 @@ for FNAME in presence_absence_matrix_new.fixed.parquet combined_data_updated.csv
           -H "Authorization: Bearer $TOKEN" \
           -X PUT \
           --upload-file $FNAME.tar.gz  \
-          "https://zenodo.org/api/files/c220ded9-a39e-41b2-8505-a754d974a033/$FNAME.tar.gz"
+          "https://zenodo.org/api/files/d840c2c4-ccc9-4c42-ba90-21a5a50ae6d2/$FNAME.tar.gz"
 done
 
