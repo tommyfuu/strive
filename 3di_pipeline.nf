@@ -46,7 +46,7 @@ process step_2_search_query_db {
     mkdir -p foldseek_output/search_result && \
     foldseek search \
        ${query_db_dir}/query_db \
-       ${ref_db_dir}/ref_db \
+       ${ref_db_dir}/ref_3di_db \
        foldseek_output/search_result/search_result \
        tmp \
        --max-seqs 1 \
