@@ -4,5 +4,10 @@
     "output_dir": "/home/wog4001/Alphafold_virome/pipeline_products",
     "input_viruses":"/home/wog4001/Alphafold_virome/source_data/10_testing_viruses_sequence.fasta",
     "ref_db_dir": "/home/wog4001/Alphafold_virome/source_data/3di_reference_db",
-    "gpu": 0
+    "output_summary": "new_points_summary.csv",
+    "tsne_threshold" : 50, 
+    "extract_nonzero" : 0,
+    "nonzero_output": "nonzero_new_points_summary.csv",
+    "max_jaccard_distance" : 0.75,
+    "gpu": 1
 }
