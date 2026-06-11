@@ -91,15 +91,16 @@ process step4_hdbscan_prediction {
     publishDir "${params.output_dir}/step4_hdbscan_prediction", mode: 'copy'
 
     input:
-        path input_viruses
         path new_profile
-        path model_dir
+        path model_path
         val output_summary
         val tsne_threshold
         path original_data
         val extract_nonzero 
         val nonzero_output
         val max_jaccard_distance
+        path cluster_name_csv
+        val skip_default_tsne
 
     output:
         path "foldseek_output/"
@@ -108,15 +109,16 @@ process step4_hdbscan_prediction {
     """
     mkdir -p foldseek_output/ && \
     python /workspace/alphafold_virome/scripts/matching_pipeline/step4_hdbscan_prediction.py \
-        --input_viruses ${input_viruses} \
         --new_profile ${new_profile}/new_profile.csv \
-        --model_dir ${model_dir} \
+        --model_path ${model_path} \
         --output_summary foldseek_output/${output_summary} \
         --tsne_threshold ${tsne_threshold} \
         --original_data ${original_data} \
         --extract_nonzero ${extract_nonzero} \
         --nonzero_output ${nonzero_output} \
         --max_jaccard_distance ${max_jaccard_distance} 
+        --cluster_name_csv ${cluster_name_csv} 
+        --skip_default_tsne ${skip_default_tsne} 
     """
 
 }
@@ -125,6 +127,7 @@ params.prostt5_weights = "${params.source_data_folder}/prostt5_weights"
 params.gut_virome_reference = "${params.source_data_folder}/combined_data_updated.csv" 
 params.hdbscan_model = "${params.source_data_folder}/HDBSCAN/hdbscan_model_5_0_5_dedup_0623.pkl" 
 params.original_data = "${params.source_data_folder}/presence_absence_dedup_oneliner_filtered.parquet" 
+params.cluster_name_csv = "${params.source_data_folder}/cluster_majority_name.csv" 
 
 workflow {
     
@@ -144,7 +147,6 @@ workflow {
         step2_results
     )
     step4_hdbscan_prediction(
-        params.input_viruses,
         step3_results, 
         params.hdbscan_model, 
         params.output_summary,
@@ -152,7 +154,9 @@ workflow {
         params.original_data, 
         params.extract_nonzero,
         params.nonzero_output, 
-        params.max_jaccard_distance
+        params.max_jaccard_distance,
+        params.skip_default_tsne,
+        params.cluster_name_csv
     )
 
 }

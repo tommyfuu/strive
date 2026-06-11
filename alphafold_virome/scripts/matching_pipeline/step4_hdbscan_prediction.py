@@ -1543,8 +1543,10 @@ if __name__ == "__main__":
                         help='Path to the original Parquet file used for training')
     
     # Add argument for extracting non-zero features
-    parser.add_argument('--extract_nonzero', action='store_true',
+    parser.add_argument('--extract_nonzero', type=int, default=0, choices=[0,1], 
                         help='Extract non-zero features from new_profile.csv')
+    # parser.add_argument('--extract_nonzero', action='store_true',
+    #                     help='Extract non-zero features from new_profile.csv')
     parser.add_argument('--nonzero_output', default=None,
                         help='Output path for non-zero features summary')
     
@@ -1567,7 +1569,7 @@ if __name__ == "__main__":
     # ADD 9: cluster_name_csv and skip_default_tsne args
     parser.add_argument('--cluster_name_csv', default='/home2/chl4034/0609_parquetfile/cluster_majority_name.csv',
                         help='Path to CSV mapping cluster IDs to cluster names')
-    parser.add_argument('--skip_default_tsne', action='store_true',
+    parser.add_argument('--skip_default_tsne', type=int, default=0, choices=[0,1], 
                         help='Skip the default t-SNE plot generation')
     # ========== END [CHANGE-1] / [CHANGE-3] CLI args ==========
     
