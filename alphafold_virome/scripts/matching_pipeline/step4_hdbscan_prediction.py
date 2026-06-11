@@ -1,92 +1,93 @@
 """
 ================================================================================
-HDBSCAN PREDICTION SCRIPT - VERSION 0201 (ANNOTATED FOR CODE REVIEW)
+HDBSCAN PREDICTION SCRIPT - FINAL VERSION (ANNOTATED FOR CODE REVIEW)
 ================================================================================
 
-MAJOR CHANGES FROM ORIGINAL VERSION:
-    
-    [CHANGE-1] Lines 111-117 (old: 21-24): Model parameters now ACTIVE (previously commented)
-        - update MODEL_FILENAME to your environment path
-    
-    [CHANGE-2] Lines 138-222 (old: 26-44): Enhanced debug logging in load_hdbscan_model()
-        - Prints cluster tree lambda thresholds for debugging
-        - No action required, informational only
-    
-    [CHANGE-3] Lines 227-259 (NEW function): NEW unified file loader function
-        - Auto-detects CSV vs Parquet format
-        - Cleaner code, easier maintenance
-    
-    [CHANGE-4] Lines 310-440 (NEW module): NEW Jaccard distance calculation module
-        - calculate_jaccard_distances_vectorized()
-        - batch_jaccard_distances()
-        - find_top_n_nearest_clusters()
-        - Foundation for new prediction algorithm
-    
-    [CHANGE-5] Lines 443-636 (old: line 153): NEW CORE PREDICTION ALGORITHM ⭐ MOST IMPORTANT
-        - Replaces: hdbscan.approximate_predict()
-        - Uses: cluster_avg_jaccard_predict() with custom KNN + distance logic
-        - Algorithm:
-            1. Find k=2*min_samples nearest neighbors
-            2. Filter out noise, ensure k valid neighbors
-            3. Identify candidate clusters from neighbors
-            4. Compute average Jaccard distance to each cluster
-            5. Assign to best cluster if distance < threshold (else noise)
-        - New parameter: max_jaccard_distance (default: 0.75)
-        - Returns: labels + neighbor_info + cluster_distances_info
-    
-    [CHANGE-6] Lines 639-725 (old: 97-171): Modified process_new_points() function
-        - Now calls cluster_avg_jaccard_predict() instead of hdbscan.approximate_predict()
-        - Returns 8 values instead of 5 (added 3 new return values)
-        - Note: Function is only called within this script (line 1476), so no external updates needed
-    
-    [CHANGE-7] Lines 948-1060 (NEW function): NEW individual virus t-SNE visualization
-        - plot_individual_virus_tsne()
-        - Generates per-virus t-SNE showing 5 nearest clusters
-        - Output: {output_dir}/new_virus_tsne_plot/{virus_name}_tsne_*.png
-    
-    [CHANGE-8] Lines 1063-1140 (NEW function): NEW presence-absence matrix export
-        - export_presence_absence_matrix()
-        - Exports feature matrix for virus + assigned cluster members
-        - Output: {output_dir}/new_virus_presence_absence/{virus_name}_presence_absence.csv
-    
-    [CHANGE-9] Lines 1375-1380 (old: 393-621): Enhanced Jaccard analysis output
-        - Now exports additional pairwise.csv file
-        - Contains all pairwise Jaccard similarities
-    
-    [CHANGE-10] Lines 1463-1471 (NEW): Structured output directory organization
-        - Creates subdirectories: new_virus_tsne_plot/, new_virus_presence_absence/, jaccard_analysis/
-    
-    [CHANGE-11] Lines 1510-1626 (NEW loop): Main loop generates per-virus outputs
-        - For each MATCHED virus (skips noise explicitly):
-            * Generate individual t-SNE plot
-            * Export presence-absence matrix
-        - Noise viruses are now explicitly skipped
-    
-    [CHANGE-12] Lines 1413-1457 (old: 824-863): Command-line interface changes
-        - NEW argument: --max_jaccard_distance (default: 0.75)
-        - REMOVED: --run_jaccard, --generate_tsne (now auto-run)
-        - CHANGED: --extract_nonzero from string to boolean flag
+MAJOR CHANGES FROM step3_hdbscan_prediction_0201.py:
 
-KEY DIFFERENCES FROM OLD VERSION:
-    ✅ Custom prediction algorithm vs built-in HDBSCAN predict
-    ✅ Individual visualizations for each virus (not just global plot)
-    ✅ More interpretable distance metrics (Jaccard-based)
-    ✅ Structured output directories
-    ✅ Enhanced debugging capabilities
+    [CHANGE-1] CLI block 1559-1588; subs at 682, 722, 836, 961, 1268,
+               1643, 1782, 1845
+                          Cluster-name support end-to-end.
+                          New --cluster_name_csv arg; cluster_id_to_name
+                          plumbed through every plotting / CSV function;
+                          new "cluster_name" column in summary CSV.
+                          (consolidates legacy ADD 1, 2, 3, 5, 7, 9, 10, 12,
+                           14, 15, 17, 22)
+
+    [CHANGE-2] Lines 1608-1619
+                          Date-suffixed output base directory.
+                          Outputs now land in {output_dir}_{YYYYMMDD}/.
+                          (legacy ADD 11)
+
+    [CHANGE-3] CLI block 1566-1575; use site 1658-1666
+                          New --skip_default_tsne CLI flag.
+                          Lets the pipeline skip the slow global t-SNE step.
+                          (legacy ADD 9, 13)
+
+    [CHANGE-4] Function banner 945-961; sub-marks at 1026, 1087, 1144, 1156
+                          New-virus t-SNE plot polish in
+                          plot_individual_virus_tsne().
+                          Figsize (9,6) landscape, tight margins, perplexity
+                          20 / seed 123, legend moved below plot (ncol=2),
+                          centroid uses short cluster name with va='bottom'
+                          (font 12), axis font 13 + labelpad, tick_params,
+                          pad_inches=0.05, switched to fig/ax API.
+                          (legacy ADD 6, 16, 17, 18, 20, 21, 22, 23, 24, 25,
+                           26, 27, 28, 30)
+
+    [CHANGE-5] Function banner 831-836; sub-mark at 924
+                          Default t-SNE plot polish in plot_default_tsne().
+                          Removed cluster-ID number labels on plot, removed
+                          title, frameon=False, axis font 16.
+                          (legacy ADD 4, 27, 29)
+
+    [CHANGE-6] Block 1414-1468 (inside jaccard_analysis_integrated)
+                          Jaccard dendrogram polish.
+                          Filenames use cluster name, no title, bigger leaf
+                          font, frameon=False, legend at 'upper left'.
+                          (legacy ADD 8, 19)
+
+KEY DIFFERENCES FROM 0201:
+    [check] Cluster names everywhere (needs cluster_majority_name.csv)
+    [check] Per-run output directories with date suffix
+    [check] Optional default t-SNE (saves ~8 min per run)
+    [check] Publication-ready figure styling for both default and
+            per-virus t-SNE plots and for Jaccard dendrograms
 
 QUICK START:
-    1. Update MODEL_FILENAME path at line 114
-    2. Run with: python script.py --new_profile data.parquet --max_jaccard_distance 0.75
-    3. Check outputs in structured directories
+    python step3_hdbscan_prediction_final_annotated.py \\
+        --new_profile data.parquet \\
+        --cluster_name_csv cluster_majority_name.csv \\
+        --max_jaccard_distance 0.75 \\
+        [--skip_default_tsne]
+
+NEW REQUIRED INPUT (vs 0201):
+    - cluster_majority_name.csv     must be packaged with the model release.
+                                    Maps HDBSCAN cluster IDs to
+                                    "Order . Family . Genus" style names
+                                    (e.g. "Caudovirales . Myoviridae .
+                                    Tequatrovirus" or "Caudovirales-21" for
+                                    Unspecified taxa).
 
 TESTING CHECKLIST:
-    [ ] Updated MODEL_FILENAME path (line 114)
-    [ ] Tested with our dataset combined_viral_profiles.parquet
-    [ ] Verified output directory structure
-    [ ] Checked individual t-SNE plots generated should be 6 out of 10
-    [ ] Validated presence-absence matrices
-    [ ] Compared predictions with old version
+    [ ] Confirm cluster_majority_name.csv is present at --cluster_name_csv
+    [ ] Verify outputs land in {output_dir}_{date}/
+    [ ] Per-virus t-SNE plots show named clusters in legend
+    [ ] --skip_default_tsne short-circuits the slow global t-SNE step
+    [ ] new_points_summary.csv contains a cluster_name column
 
+================================================================================
+NOTE: Inline annotations below use the banner format
+    # ====================================================================
+    # [CHANGE-N] short title
+    # Purpose: ...
+    # ====================================================================
+    ... code ...
+    # ========== END [CHANGE-N] ==========
+
+When a single CHANGE touches many scattered lines (typical for figure-style
+tweaks), each individual touch keeps a lighter inline marker:
+    # [CHANGE-N / sub: ...]
 ================================================================================
 """
 
@@ -101,7 +102,6 @@ from datetime import datetime
 import os
 import warnings
 from scipy.cluster.hierarchy import dendrogram, linkage
-from pathlib import Path
 from scipy.spatial.distance import squareform
 
 # filter out all warnings
@@ -109,10 +109,8 @@ warnings.filterwarnings("ignore", category=RuntimeWarning, module="pyarrow")
 warnings.filterwarnings("ignore", "DataFrame is highly fragmented")
 
 # -----------------------------------------------------------------------------
-# [CHANGE-1] Fixed model parameters - NOW ACTIVE (previously commented out)
-# Update MODEL_FILENAME to your environment path
+# Fixed model parameters
 # -----------------------------------------------------------------------------
-MODEL_FILENAME = "/home2/chl4034/0609_parquetfile/hdbscan_model_5_0_5_dedup_0623.pkl"
 MIN_CLUSTER_SIZE = 5
 EPS = 0
 MIN_SAMPLES = 5
@@ -135,11 +133,7 @@ def load_hdbscan_model(model_path):
     if hasattr(pd_data, 'cluster_tree'):
         print("cluster_tree shape:", pd_data.cluster_tree.shape)
     
-    # ========================================================================
-    # [CHANGE-2] NEW: Enhanced debug logging for cluster tree analysis
-    # Purpose: Help understand cluster formation and stability
-    # No action required - informational output only
-    # ========================================================================
+    # ========== DEBUG: Print cluster tree lambda thresholds ==========
     print("\n" + "="*60)
     print("[DEBUG] CLUSTER TREE LAMBDA THRESHOLDS")
     print("="*60)
@@ -220,15 +214,10 @@ def load_hdbscan_model(model_path):
                 print(f"  Max: {max_lambdas.max():.6f}")
     
     print("="*60 + "\n")
-    # ========== END [CHANGE-2] DEBUG SECTION ==========
+    # ========== END DEBUG ==========
     
     return clusterer
 
-# =============================================================================
-# [CHANGE-3] NEW: Unified file loader function
-# Purpose: Auto-detect and load CSV or Parquet files
-# Benefit: Cleaner code, no more format-specific logic scattered everywhere
-# =============================================================================
 def load_input_file(file_path):
     """
     Load input file (CSV or Parquet) and return DataFrame.
@@ -307,18 +296,13 @@ def preprocess_original_data(parquet_path, clusterer):
     print(f"Finished preprocessing original data. Shape: {df.shape}, feature dtype: {X.dtypes[0]}")
     return df, feat_cols, id_col
 
-# =============================================================================
-# [CHANGE-4] NEW: Jaccard Distance Calculation Module
-# Purpose: Foundation for new prediction algorithm
-# These functions compute Jaccard distances between viral feature vectors
-# =============================================================================
+# -----------------------------------------------------------------------------
+# NEW FEATURE: Jaccard Distance Vectorized Calculation
+# -----------------------------------------------------------------------------
 
 def calculate_jaccard_distances_vectorized(input_virus_vec, training_vectors):
     """
     Calculate Jaccard distances between input virus and all training viruses using vectorized operations.
-    
-    Jaccard Distance = 1 - Jaccard Similarity
-    Jaccard Similarity = |A ∩ B| / |A ∪ B|
     
     Parameters:
     -----------
@@ -398,10 +382,13 @@ def batch_jaccard_distances(input_vectors, reference_vectors):
     
     return jaccard_distance
 
+# -----------------------------------------------------------------------------
+# NEW FUNCTION: Find Top N Nearest Clusters
+# -----------------------------------------------------------------------------
+
 def find_top_n_nearest_clusters(new_virus_vec, training_data, original_labels, n=5):
     """
     Find the top N clusters with minimum average Jaccard distance to the new virus.
-    Used for visualization purposes (showing which clusters are most similar).
     
     Parameters:
     -----------
@@ -440,30 +427,9 @@ def find_top_n_nearest_clusters(new_virus_vec, training_data, original_labels, n
     cluster_distances.sort(key=lambda x: x[1])
     return cluster_distances[:n]
 
-# =============================================================================
-# [CHANGE-5] ⭐ NEW CORE PREDICTION ALGORITHM ⭐
-# This is the MOST IMPORTANT change in this version!
-# 
-# REPLACES: hdbscan.approximate_predict()
-# 
-# ALGORITHM:
-#   1. Find k=2*min_samples nearest neighbors for each new point
-#   2. Extend search to ensure k VALID (non-noise) neighbors
-#   3. Identify candidate clusters from valid neighbors
-#   4. For each candidate cluster: compute average Jaccard distance
-#   5. Assign to cluster with minimum average distance
-#   6. Check distance threshold: if >= max_jaccard_distance, mark as noise
-# 
-# BENEFITS:
-#   - More interpretable (Jaccard distance is intuitive)
-#   - Configurable threshold (max_jaccard_distance parameter)
-#   - Returns detailed information (neighbor_info, cluster_distances)
-# 
-# TRADE-OFFS:
-#   - Slower than built-in HDBSCAN predict (~3x execution time)
-#   - Results may differ from original algorithm
-# 
-# =============================================================================
+# -----------------------------------------------------------------------------
+# NEW PREDICTION METHOD: Cluster Average Jaccard Distance
+# -----------------------------------------------------------------------------
 
 def cluster_avg_jaccard_predict(clusterer, points_to_predict, max_jaccard_distance=0.75):
     """
@@ -636,26 +602,12 @@ def cluster_avg_jaccard_predict(clusterer, points_to_predict, max_jaccard_distan
     
     return labels, neighbor_info, cluster_distances_info
 
-# =============================================================================
-# [CHANGE-6] Modified: process_new_points() function
-# This function now returns 8 values instead of 5!
-# 
-# OLD RETURNS (5 values):
-#   valid_data, valid_labels, noise_data, valid_indices, valid_names
-# 
-# NEW RETURNS (8 values):
-#   valid_data, valid_labels, noise_data, valid_indices, valid_names,
-#   neighbor_info, all_sample_names, cluster_distances_info
-# 
-# Note: Only called within this script at line 1476 (no external dependencies)
-# =============================================================================
-
 def process_new_points(new_profile_path, clusterer, feat_cols, max_jaccard_distance=0.75):
     """
     1) Read new_profile and handle ID column.
     2) Ensure new_points has exactly the same feature columns as feat_cols; fill missing with 0, drop extras.
     3) Threshold non-{0,1} values, cast to boolean, then to float64.
-    4) Run cluster_avg_jaccard_predict on new points. (⬅️ CHANGE: Now uses custom algorithm)
+    4) Run cluster_avg_jaccard_predict on new points.
     5) Return results.
     
     Parameters:
@@ -664,7 +616,7 @@ def process_new_points(new_profile_path, clusterer, feat_cols, max_jaccard_dista
         feat_cols: list of feature column names
         max_jaccard_distance: maximum average Jaccard distance threshold (default=0.75)
     
-    Returns: (⬅️ CHANGE: Now returns 8 values!)
+    Returns:
         valid_data: ndarray of new points assigned to existing clusters (float64)
         valid_labels: array of assigned cluster labels (>= 0)
         noise_data: ndarray of new points predicted as noise (label == -1)
@@ -675,7 +627,7 @@ def process_new_points(new_profile_path, clusterer, feat_cols, max_jaccard_dista
         all_cluster_distances_info: list of top 5 cluster distances for all points
     """
     print(f"Loading new points from {new_profile_path}...")
-    new_points = load_input_file(new_profile_path)  # ⬅️ Uses new loader function
+    new_points = load_input_file(new_profile_path)
     
     # Handle ID column
     id_col = None
@@ -709,7 +661,7 @@ def process_new_points(new_profile_path, clusterer, feat_cols, max_jaccard_dista
     new_points[feat_cols] = new_points[feat_cols].astype(bool)
     X_new = new_points[feat_cols].astype(np.float64).values
 
-    # Predict on new data using new method ⬅️ CHANGE: Uses custom algorithm
+    # Predict on new data using new method
     print("\nPredicting on new data...")
     pred_labels, neighbor_info, cluster_distances_info = cluster_avg_jaccard_predict(clusterer, X_new, max_jaccard_distance)
 
@@ -725,7 +677,9 @@ def process_new_points(new_profile_path, clusterer, feat_cols, max_jaccard_dista
 
     return valid_data, valid_labels, noise_data, valid_indices, valid_names, neighbor_info, sample_names, cluster_distances_info
 
-def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_path, valid_indices, valid_names):
+#def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_path, valid_indices, valid_names):
+# [CHANGE-1 / sub: optional cluster_id_to_name param threaded through summary writer]
+def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_path, valid_indices, valid_names, cluster_id_to_name=None):  # ADD 1: cluster_id_to_name param
     """
     Build a DataFrame where each row corresponds to a unique cluster:
       - cluster: cluster ID
@@ -759,8 +713,17 @@ def summarize_new_points_to_csv(clusterer, df, valid_data, valid_labels, csv_pat
         cluster_info[lbl] = (original_members, new_members)
         
         # Create separate columns for existing and new members (CSV output only)
+        #summary_data.append({
+        #    'cluster': lbl,
+        #    'existing_viral_genomes': ", ".join(map(str, original_members)),
+        #    'new_viral_genomes': ", ".join(map(str, new_members))
+        #})
+        # [CHANGE-1 / sub: new cluster_name column in summary CSV]
+        # ADD 2: cluster_name column in summary CSV
+        cname = cluster_id_to_name.get(lbl, str(lbl)) if cluster_id_to_name else str(lbl)
         summary_data.append({
             'cluster': lbl,
+            'cluster_name': cname,
             'existing_viral_genomes': ", ".join(map(str, original_members)),
             'new_viral_genomes': ", ".join(map(str, new_members))
         })
@@ -801,7 +764,7 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     pd.DataFrame: DataFrame with columns ['sample_name', 'non_zero_features']
     """
     print(f"Loading new profile data from {new_profile_path}...")
-    new_points = load_input_file(new_profile_path)  # ⬅️ Uses new loader function
+    new_points = load_input_file(new_profile_path)
     
     # Handle ID column
     if 'Unnamed: 0' in new_points.columns:
@@ -859,10 +822,25 @@ def extract_nonzero_features(new_profile_path, output_path=None):
     
     return summary_df
 
+#def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
+#                      valid_data=None, valid_labels=None,
+#                      threshold=50, perplexity=5, random_state=42,
+#                      out_prefix="tsne_cluster_plot"):
+# ============================================================================
+# [CHANGE-5] Default t-SNE plot polish (in plot_default_tsne below)
+#   * Removed cluster-ID number labels on plot (legacy ADD 29) -- the labels
+#     overlapped heavily and were unreadable on the full training set plot.
+#   * Removed title; bigger axis font (16); frameon=False on legend
+#     (legacy ADD 4, 27).
+# [CHANGE-1 / sub] Also takes optional cluster_id_to_name (legacy ADD 3)
+#   so callers may later swap in cluster names; currently the labels are
+#   commented out entirely so the param is unused inside plot_default_tsne
+#   but kept for forward compatibility.
+# ============================================================================
 def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
                       valid_data=None, valid_labels=None,
                       threshold=50, perplexity=5, random_state=42,
-                      out_prefix="tsne_cluster_plot"):
+                      out_prefix="tsne_cluster_plot", cluster_id_to_name=None):  # ADD 3: cluster_id_to_name param
     """
     Plot 2D t-SNE for non-noise original samples (colored by cluster size).
     Overlay valid new points as purple X. 
@@ -925,18 +903,35 @@ def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
         centroid = pts.mean(axis=0)
         # Use green color for clusters with new samples, black otherwise
         label_color = '#1fa246' if lbl in clusters_with_new_samples else 'black'
-        plt.text(
-            centroid[0], centroid[1], str(lbl),
-            fontsize=14, color=label_color,
-            ha='center', va='center', weight='bold',
-            path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
-            zorder=1
-        )
+        #plt.text(
+        #    centroid[0], centroid[1], str(lbl),
+        #    fontsize=14, color=label_color,
+        #    ha='center', va='center', weight='bold',
+        #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+        #    zorder=1
+        #)
+        #lbl_text = cluster_id_to_name.get(lbl, str(lbl)) if cluster_id_to_name else str(lbl)
+        # ADD 29: remove cluster ID numbers from default t-SNE plot
+        #plt.text(
+        #    centroid[0], centroid[1], str(lbl),
+        #    fontsize=14, color=label_color,
+        #    ha='center', va='center', weight='bold',
+        #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+        #    zorder=1
+        #)
 
-    plt.title(f'Cluster Visualization with t-SNE (size ≥ {threshold})')
-    plt.xlabel('t-SNE Component 1')
-    plt.ylabel('t-SNE Component 2')
-    plt.legend(loc='best')
+    # [CHANGE-5 / sub: no title, frameon=False, axis font 14 -> 16]
+    # ADD 4: remove title, increase font sizes, frameon=False
+    #plt.title(f'Cluster Visualization with t-SNE (size ≥ {threshold})')
+    #plt.xlabel('t-SNE Component 1')
+    #plt.ylabel('t-SNE Component 2')
+    #plt.legend(loc='best')
+    # ADD 27: axis fontsize 14->16
+    #plt.xlabel('t-SNE Component 1', fontsize=14)
+    #plt.ylabel('t-SNE Component 2', fontsize=14)
+    plt.xlabel('t-SNE Component 1', fontsize=16)
+    plt.ylabel('t-SNE Component 2', fontsize=16)
+    plt.legend(loc='best', fontsize=12, frameon=False)
     plt.tight_layout()
 
     current_date = datetime.now().strftime("%Y%m%d")
@@ -945,15 +940,35 @@ def plot_default_tsne(df, feat_cols, min_cluster_size, eps, min_samples,
     plt.show()
     print(f"Saved t-SNE plot to {filename}")
 
-# =============================================================================
-# [CHANGE-7] NEW: Individual virus t-SNE visualization
-# Purpose: Generate per-virus t-SNE plots showing 5 nearest clusters
-# Output: {output_dir}/new_virus_tsne_plot/{virus_name}_tsne_*.png
-# =============================================================================
-
+# ============================================================================
+# [CHANGE-4] New-virus t-SNE plot polish (in plot_individual_virus_tsne below)
+#   * perplexity 5 -> 20, random_state 42 -> 123 (legacy ADD 16, 20) --
+#     produces more stable separation between the 5 nearest clusters and
+#     reduces collapse of the new virus star onto a single cluster.
+#   * figsize (10,10) -> (9,6) landscape with ax.margins(0.02) (legacy
+#     ADD 6, 21, 24, 28, 30) -- removes large empty band of white space.
+#   * Centroid label uses SHORT cluster name with va='bottom', fontsize 12
+#     (legacy ADD 17, 22, 25) -- short name avoids overlap with data
+#     points; full name still appears in legend.
+#   * Legend moved BELOW the plot (bbox_to_anchor=(0.5, -0.12), ncol=2,
+#     fontsize 9, frameon=False) (legacy ADD 18, 23, 26, 30) -- previously
+#     the legend covered cluster centroids on the right.
+#   * Axis font 14 -> 13 with labelpad=4 + tick_params labelsize 10 + pad 2
+#     (legacy ADD 27, 30) -- better balance for landscape layout.
+#   * Switched from plt.* / plt.savefig to fig/ax + fig.savefig(pad_inches=
+#     0.05) (legacy ADD 30) -- makes pad_inches actually take effect.
+# [CHANGE-1 / sub: optional cluster_id_to_name param threaded through]
+#   (legacy ADD 5) -- used by the legend and centroid label code below.
+# ============================================================================
+#def plot_individual_virus_tsne(virus_name, virus_data, top_5_clusters,
+#                                training_df, feat_cols, id_col, output_dir,
+#                                min_cluster_size, eps, min_samples, perplexity=5, random_state=42):
 def plot_individual_virus_tsne(virus_name, virus_data, top_5_clusters,
                                 training_df, feat_cols, id_col, output_dir,
-                                min_cluster_size, eps, min_samples, perplexity=5, random_state=42):
+                                #min_cluster_size, eps, min_samples, perplexity=5, random_state=42,
+                                #min_cluster_size, eps, min_samples, perplexity=15, random_state=42,  # ADD 16: perplexity 5->15
+                                min_cluster_size, eps, min_samples, perplexity=20, random_state=123,  # ADD 20: perplexity->20, seed->123
+                                cluster_id_to_name=None):  # ADD 5: cluster_id_to_name param
     """
     Plot t-SNE for a single new virus showing its 5 nearest viral clusters.
     
@@ -1007,8 +1022,17 @@ def plot_individual_virus_tsne(virus_name, virus_data, top_5_clusters,
     tsne = TSNE(n_components=2, random_state=random_state, perplexity=perp, metric='jaccard')
     coords = tsne.fit_transform(X_all)
     
-    # Create plot
-    plt.figure(figsize=(10, 8))
+    # [CHANGE-4 / sub: figsize+margins] (9,6) landscape, ax.margins(0.02)
+    # ADD 6: square figsize, cluster_name in legend/centroid, no title, bigger fonts, frameon=False
+    #plt.figure(figsize=(10, 8))
+    #plt.figure(figsize=(8, 6))
+    #plt.figure(figsize=(10, 10))  # ADD 21: square figure
+    #plt.figure(figsize=(8, 8))  # ADD 24: smaller square, less white space
+    #ax = plt.gca()
+    #ax.margins(0.05)  # ADD 28: tighten whitespace around data
+    # ADD 30: sync from iterate_virus_tsne – (9,6) landscape, margins 0.02
+    fig, ax = plt.subplots(figsize=(9, 6))
+    ax.margins(0.02)
     
     # Plot training points by cluster
     for cluster_id in cluster_ids:
@@ -1017,9 +1041,17 @@ def plot_individual_virus_tsne(virus_name, virus_data, top_5_clusters,
         
         # Find distance for this cluster from top_5_clusters
         cluster_dist = next((dist for cid, dist in top_5_clusters if cid == cluster_id), None)
-        label_text = f'Cluster {cluster_id} (d={cluster_dist:.3f})' if cluster_dist else f'Cluster {cluster_id}'
+        #label_text = f'Cluster {cluster_id} (d={cluster_dist:.3f})' if cluster_dist else f'Cluster {cluster_id}'
+        cname = cluster_id_to_name.get(cluster_id, str(cluster_id)) if cluster_id_to_name else str(cluster_id)
+        label_text = f'{cname} (d={cluster_dist:.3f})' if cluster_dist else f'{cname}'
         
-        plt.scatter(
+        #plt.scatter(
+        #    cluster_coords[:, 0], cluster_coords[:, 1],
+        #    label=label_text,
+        #    alpha=0.6, s=50
+        #)
+        # ADD 30: use ax.scatter
+        ax.scatter(
             cluster_coords[:, 0], cluster_coords[:, 1],
             label=label_text,
             alpha=0.6, s=50
@@ -1028,43 +1060,105 @@ def plot_individual_virus_tsne(virus_name, virus_data, top_5_clusters,
         # Add cluster label at centroid
         if len(cluster_coords) > 0:
             centroid = cluster_coords.mean(axis=0)
-            plt.text(
-                centroid[0], centroid[1], str(cluster_id),
-                fontsize=14, color='black',
-                ha='center', va='center', weight='bold',
+            #plt.text(
+            #    centroid[0], centroid[1], str(cluster_id),
+            #    fontsize=14, color='black',
+            #    ha='center', va='center', weight='bold',
+            #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            #    zorder=10
+            #)
+            # ADD 17: centroid uses cluster_name
+            #plt.text(
+            #    centroid[0], centroid[1], str(cluster_id),
+            #    fontsize=14, color='black',
+            #    ha='center', va='center', weight='bold',
+            #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            #    zorder=10
+            #)
+            # ADD 22: short name for centroid, full name in legend
+            #plt.text(
+            #    centroid[0], centroid[1], cname,
+            #    fontsize=10, color='black',
+            #    ha='center', va='center', weight='bold',
+            #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            #    zorder=10
+            #)
+            # [CHANGE-4 / sub: centroid label uses short cluster name, va='bottom', fontsize 12]
+            short_name = cname.split(' · ')[-1] if ' · ' in cname else cname
+            # ADD 25: centroid fontsize 10->12
+            #plt.text(
+            #    centroid[0], centroid[1], short_name,
+            #    fontsize=10, color='black',
+            #    ha='center', va='bottom', weight='bold',
+            #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            #    zorder=10
+            #)
+            #plt.text(
+            #    centroid[0], centroid[1], short_name,
+            #    fontsize=12, color='black',
+            #    ha='center', va='bottom', weight='bold',
+            #    path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
+            #    zorder=10
+            #)
+            # ADD 30: use ax.text
+            ax.text(
+                centroid[0], centroid[1], short_name,
+                fontsize=12, color='black',
+                ha='center', va='bottom', weight='bold',
                 path_effects=[PathEffects.withStroke(linewidth=3, foreground='white')],
                 zorder=10
             )
     
     # Plot the new virus
     virus_coord = coords[-1]
-    plt.scatter(
+    #plt.scatter(
+    #    virus_coord[0], virus_coord[1],
+    #    c='red', marker='*', s=500, linewidths=2,
+    #    edgecolors='black', label=f'New: {virus_name}',
+    #    alpha=1.0, zorder=15
+    #)
+    # ADD 30: use ax.scatter
+    ax.scatter(
         virus_coord[0], virus_coord[1],
         c='red', marker='*', s=500, linewidths=2,
         edgecolors='black', label=f'New: {virus_name}',
         alpha=1.0, zorder=15
     )
     
-    plt.title(f't-SNE: {virus_name} with 5 Nearest Clusters', fontsize=14)
-    plt.xlabel('t-SNE Component 1', fontsize=12)
-    plt.ylabel('t-SNE Component 2', fontsize=12)
-    plt.legend(loc='best', fontsize=9)
-    plt.tight_layout()
+    #plt.title(f't-SNE: {virus_name} with 5 Nearest Clusters', fontsize=14)
+    #plt.xlabel('t-SNE Component 1', fontsize=12)
+    #plt.ylabel('t-SNE Component 2', fontsize=12)
+    #plt.legend(loc='best', fontsize=9)
+    # ADD 27: axis fontsize 14->16
+    #plt.xlabel('t-SNE Component 1', fontsize=14)
+    #plt.ylabel('t-SNE Component 2', fontsize=14)
+    #plt.xlabel('t-SNE Component 1', fontsize=16)
+    #plt.ylabel('t-SNE Component 2', fontsize=16)
+    # ADD 18: legend auto-position
+    #plt.legend(loc='best', fontsize=11, frameon=False)
+    #plt.legend(bbox_to_anchor=(1.05, 1), loc='upper left', fontsize=10, frameon=False)
+    #plt.legend(loc='best', fontsize=10, frameon=False)  # ADD 23: loc=best
+    #plt.legend(loc='best', fontsize=12, frameon=False)  # ADD 26: legend fontsize 10->12
+    #plt.tight_layout()
+    # [CHANGE-4 / sub: legend below plot ncol=2 fontsize 9; axis font 13 + labelpad; tick_params]
+    # ADD 30: sync from iterate_virus_tsne – legend below, axis 13, tick_params, pad_inches
+    ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.12),
+              fontsize=9, frameon=False, ncol=2)
+    ax.tick_params(axis='both', which='major', labelsize=10, pad=2)
+    ax.set_xlabel('t-SNE Component 1', fontsize=13, labelpad=4)
+    ax.set_ylabel('t-SNE Component 2', fontsize=13, labelpad=4)
     
     # Save plot
     current_date = datetime.now().strftime("%Y%m%d")
     safe_name = sanitize_filename(str(virus_name))
     filename = f"{output_dir}/{safe_name}_tsne_{min_cluster_size}_{eps}_{min_samples}_{current_date}.png"
-    plt.savefig(filename, dpi=300, bbox_inches='tight')
-    plt.close()
+    # [CHANGE-4 / sub: fig.savefig with pad_inches=0.05]
+    #plt.savefig(filename, dpi=300, bbox_inches='tight')
+    #plt.close()
+    fig.savefig(filename, dpi=300, bbox_inches='tight', pad_inches=0.05)
+    plt.close(fig)
     
     print(f"    Saved to {filename}")
-
-# =============================================================================
-# [CHANGE-8] NEW: Presence-absence matrix export
-# Purpose: Export feature matrix for virus + its assigned cluster members
-# Output: {output_dir}/new_virus_presence_absence/{virus_name}_presence_absence.csv
-# =============================================================================
 
 def export_presence_absence_matrix(virus_name, virus_vec, assigned_cluster_id, pred_labels,
                                     training_df, feat_cols, id_col, output_dir, top_5_clusters=None):
@@ -1163,13 +1257,20 @@ def sanitize_filename(filename):
     sanitized = sanitized.strip('. ')
     return sanitized
 
-# =============================================================================
-# JACCARD ANALYSIS INTEGRATED (from original version, with minor enhancements)
-# =============================================================================
+# -----------------------------------------------------------------------------
+# JACCARD ANALYSIS INTEGRATED (from 1205)
+# -----------------------------------------------------------------------------
 
+#def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id, 
+#                               min_cluster_size, eps, min_samples,
+#                               new_samples=None, output_dir="./", figure_size=(12, 8)):
+# [CHANGE-1 / sub: optional cluster_id_to_name param threaded through jaccard analysis]
+# Used downstream to compose dendrogram output filename from cluster_name
+# (see [CHANGE-6] block further below).
 def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id, 
                                min_cluster_size, eps, min_samples,
-                               new_samples=None, output_dir="./", figure_size=(12, 8)):
+                               new_samples=None, output_dir="./", figure_size=(12, 8),
+                               cluster_id_to_name=None):  # ADD 7: cluster_id_to_name param
     """
     Integrated Jaccard similarity analysis for HDBSCAN pipeline
     
@@ -1308,8 +1409,21 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     
     plt.figure(figsize=(fig_width, fig_height))
     
+    # ========================================================================
+    # [CHANGE-6] Jaccard dendrogram polish
+    #   * Bigger leaf font (was 6-10, now 8-12) for legibility
+    #   * No title (removed)
+    #   * frameon=False on legend; legend moved to 'upper left' (was 'lower
+    #     right', which was overlapping leaves)
+    #   * Axis font 12 -> 14
+    #   * Output filename uses cluster_name (e.g.
+    #     "Caudovirales_Myoviridae_Tequatrovirus_jaccard_*.png") instead of
+    #     just "cluster<id>_jaccard_*.png"
+    # ========================================================================
     # Adjust font size based on number of samples
-    label_font_size = max(6, min(10, 200 // n_samples))
+    # ADD 8: bigger leaf font, no title, cluster_name filenames, frameon=False, bigger axis fonts
+    #label_font_size = max(6, min(10, 200 // n_samples))
+    label_font_size = max(8, min(12, 250 // n_samples))
     
     # Create color list for labels - purple for new samples, black for existing
     label_colors = ['#7B1FA2' if id in new_sample_names else 'black' for id in ids]
@@ -1332,9 +1446,11 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     for i, label in enumerate(labels):
         label.set_color(label_colors[dendro_result['leaves'][i]])
     
-    plt.title(f"Cluster {cluster_id}: Genome-Genome Jaccard Dendrogram", fontsize=14)
-    plt.xlabel('1 - Jaccard Similarity', fontsize=12)
-    plt.ylabel('Genome', fontsize=12)
+    #plt.title(f"Cluster {cluster_id}: Genome-Genome Jaccard Dendrogram", fontsize=14)
+    #plt.xlabel('1 - Jaccard Similarity', fontsize=12)
+    #plt.ylabel('Genome', fontsize=12)
+    plt.xlabel('1 - Jaccard Similarity', fontsize=14)
+    plt.ylabel('Genome', fontsize=14)
     
     # Add legend for new samples if any exist
     if new_sample_names:
@@ -1343,13 +1459,21 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
             Line2D([0], [0], color='black', label='Existing samples', marker='|'),
             Line2D([0], [0], color='#7B1FA2', label='New samples', marker='|')
         ]
-        plt.legend(handles=legend_elements, loc='lower right')
+        # [CHANGE-6 / sub: legend 'lower right' -> 'upper left']
+        #plt.legend(handles=legend_elements, loc='lower right')
+        #plt.legend(handles=legend_elements, loc='lower right', fontsize=12, frameon=False)
+        # ADD 19: legend to upper left
+        plt.legend(handles=legend_elements, loc='upper left', fontsize=12, frameon=False)
+        # ========== END [CHANGE-6] ==========
     
     plt.tight_layout()
     
     # 8. Save outputs with consistent naming
     current_date = datetime.now().strftime("%Y%m%d")
-    base_name = f"cluster{cluster_id}_jaccard_{min_cluster_size}_{eps}_{min_samples}_{current_date}"
+    #base_name = f"cluster{cluster_id}_jaccard_{min_cluster_size}_{eps}_{min_samples}_{current_date}"
+    cname = cluster_id_to_name.get(cluster_id, str(cluster_id)) if cluster_id_to_name else str(cluster_id)
+    safe_cname = sanitize_filename(str(cname))
+    base_name = f"{safe_cname}_jaccard_{min_cluster_size}_{eps}_{min_samples}_{current_date}"
     
     # Save dendrogram
     dendrogram_path = f"{output_dir}/{base_name}_dendrogram.png"
@@ -1372,10 +1496,7 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     leaf_order_df.to_csv(leaf_order_path, index=False)
     print(f"Leaf node order saved to {leaf_order_path}")
 
-    # =========================================================================
-    # [CHANGE-9] NEW: Save pairwise comparisons CSV
-    # This file contains all pairwise Jaccard similarities with comparison types
-    # =========================================================================
+    # Save pairwise comparisons
     pairs_path = f"{output_dir}/{base_name}_pairwise.csv"
     jaccard_pairs.to_csv(pairs_path, index=False)
     print(f"Pairwise comparisons saved to {pairs_path}")
@@ -1404,48 +1525,65 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
     print(f"=== Jaccard Analysis Complete for Cluster {cluster_id} ===\n")
     return results
 
-# =============================================================================
+# -----------------------------------------------------------------------------
 # MAIN SCRIPT
-# =============================================================================
+# -----------------------------------------------------------------------------
 if __name__ == "__main__":
     import argparse
-    
-    # =========================================================================
-    # [CHANGE-12] Command-line interface changes
-    # NEW: --max_jaccard_distance parameter
-    # REMOVED: --run_jaccard, --generate_tsne (now auto-run)
-    # CHANGED: --extract_nonzero from string to boolean flag
-    # =========================================================================
-    
     parser = argparse.ArgumentParser(description='Predict clusters for new samples using Cluster Average Jaccard Distance method with individual visualization and integrated Jaccard analysis')
-    parser.add_argument('--input_viruses', 
-                        help='Path to input fasta')
-    parser.add_argument('--new_profile_dir', default='/home2/chl4034/Matching_pipeline/',
-                        help='dir with path to CSV or Parquet file of new samples (presence/absence matrix)')
-    parser.add_argument('--model_path', default='/home2/chl4034/HDBSCAN',
+    parser.add_argument('--new_profile', default='/home2/chl4034/Matching_pipeline/new_profile.csv',
+                        help='Path to CSV or Parquet file of new samples (presence/absence matrix)')
+    parser.add_argument('--model_path', default='/home2/chl4034/HDBSCAN/hdbscan_model_5_0_5_dedup_0623.pkl',
                         help='Directory containing the HDBSCAN model file')
     parser.add_argument('--output_summary', default='new_points_summary.csv',
                         help='Filename to save prediction summary (CSV)')
     parser.add_argument('--tsne_threshold', type=int, default=50,
                         help='Cluster size threshold for t-SNE visualization')
-    parser.add_argument('--info_path', default=None,
-                        help='(Optional) Path to JSON file with additional info (unused)')
-    parser.add_argument('--original_data', default='/home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner.parquet',
+    parser.add_argument('--original_data', default='/home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner_filtered.parquet',
                         help='Path to the original Parquet file used for training')
     
     # Add argument for extracting non-zero features
-    parser.add_argument('--extract_nonzero', type=int, default=0, choices=[0,1],  # ⬅️ CHANGE: Now boolean flag
+    parser.add_argument('--extract_nonzero', action='store_true',
                         help='Extract non-zero features from new_profile.csv')
     parser.add_argument('--nonzero_output', default=None,
                         help='Output path for non-zero features summary')
     
     # Add argument for maximum Jaccard distance threshold
-    parser.add_argument('--max_jaccard_distance', type=float, default=0.75,  # ⬅️ NEW parameter
+    parser.add_argument('--max_jaccard_distance', type=float, default=0.75,
                         help='Maximum average Jaccard distance threshold for cluster assignment (default: 0.75). Points with distance >= threshold are marked as noise.')
     
+    # ========================================================================
+    # [CHANGE-1] Cluster-name support: new --cluster_name_csv CLI arg
+    # Purpose: Show meaningful biological names like
+    #   "Caudovirales . Myoviridae . Tequatrovirus" instead of integer
+    #   cluster IDs in t-SNE legends, centroid labels, summary CSV, and
+    #   Jaccard dendrogram filenames.
+    # Requires: cluster_majority_name.csv must be packaged with the model
+    #   release (Zenodo).
+    # [CHANGE-3] New --skip_default_tsne flag (also added in same block)
+    # Purpose: Skip the slow global t-SNE step (~8 min on full training
+    #   set) when only per-virus plots are needed.
+    # ========================================================================
+    # ADD 9: cluster_name_csv and skip_default_tsne args
+    parser.add_argument('--cluster_name_csv', default='/home2/chl4034/0609_parquetfile/cluster_majority_name.csv',
+                        help='Path to CSV mapping cluster IDs to cluster names')
+    parser.add_argument('--skip_default_tsne', action='store_true',
+                        help='Skip the default t-SNE plot generation')
+    # ========== END [CHANGE-1] / [CHANGE-3] CLI args ==========
+    
     args = parser.parse_args()
-    output_f_name=Path(args.input_viruses).stem.strip('.fasta') + '.parquet'
-    args.new_profile = Path(args.new_profile_dir).joinpath(output_f_name).as_posix()
+
+    # ========================================================================
+    # [CHANGE-1 / sub: load mapping] Read cluster_id -> cluster_name table.
+    # The resulting cluster_id_to_name dict is plumbed through every
+    # downstream plotting / CSV function so that legends, centroids,
+    # filenames, and the summary CSV all use human-readable names.
+    # ========================================================================
+    # ADD 10: load cluster ID -> cluster_name mapping
+    _name_df = pd.read_csv(args.cluster_name_csv)
+    cluster_id_to_name = dict(zip(_name_df['cluster'].astype(int), _name_df['cluster_name']))
+    # ========== END [CHANGE-1 / sub: load mapping] ==========
+
     # Optional: Extract non-zero features first if requested
     if args.extract_nonzero:
         print("=== Extracting Non-Zero Features ===")
@@ -1457,23 +1595,29 @@ if __name__ == "__main__":
         print("Non-zero features extraction completed.\n")
 
     # 1) Load the HDBSCAN model
-    # model_path = os.path.join(args.model_dir, MODEL_FILENAME)
     model_path = args.model_path
+    # model_path = os.path.join(args.model_L_FILENAME)
     clusterer = load_hdbscan_model(model_path)
 
     # 2) Preprocess the original dataset so features align exactly as during training
     original_df, feat_cols, id_col = preprocess_original_data(args.original_data, clusterer)
 
-    # =========================================================================
-    # [CHANGE-10] Structured output directory organization
-    # Creates subdirectories for organized output
-    # ⚠️ ACTION REQUIRED: Update downstream scripts expecting files in old locations
-    # =========================================================================
-    # output_base_dir = "/home2/chl4034/0609_parquetfile/step3_0201_result"
-    # os.makedirs(output_base_dir, exist_ok=True)
-    # print(f"\n{'='*80}")
-    # print(f"Output directory: {output_base_dir}")
-    # print(f"{'='*80}\n")
+    # ========================================================================
+    # [CHANGE-2] Date-suffixed output base directory
+    # Purpose: Every run lands in a fresh {output_dir}_{YYYYMMDD}/ folder so
+    #   reruns on different days don't overwrite each other's plots / CSVs.
+    # Old behaviour (0201): fixed output_base_dir without date suffix.
+    # ========================================================================
+    # ADD 11: output_base_dir with date suffix
+    #output_base_dir = "/home2/chl4034/0609_parquetfile/step3_0201_result"
+    #output_base_dir = "/home2/chl4034/3di_matching/3di_pipeline_result"
+    date_suffix = datetime.now().strftime("%Y%m%d")
+    output_base_dir = f"/home2/chl4034/3di_matching/3di_pipeline_result_{date_suffix}"
+    os.makedirs(output_base_dir, exist_ok=True)
+    # ========== END [CHANGE-2] ==========
+    print(f"\n{'='*80}")
+    print(f"Output directory: {output_base_dir}")
+    print(f"{'='*80}\n")
 
     # 3) Process new points using the same feat_cols
     print("\nProcessing new points...")
@@ -1483,24 +1627,53 @@ if __name__ == "__main__":
     )
 
     # 4) Save summary CSV for valid new points (ONLY CALL ONCE)
-    summary_output_path = args.output_summary
+    summary_output_path = os.path.join(output_base_dir, args.output_summary)
     summary_results = None  # Initialize
-    get_output_prefix = lambda x: Path(args.output_summary).parent.joinpath(x).as_posix()
+    
     if valid_data is not None and len(valid_data) > 0:
+        #summary_results = summarize_new_points_to_csv(
+        #    clusterer, original_df,
+        #    valid_data, valid_labels,
+        #    csv_path=summary_output_path,
+        #    valid_indices=valid_indices,
+        #    valid_names=valid_names
+        #)
+        # [CHANGE-1 / sub: pass cluster_id_to_name into summary CSV writer]
+        # ADD 12: pass cluster_id_to_name to summarize
         summary_results = summarize_new_points_to_csv(
             clusterer, original_df,
             valid_data, valid_labels,
             csv_path=summary_output_path,
             valid_indices=valid_indices,
-            valid_names=valid_names
+            valid_names=valid_names,
+            cluster_id_to_name=cluster_id_to_name
         )
     else:
         print("No valid new points to summarize (all predicted as noise).")
 
     # 5) Generate t-SNE visualization if there are valid points
-    if valid_data is None or len(valid_data) == 0:
+    # ========================================================================
+    # [CHANGE-3 / use site] Short-circuit the slow global t-SNE step when
+    # the user passes --skip_default_tsne. Useful for quick iterations on
+    # per-virus t-SNE plots (CHANGE-4) without paying the ~8 min cost of
+    # the global plot every time.
+    # ========================================================================
+    # ADD 13: skip_default_tsne option
+    if args.skip_default_tsne:
+        print("Skipping default t-SNE plot (--skip_default_tsne).")
+    # ========== END [CHANGE-3 / use site] ==========
+    elif valid_data is None or len(valid_data) == 0:
         print("All new points are predicted as noise. Skipping t-SNE visualization.")
     else:
+        #plot_default_tsne(
+        #    original_df,
+        #    feat_cols,
+        #    MIN_CLUSTER_SIZE, EPS, MIN_SAMPLES,
+        #    valid_data=valid_data,
+        #    valid_labels=valid_labels,
+        #    threshold=args.tsne_threshold,
+        #    out_prefix=os.path.join(output_base_dir, "tsne_cluster_plot")
+        #)
         plot_default_tsne(
             original_df,
             feat_cols,
@@ -1508,26 +1681,18 @@ if __name__ == "__main__":
             valid_data=valid_data,
             valid_labels=valid_labels,
             threshold=args.tsne_threshold,
-            out_prefix = get_output_prefix('tsne_cluster_plot'), 
+            out_prefix=os.path.join(output_base_dir, "tsne_cluster_plot"),
+            cluster_id_to_name=cluster_id_to_name
         )
     
-    # =========================================================================
-    # [CHANGE-11] Main loop: Generate per-virus outputs
-    # For each MATCHED virus (skips noise explicitly):
-    #   - Generate individual t-SNE plot
-    #   - Export presence-absence matrix
-    # 
-    # ⚠️ BEHAVIOR CHANGE: Noise viruses are now explicitly skipped
-    # =========================================================================
-    
+    # 6) Generate individual t-SNE plots and presence-absence matrices for each new virus
     print("\n" + "="*80)
     print("Generating individual t-SNE plots and presence-absence matrices for each new virus")
     print("="*80)
     
     # Create output directories under the main result folder
-    individual_tsne_dir = Path()
-    individual_tsne_dir = get_output_prefix('new_virus_tsne_plot')
-    presence_absence_dir = get_output_prefix('new_virus_presence_absence')
+    individual_tsne_dir = os.path.join(output_base_dir, "new_virus_tsne_plot")
+    presence_absence_dir = os.path.join(output_base_dir, "new_virus_presence_absence")
     os.makedirs(individual_tsne_dir, exist_ok=True)
     os.makedirs(presence_absence_dir, exist_ok=True)
     print(f"t-SNE output directory: {individual_tsne_dir}")
@@ -1581,7 +1746,7 @@ if __name__ == "__main__":
     print(f"\nProcessing {matched_count} matched viruses (skipping {np.sum(pred_labels == -1)} noise viruses)...")
     
     for i, virus_name in enumerate(all_sample_names):
-        # ⬅️ CHANGE: Skip if virus was marked as noise (not matched to any cluster)
+        # Skip if virus was marked as noise (not matched to any cluster)
         if pred_labels[i] == -1:
             print(f"\n[{i+1}/{len(all_sample_names)}] {virus_name} - SKIPPED (marked as noise)")
             continue
@@ -1600,6 +1765,20 @@ if __name__ == "__main__":
         virus_vec = X_new_full[i]
         
         # Generate individual t-SNE plot
+        #plot_individual_virus_tsne(
+        #    virus_name=virus_name,
+        #    virus_data=virus_vec,
+        #    top_5_clusters=top_5_clusters,
+        #    training_df=original_df,
+        #    feat_cols=feat_cols,
+        #    id_col=id_col,
+        #    output_dir=individual_tsne_dir,
+        #    min_cluster_size=MIN_CLUSTER_SIZE,
+        #    eps=EPS,
+        #    min_samples=MIN_SAMPLES
+        #)
+        # [CHANGE-1 / sub: pass cluster_id_to_name into per-virus t-SNE]
+        # ADD 14: pass cluster_id_to_name to individual virus tsne
         plot_individual_virus_tsne(
             virus_name=virus_name,
             virus_data=virus_vec,
@@ -1610,7 +1789,8 @@ if __name__ == "__main__":
             output_dir=individual_tsne_dir,
             min_cluster_size=MIN_CLUSTER_SIZE,
             eps=EPS,
-            min_samples=MIN_SAMPLES
+            min_samples=MIN_SAMPLES,
+            cluster_id_to_name=cluster_id_to_name
         )
         
         # Generate presence-absence matrix
@@ -1632,13 +1812,12 @@ if __name__ == "__main__":
     print(f"  - Presence-absence matrices: {presence_absence_dir}")
 
     # 7) Automatically run Jaccard analysis for clusters with new samples
-    # ⬅️ CHANGE: Now auto-runs for all clusters (no need for --run_jaccard flag)
     if summary_results is not None:
         print("\n" + "="*80)
         print("Starting Jaccard Analysis for clusters with new samples")
         print("="*80)
         
-        jaccard_output_dir = get_output_prefix('jaccard_analysis')
+        jaccard_output_dir = os.path.join(output_base_dir, "jaccard_analysis")
         os.makedirs(jaccard_output_dir, exist_ok=True)
         
         for cluster_id, (original_members, new_members) in summary_results['cluster_info'].items():
@@ -1650,6 +1829,19 @@ if __name__ == "__main__":
             new_samples_data = summary_results['new_samples_data'][cluster_id]
             
             # Run Jaccard analysis with new samples highlighted
+            #jaccard_results = jaccard_analysis_integrated(
+            #    original_df, 
+            #    feat_cols,
+            #    id_col,
+            #    cluster_id,
+            #    MIN_CLUSTER_SIZE,
+            #    EPS,
+            #    MIN_SAMPLES,
+            #    new_samples=(new_members, new_samples_data),
+            #    output_dir=jaccard_output_dir
+            #)
+            # [CHANGE-1 / sub: pass cluster_id_to_name into jaccard analysis]
+            # ADD 15: pass cluster_id_to_name to jaccard analysis
             jaccard_results = jaccard_analysis_integrated(
                 original_df, 
                 feat_cols,
@@ -1659,7 +1851,8 @@ if __name__ == "__main__":
                 EPS,
                 MIN_SAMPLES,
                 new_samples=(new_members, new_samples_data),
-                output_dir=jaccard_output_dir
+                output_dir=jaccard_output_dir,
+                cluster_id_to_name=cluster_id_to_name
             )
             
             if jaccard_results:

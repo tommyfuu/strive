@@ -92,8 +92,8 @@ process step4_hdbscan_prediction {
 
     input:
         path input_viruses
-        path new_profile_dir
-        path model_path
+        path new_profile
+        path model_dir
         val output_summary
         val tsne_threshold
         path original_data
@@ -109,8 +109,8 @@ process step4_hdbscan_prediction {
     mkdir -p foldseek_output/ && \
     python /workspace/alphafold_virome/scripts/matching_pipeline/step4_hdbscan_prediction.py \
         --input_viruses ${input_viruses} \
-        --new_profile_dir ${new_profile_dir} \
-        --model_path ${model_path} \
+        --new_profile ${new_profile}/new_profile.csv \
+        --model_dir ${model_dir} \
         --output_summary foldseek_output/${output_summary} \
         --tsne_threshold ${tsne_threshold} \
         --original_data ${original_data} \
