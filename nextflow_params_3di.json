@@ -9,5 +9,6 @@
     "extract_nonzero" : 0,
     "nonzero_output": "nonzero_new_points_summary.csv",
     "max_jaccard_distance" : 0.75,
+    "skip_default_tsne" : 0,
     "gpu": 1
 }
