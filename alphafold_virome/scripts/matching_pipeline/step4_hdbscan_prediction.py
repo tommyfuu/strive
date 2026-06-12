@@ -91,6 +91,7 @@ tweaks), each individual touch keeps a lighter inline marker:
 ================================================================================
 """
 
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import hdbscan
@@ -1531,7 +1532,8 @@ def jaccard_analysis_integrated(df, feat_cols, id_col, cluster_id,
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description='Predict clusters for new samples using Cluster Average Jaccard Distance method with individual visualization and integrated Jaccard analysis')
-    parser.add_argument('--new_profile', default='/home2/chl4034/Matching_pipeline/new_profile.csv',
+    parser.add_argument('--input_viruses', help='Path to input fasta')
+    parser.add_argument('--new_profile_dir', default='/home2/chl4034/Matching_pipeline',
                         help='Path to CSV or Parquet file of new samples (presence/absence matrix)')
     parser.add_argument('--model_path', default='/home2/chl4034/HDBSCAN/hdbscan_model_5_0_5_dedup_0623.pkl',
                         help='Directory containing the HDBSCAN model file')
@@ -1574,7 +1576,8 @@ if __name__ == "__main__":
     # ========== END [CHANGE-1] / [CHANGE-3] CLI args ==========
     
     args = parser.parse_args()
-
+    output_f_name=Path(args.input_viruses).stem.strip('.fasta') + '.parquet'
+    args.new_profile = Path(args.new_profile_dir).joinpath(output_f_name).as_posix()
     # ========================================================================
     # [CHANGE-1 / sub: load mapping] Read cluster_id -> cluster_name table.
     # The resulting cluster_id_to_name dict is plumbed through every
@@ -1611,10 +1614,8 @@ if __name__ == "__main__":
     # Old behaviour (0201): fixed output_base_dir without date suffix.
     # ========================================================================
     # ADD 11: output_base_dir with date suffix
-    #output_base_dir = "/home2/chl4034/0609_parquetfile/step3_0201_result"
-    #output_base_dir = "/home2/chl4034/3di_matching/3di_pipeline_result"
-    date_suffix = datetime.now().strftime("%Y%m%d")
-    output_base_dir = f"/home2/chl4034/3di_matching/3di_pipeline_result_{date_suffix}"
+    output_base_dir = Path(args.output_summary).parent.as_posix()
+    get_output_prefix = lambda x: Path(args.output_summary).parent.joinpath(x).as_posix()
     os.makedirs(output_base_dir, exist_ok=True)
     # ========== END [CHANGE-2] ==========
     print(f"\n{'='*80}")
@@ -1629,7 +1630,8 @@ if __name__ == "__main__":
     )
 
     # 4) Save summary CSV for valid new points (ONLY CALL ONCE)
-    summary_output_path = os.path.join(output_base_dir, args.output_summary)
+    # summary_output_path = get_output_prefix(args.output_summary)
+    summary_output_path = args.output_summary
     summary_results = None  # Initialize
     
     if valid_data is not None and len(valid_data) > 0:
@@ -1683,7 +1685,7 @@ if __name__ == "__main__":
             valid_data=valid_data,
             valid_labels=valid_labels,
             threshold=args.tsne_threshold,
-            out_prefix=os.path.join(output_base_dir, "tsne_cluster_plot"),
+            out_prefix=get_output_prefix("tsne_cluster_plot"),
             cluster_id_to_name=cluster_id_to_name
         )
     
@@ -1693,8 +1695,8 @@ if __name__ == "__main__":
     print("="*80)
     
     # Create output directories under the main result folder
-    individual_tsne_dir = os.path.join(output_base_dir, "new_virus_tsne_plot")
-    presence_absence_dir = os.path.join(output_base_dir, "new_virus_presence_absence")
+    individual_tsne_dir = get_output_prefix('new_virus_tsne_plot')
+    presence_absence_dir = get_output_prefix('new_virus_presence_absence')
     os.makedirs(individual_tsne_dir, exist_ok=True)
     os.makedirs(presence_absence_dir, exist_ok=True)
     print(f"t-SNE output directory: {individual_tsne_dir}")
@@ -1819,7 +1821,7 @@ if __name__ == "__main__":
         print("Starting Jaccard Analysis for clusters with new samples")
         print("="*80)
         
-        jaccard_output_dir = os.path.join(output_base_dir, "jaccard_analysis")
+        jaccard_output_dir = get_output_prefix('jaccard_analysis')
         os.makedirs(jaccard_output_dir, exist_ok=True)
         
         for cluster_id, (original_members, new_members) in summary_results['cluster_info'].items():

@@ -91,7 +91,8 @@ process step4_hdbscan_prediction {
     publishDir "${params.output_dir}/step4_hdbscan_prediction", mode: 'copy'
 
     input:
-        path new_profile
+        path input_viruses
+        path new_profile_dir
         path model_path
         val output_summary
         val tsne_threshold
@@ -107,17 +108,19 @@ process step4_hdbscan_prediction {
 
     script:
     """
-    mkdir -p foldseek_output/ && \
+    export MPLCONFIGDIR=/tmp/matplotlib_cache && \
+    mkdir -p foldseek_output/ $MPLCONFIGDIR && \
     python /workspace/alphafold_virome/scripts/matching_pipeline/step4_hdbscan_prediction.py \
-        --new_profile ${new_profile}/new_profile.csv \
+        --input_viruses ${input_viruses} \
+        --new_profile_dir ${new_profile_dir} \
         --model_path ${model_path} \
         --output_summary foldseek_output/${output_summary} \
         --tsne_threshold ${tsne_threshold} \
         --original_data ${original_data} \
         --extract_nonzero ${extract_nonzero} \
         --nonzero_output ${nonzero_output} \
-        --max_jaccard_distance ${max_jaccard_distance} 
-        --cluster_name_csv ${cluster_name_csv} 
+        --max_jaccard_distance ${max_jaccard_distance} \
+        --cluster_name_csv ${cluster_name_csv} \
         --skip_default_tsne ${skip_default_tsne} 
     """
 
@@ -147,6 +150,7 @@ workflow {
         step2_results
     )
     step4_hdbscan_prediction(
+        params.input_viruses,
         step3_results, 
         params.hdbscan_model, 
         params.output_summary,
@@ -155,8 +159,8 @@ workflow {
         params.extract_nonzero,
         params.nonzero_output, 
         params.max_jaccard_distance,
-        params.skip_default_tsne,
-        params.cluster_name_csv
+        params.cluster_name_csv,
+        params.skip_default_tsne
     )
 
 }
