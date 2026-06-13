@@ -108,8 +108,7 @@ process step4_hdbscan_prediction {
 
     script:
     """
-    export MPLCONFIGDIR=/tmp/matplotlib_cache && \
-    mkdir -p foldseek_output/ $MPLCONFIGDIR && \
+    mkdir -p foldseek_output/ /tmp/matplotlib_cache  && \
     python /workspace/alphafold_virome/scripts/matching_pipeline/step4_hdbscan_prediction.py \
         --input_viruses ${input_viruses} \
         --new_profile_dir ${new_profile_dir} \
