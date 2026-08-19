@@ -94,6 +94,6 @@ if __name__ == "__main__":
 
 # Example usage:
 # python3 diamond_searching.py \
-#   --fasta ref_database.fasta \
-#   --query remained_proteins_1005.fasta \
+#   --fasta /home2/cf497/source_data/ref_database.fasta \
+#   --query /home2/cf497/Alphafold_virome/example/remained_proteins_1005.fasta \
 #   --workdir ./diamond_project

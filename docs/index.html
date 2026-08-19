@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STRIVE — Structural Viral Classification</title>
+<style>
+  :root {
+    --green:   #2d6a4f;
+    --lgreen:  #40916c;
+    --dgreen:  #1b4332;
+    --sand:    #f8f5f0;
+    --white:   #ffffff;
+    --black:   #1c1c1c;
+    --gray:    #5a5a5a;
+    --lgray:   #e8e4df;
+    --border:  #d6d0c9;
+    --code-bg: #f0ede8;
+    --max-w:   760px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--black);
+    background: var(--white);
+  }
+
+  /* ── Top bar ── */
+  header {
+    background: var(--dgreen);
+    color: #fff;
+    padding: 0;
+  }
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 48px 24px 44px;
+  }
+  .site-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: .25em;
+  }
+  .site-title .accent { color: #95d5b2; }
+  .tagline {
+    font-size: 1rem;
+    color: #b7e4c7;
+    font-style: italic;
+    margin-bottom: 1.4em;
+    line-height: 1.5;
+  }
+  .header-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hlink {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(255,255,255,.12);
+    color: #d8f3dc;
+    border: 1px solid rgba(255,255,255,.2);
+    transition: background .15s;
+  }
+  .hlink:hover { background: rgba(255,255,255,.22); }
+  .hlink.primary { background: var(--lgreen); color: #fff; border-color: var(--lgreen); }
+  .hlink.primary:hover { background: var(--green); }
+
+  /* ── Nav strip ── */
+  nav {
+    background: var(--sand);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav ul {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+  nav ul li a {
+    display: block;
+    padding: 11px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  nav ul li a:hover,
+  nav ul li a.active { color: var(--green); border-bottom-color: var(--green); }
+
+  /* ── Main content ── */
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+
+  section { margin-bottom: 3em; }
+
+  h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dgreen);
+    margin: 0 0 .6em;
+    padding-bottom: .3em;
+    border-bottom: 2px solid var(--lgray);
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin: 1.4em 0 .4em;
+  }
+  p { margin-bottom: .85em; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { padding-left: 1.5em; margin-bottom: .85em; }
+  li { margin-bottom: .3em; }
+
+  /* ── Pipeline steps ── */
+  .pipeline {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+    margin: 1.4em 0 1.8em;
+  }
+  .pstep {
+    background: var(--sand);
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .pstep .num {
+    display: inline-block;
+    background: var(--green);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-bottom: 5px;
+  }
+  .pstep .label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--dgreen);
+    display: block;
+    line-height: 1.3;
+  }
+  .pstep .sub {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    color: var(--gray);
+    display: block;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .arrow {
+    font-size: 18px;
+    color: var(--lgreen);
+    padding: 0 6px;
+    text-align: center;
+  }
+
+  /* ── Code ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    padding: 14px 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: .6em 0 1.2em;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: .875em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--dgreen);
+  }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  .cm  { color: #888; }
+  .kw  { color: var(--dgreen); font-weight: 600; }
+  .st  { color: #555; }
+  .flag { color: #2d6a4f; }
+  .val  { color: #1b4332; }
+
+  /* ── Callout box ── */
+  .callout {
+    background: #edf7f1;
+    border: 1px solid #b7dfca;
+    border-left: 3px solid var(--green);
+    border-radius: 4px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    margin: 1em 0 1.4em;
+    line-height: 1.6;
+  }
+
+  /* ── Params table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: .6em 0 1.2em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  thead th {
+    background: var(--sand);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 2px solid var(--border);
+    font-weight: 700;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: var(--gray);
+  }
+  tbody td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--lgray);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  .req { color: #a63d2f; font-size: 11px; font-weight: 700; font-family: sans-serif; }
+
+  /* ── Citation ── */
+  .citation {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .citation p { margin-bottom: .5em; }
+  .citation p:last-child { margin-bottom: 0; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--sand);
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  hr { border: none; border-top: 1px solid var(--lgray); margin: 2.5em 0; }
+
+  @media (max-width: 640px) {
+    .pipeline { grid-template-columns: 1fr; gap: 6px; }
+    .arrow { transform: rotate(90deg); justify-self: center; }
+    nav ul { overflow-x: auto; flex-wrap: nowrap; }
+    nav ul li a { padding: 11px 10px; white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="site-title">STR <span class="accent">IVE</span></div>   
+    <p class="tagline"> STructural Reference for Identification of Viral Entities. </p>
+  </div>
+</header>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <ul>
+    <li><a href="#background">Background</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#quickstart">Quick Start</a></li>
+    <li><a href="#parameters">Parameters</a></li>
+    <li><a href="#outputs">Outputs</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li><a href="https://github.com/tommyfuu/Alphafold_virome" target="_blank">GitHub ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<main>
+
+  <!-- Background -->
+  <section id="background">
+    <h2>Background</h2>
+    <p>
+      Viruses mutate orders of magnitude faster than their hosts, causing sequence-based
+      classification to fragment functionally equivalent lineages — any fixed similarity
+      threshold is biologically arbitrary. Protein structure evolves far more slowly than
+      sequence (conserved 3–10× longer), recovering functional relationships invisible to
+      alignment-based methods. In <em>Dong, Liu et al.</em> we analyzed 26,030 complete
+      human gut viral genomes from the
+      <a href="https://www.nature.com/articles/s41564-021-00928-6" target="_blank">MGV database</a>,
+      assigned 491,398 unique 3D structures, clustered them into 54,465 protein superfamilies,
+      and partitioned the virome into 814 viral clusters by shared structural content.
+    </p>
+    <p>
+      Given new gut virus sequences you provide and our virus clusters, this matching pipeline allows you to
+      assign these viruses into one of the 814 viral clusters to better understand their biological properties
+      via a compute-friendly framework that can be run on most modern GPUs. The computational efficiency is enabled by
+      <a href="https://github.com/mheinzinger/ProstT5" target="_blank">ProstT5</a>,
+      which converts amino acid sequences directly into 3Di structural alphabet strings without de novo structure prediction at query time;
+      the resultant 3Di strings are then used for
+      <a href="https://github.com/steineggerlab/foldseek" target="_blank">Foldseek</a>
+      search and the following superfamily matching and cluster assignment via
+      <a href="https://hdbscan.readthedocs.io/en/latest/" target="_blank">HDBSCAN</a>.
+    </p>
+  </section>
+
+  <hr/>
+
+  <!-- Pipeline -->
+  <section id="pipeline">
+    <h2>Pipeline</h2>
+    <p>
+      Query protein sequences are encoded as 3Di structural strings via
+      <a href="https://github.com/mheinzinger/ProstT5" target="_blank">ProstT5</a>,
+      then searched against a pre-computed reference of 1,587,904 MGV proteins to assign
+      superfamily membership, build a presence/absence profile, and classify the genome.
+    </p>
+
+    <div class="pipeline">
+      <div class="pstep">
+        <span class="num">STEP 1</span>
+        <span class="label">Encode 3Di</span>
+        <span class="sub">ProstT5 AA→3Di<br/>Foldseek createdb</span>
+      </div>
+      <span class="arrow">→</span>
+      <div class="pstep">
+        <span class="num">STEP 2</span>
+        <span class="label">Search</span>
+        <span class="sub">Foldseek vs.<br/>reference DB</span>
+      </div>
+      <span class="arrow">→</span>
+      <div class="pstep">
+        <span class="num">STEP 3</span>
+        <span class="label">Build Profile</span>
+        <span class="sub">Superfamily<br/>presence/absence</span>
+      </div>
+      <span class="arrow">→</span>
+      <div class="pstep">
+        <span class="num">STEP 4</span>
+        <span class="label">Classify</span>
+        <span class="sub">HDBSCAN +<br/>Jaccard threshold</span>
+      </div>
+    </div>
+
+    <p>
+      <strong>Step 1</strong> — Query protein sequences (FASTA) are encoded into 3Di structural
+      strings via ProstT5 and indexed as a Foldseek database. GPU acceleration is supported and
+      recommended for large inputs.
+    </p>
+    <p>
+      <strong>Step 2</strong> — Each query protein is searched against the reference 3Di database
+      (pre-built from 1,587,904 MGV proteins) using Foldseek with a strict top-hit policy
+      (<code>--max-seqs 1</code>), assigning every query to its single closest structural homolog.
+    </p>
+    <p>
+      <strong>Step 3</strong> — Search results are aggregated into a binary genome-by-superfamily
+      presence/absence vector (1 × 54,465) per query genome using a union-based assignment across
+      all proteins.
+    </p>
+    <p>
+      <strong>Step 4</strong> — The profile is projected onto the pre-trained HDBSCAN model via a
+      modified <code>approximate_predict</code> function that uses a Valid Neighbor Quorum.
+      Genomes with mean Jaccard distance &gt;0.75 to their candidate cluster are flagged as
+      <em>Unclassified/Novel</em> rather than force-assigned.
+    </p>
+  </section>
+
+  <hr/>
+
+  <!-- Quick Start -->
+  <section id="quickstart">
+    <h2>Quick Start</h2>
+
+    <h3>1. Set up the environment</h3>
+    <pre><code><span class="cm"># Create conda environment with Nextflow</span>
+mamba create -n alphafoldvirome \
+  -c conda-forge -c bioconda \
+  python=3.10 nextflow==25.04.7
+
+conda activate alphafoldvirome
+
+<span class="cm"># Install the Python package</span>
+pip install -e ./</code></pre>
+
+    <h3>2. Build the Singularity container</h3>
+    <pre><code>python run_pipeline.py -s -b</code></pre>
+
+    <h3>3. Pull reference data from Zenodo</h3>
+    <pre><code>bash zenodo_utils/zenodo_pull.sh</code></pre>
+    <p>
+      This downloads the pre-built reference database, pre-trained HDBSCAN model
+      (<code>hdbscan_model_5_0_5_dedup_0623.pkl</code>), ProstT5 weights, and the
+      reference presence/absence matrix into <code>source_data/</code>.
+    </p>
+
+    <h3>4. Configure paths</h3>
+    <p>Edit <code>nextflow_params_3di.json</code> to set your input file and output directory:</p>
+    <pre><code>{
+  <span class="st">"source_data_folder"</span>: <span class="val">"/path/to/source_data"</span>,
+  <span class="st">"output_dir"</span>:         <span class="val">"/path/to/output"</span>,
+  <span class="st">"input_viruses"</span>:      <span class="val">"/path/to/query_genomes.fasta"</span>,
+  <span class="st">"ref_db_dir"</span>:         <span class="val">"/path/to/source_data/3di_reference_db"</span>,
+  <span class="st">"max_jaccard_distance"</span>: <span class="val">0.75</span>,
+  <span class="st">"gpu"</span>:                <span class="val">1</span>
+}</code></pre>
+    <p>Also update <code>process.container</code> in <code>nextflow.config</code> to point to your built <code>.sif</code> file.</p>
+
+    <h3>5. Run the pipeline</h3>
+    <pre><code>nextflow run 3di_pipeline.nf -params-file nextflow_params_3di.json</code></pre>
+
+    <div class="callout">
+      <strong>Requirements:</strong> CUDA 11.0+ is required for GPU-accelerated ProstT5 encoding
+      (Step 1). CPU-only mode is possible by setting <code>"gpu": 0</code> but will be
+      substantially slower for large inputs.
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- Parameters -->
+  <section id="parameters">
+    <h2>Parameters</h2>
+    <p>All parameters are set in <code>nextflow_params_3di.json</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>input_viruses</code> <span class="req">required</span></td>
+          <td>—</td>
+          <td>Path to FASTA file of query viral amino acid sequences.</td>
+        </tr>
+        <tr>
+          <td><code>source_data_folder</code> <span class="req">required</span></td>
+          <td>—</td>
+          <td>Directory containing Zenodo-downloaded reference files (ProstT5 weights, HDBSCAN model, reference CSVs).</td>
+        </tr>
+        <tr>
+          <td><code>ref_db_dir</code> <span class="req">required</span></td>
+          <td>—</td>
+          <td>Path to the pre-built Foldseek 3Di reference database directory.</td>
+        </tr>
+        <tr>
+          <td><code>output_dir</code> <span class="req">required</span></td>
+          <td>—</td>
+          <td>Directory where all pipeline outputs will be written. Must be writable.</td>
+        </tr>
+        <tr>
+          <td><code>max_jaccard_distance</code></td>
+          <td><code>0.75</code></td>
+          <td>Jaccard distance threshold for cluster assignment. Genomes exceeding this distance from their nearest cluster are flagged as Unclassified/Novel.</td>
+        </tr>
+        <tr>
+          <td><code>tsne_threshold</code></td>
+          <td><code>50</code></td>
+          <td>Minimum cluster size to include in t-SNE visualization.</td>
+        </tr>
+        <tr>
+          <td><code>output_summary</code></td>
+          <td><code>new_points_summary.csv</code></td>
+          <td>Filename for the cluster assignment summary output.</td>
+        </tr>
+        <tr>
+          <td><code>extract_nonzero</code></td>
+          <td><code>0</code></td>
+          <td>Set to <code>1</code> to also write a summary containing only non-noise assignments.</td>
+        </tr>
+        <tr>
+          <td><code>skip_default_tsne</code></td>
+          <td><code>0</code></td>
+          <td>Set to <code>1</code> to skip t-SNE plot generation.</td>
+        </tr>
+        <tr>
+          <td><code>gpu</code></td>
+          <td><code>1</code></td>
+          <td>Enable (<code>1</code>) or disable (<code>0</code>) GPU for ProstT5 3Di encoding in Step 1.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr/>
+
+  <!-- Outputs -->
+  <section id="outputs">
+    <h2>Outputs</h2>
+    <p>Each pipeline step writes its results to a subdirectory of <code>output_dir</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Path</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>step1_create_query_db/foldseek_output/query_db/</code></td>
+          <td>Foldseek database of query proteins encoded as 3Di strings.</td>
+        </tr>
+        <tr>
+          <td><code>step2_search_query_db/foldseek_output/search_result/search_results.tsv</code></td>
+          <td>Top-hit Foldseek alignments: query, target, fident, evalue, bits.</td>
+        </tr>
+        <tr>
+          <td><code>step3_generate_presence_absence_matrix/foldseek_output/new_profile.csv</code></td>
+          <td>Binary genome-by-superfamily presence/absence matrix for query genomes.</td>
+        </tr>
+        <tr>
+          <td><code>step4_hdbscan_prediction/foldseek_output/new_points_summary.csv</code></td>
+          <td>Cluster assignment for each query genome, including Jaccard distance and novel/classified flag.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr/>
+
+  <!-- Citation -->
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>If you use this pipeline, please cite:</p>
+    <div class="citation">
+      <p>
+        Hanbo Dong<sup>*</sup>, Chengyuan Liu<sup>*</sup>, Chenlian Fu, Woodward Galbraith,
+        Ruoqian Liu, Youran Qi, Samuel Minot<sup>+</sup>, Wodan Ling<sup>+</sup>.
+      </p>
+      <p>
+        <em>Three-dimensional protein structure provides fine-grained classification of viral lineages.</em>
+        Manuscript in preparation.
+      </p>
+      <p style="font-size:12.5px; color:#777; margin-top:.5em;">
+        <sup>*</sup> co-first authors &nbsp;·&nbsp; <sup>+</sup> co-corresponding authors
+      </p>
+    </div>
+
+    <p style="margin-top:1.5em;">
+      For questions or bug reports, open an
+      <a href="https://github.com/tommyfuu/Alphafold_virome/issues" target="_blank">issue on GitHub</a>
+      or contact <a href="mailto:wol4002@med.cornell.edu">wol4002@med.cornell.edu</a> /
+      <a href="mailto:sminot@fredhutch.org">sminot@fredhutch.org</a>.
+    </p>
+  </section>
+
+</main>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  STRIVE · Dong, Liu, Fu et al. · Weill Cornell Medicine / MSK / Fred Hutch
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
