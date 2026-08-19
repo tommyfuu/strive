@@ -78,7 +78,7 @@ process step3_generate_presence_absence_matrix{
     """
     mkdir -p foldseek_output/ && \
     python \
-        /workspace/alphafold_virome/scripts/matching_pipeline/foldseek/generate_presence_absence_matrix.py \
+        /workspace/alphafold_virome/scripts/matching_pipeline/generate_presence_absence_matrix.py \
         --input_viruses ${input_viruses} \
         --gut_virome_reference ${gut_virome_reference} \
         --search_results ${search_results}/search_results.tsv \

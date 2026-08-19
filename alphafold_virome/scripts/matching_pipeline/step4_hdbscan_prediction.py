@@ -2,108 +2,20 @@
 ================================================================================
 HDBSCAN PREDICTION SCRIPT - FINAL VERSION (ANNOTATED FOR CODE REVIEW)
 ================================================================================
-
-MAJOR CHANGES FROM step3_hdbscan_prediction_0201.py:
-
-    [CHANGE-1] CLI block 1559-1588; subs at 682, 722, 836, 961, 1268,
-               1643, 1782, 1845
-                          Cluster-name support end-to-end.
-                          New --cluster_name_csv arg; cluster_id_to_name
-                          plumbed through every plotting / CSV function;
-                          new "cluster_name" column in summary CSV.
-                          (consolidates legacy ADD 1, 2, 3, 5, 7, 9, 10, 12,
-                           14, 15, 17, 22)
-
-    [CHANGE-2] Lines 1608-1619
-                          Date-suffixed output base directory.
-                          Outputs now land in {output_dir}_{YYYYMMDD}/.
-                          (legacy ADD 11)
-
-    [CHANGE-3] CLI block 1566-1575; use site 1658-1666
-                          New --skip_default_tsne CLI flag.
-                          Lets the pipeline skip the slow global t-SNE step.
-                          (legacy ADD 9, 13)
-
-    [CHANGE-4] Function banner 945-961; sub-marks at 1026, 1087, 1144, 1156
-                          New-virus t-SNE plot polish in
-                          plot_individual_virus_tsne().
-                          Figsize (9,6) landscape, tight margins, perplexity
-                          20 / seed 123, legend moved below plot (ncol=2),
-                          centroid uses short cluster name with va='bottom'
-                          (font 12), axis font 13 + labelpad, tick_params,
-                          pad_inches=0.05, switched to fig/ax API.
-                          (legacy ADD 6, 16, 17, 18, 20, 21, 22, 23, 24, 25,
-                           26, 27, 28, 30)
-
-    [CHANGE-5] Function banner 831-836; sub-mark at 924
-                          Default t-SNE plot polish in plot_default_tsne().
-                          Removed cluster-ID number labels on plot, removed
-                          title, frameon=False, axis font 16.
-                          (legacy ADD 4, 27, 29)
-
-    [CHANGE-6] Block 1414-1468 (inside jaccard_analysis_integrated)
-                          Jaccard dendrogram polish.
-                          Filenames use cluster name, no title, bigger leaf
-                          font, frameon=False, legend at 'upper left'.
-                          (legacy ADD 8, 19)
-
-KEY DIFFERENCES FROM 0201:
-    [check] Cluster names everywhere (needs cluster_majority_name.csv)
-    [check] Per-run output directories with date suffix
-    [check] Optional default t-SNE (saves ~8 min per run)
-    [check] Publication-ready figure styling for both default and
-            per-virus t-SNE plots and for Jaccard dendrograms
-
-QUICK START:
-    python step3_hdbscan_prediction_final_annotated.py \\
-        --new_profile data.parquet \\
-        --cluster_name_csv cluster_majority_name.csv \\
-        --max_jaccard_distance 0.75 \\
-        [--skip_default_tsne]
-
-NEW REQUIRED INPUT (vs 0201):
-    - cluster_majority_name.csv     must be packaged with the model release.
-                                    Maps HDBSCAN cluster IDs to
-                                    "Order . Family . Genus" style names
-                                    (e.g. "Caudovirales . Myoviridae .
-                                    Tequatrovirus" or "Caudovirales-21" for
-                                    Unspecified taxa).
-
-TESTING CHECKLIST:
-    [ ] Confirm cluster_majority_name.csv is present at --cluster_name_csv
-    [ ] Verify outputs land in {output_dir}_{date}/
-    [ ] Per-virus t-SNE plots show named clusters in legend
-    [ ] --skip_default_tsne short-circuits the slow global t-SNE step
-    [ ] new_points_summary.csv contains a cluster_name column
-
-================================================================================
-NOTE: Inline annotations below use the banner format
-    # ====================================================================
-    # [CHANGE-N] short title
-    # Purpose: ...
-    # ====================================================================
-    ... code ...
-    # ========== END [CHANGE-N] ==========
-
-When a single CHANGE touches many scattered lines (typical for figure-style
-tweaks), each individual touch keeps a lighter inline marker:
-    # [CHANGE-N / sub: ...]
-================================================================================
 """
-
-from pathlib import Path
 import numpy as np
 import pandas as pd
-import hdbscan
 import joblib
 import matplotlib.patheffects as PathEffects
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
+from scipy.cluster.hierarchy import dendrogram, linkage
+from scipy.spatial.distance import squareform
+
 from datetime import datetime
 import os
 import warnings
-from scipy.cluster.hierarchy import dendrogram, linkage
-from scipy.spatial.distance import squareform
+from pathlib import Path
 
 # filter out all warnings
 warnings.filterwarnings("ignore", category=RuntimeWarning, module="pyarrow")
