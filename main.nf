@@ -1,7 +1,7 @@
 #!/usr/bin/env nextflow
 
 /*
- * Pipeline parameters
+    Primary entry point for running STRIVE matching pipeline.
  */
 
 process step1_create_query_db {
