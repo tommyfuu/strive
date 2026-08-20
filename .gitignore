@@ -13,3 +13,6 @@ collabfold_db
 
 ## misc 
 *.swp
+work/
+source_data/
+.nextflow*
