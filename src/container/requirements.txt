@@ -1,1 +1,8 @@
 bio
+pyarrow
+pandas
+fastparquet
+joblib
+matplotlib
+scikit-learn
+hdbscan

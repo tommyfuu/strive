@@ -8,18 +8,22 @@ From: ghcr.io/sokrypton/colabfold:1.5.5-cuda12.2.2
         rsync \
         && rm -rf /var/lib/apt/lists/*
 
-    # Create necessary directories
+    # Create necessary directories ## 
     mkdir -p /workspace/db /workspace/strive /workspace/source_data /workspace/pipeline_products
 
-    # Install necessary binaries (singular)
-    ## 2. # Foldseak setup
-    wget -P /workspace https://mmseqs.com/foldseek/foldseek-linux-gpu.tar.gz
+    # Install Foldseek ## 
+    wget -P /workspace https://mmseqs.com/foldseek/foldseek-linux-gpu.tar.gz    
     tar xvfz /workspace/foldseek-linux-gpu.tar.gz -C /workspace
+
+    ## install python packages ##
+    pip install --no-cache-dir -r /workspace/requirements.txt 
 
 %files
     $(pwd)/src/strive /workspace/strive
+    $(pwd)/src/container/requirements.txt /workspace/requirements.txt
 
 %environment
     # Optionally set up the environment variables here
     export PATH=/workspace/foldseek/bin:$PATH
     export PYTHONPATH=/workspace
+
