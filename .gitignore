@@ -16,3 +16,4 @@ collabfold_db
 work/
 source_data/
 .nextflow*
+pipeline_products
