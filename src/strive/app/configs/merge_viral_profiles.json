@@ -1,5 +1,0 @@
-{   "action": "step2b_merge_viral_profiles",
-        "action_args": {
-            "step_2_output_folder" : "/workspace/pipeline_products/step2_viral_profile/"
-            }
-}
