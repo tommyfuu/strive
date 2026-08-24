@@ -6,18 +6,21 @@
 <title>STRIVE — Structural Viral Classification</title>
 <style>
   :root {
-    --green:   #2d6a4f;
-    --lgreen:  #40916c;
-    --dgreen:  #1b4332;
-    --sand:    #f8f5f0;
+    --blue:    #0053d6;
+    --lblue:   #1a73e8;
+    --dblue:   #06245c;
+    --accent:  #65cbf3;
+    --sand:    #f4f7fb;
     --white:   #ffffff;
-    --black:   #1c1c1c;
-    --gray:    #5a5a5a;
-    --lgray:   #e8e4df;
-    --border:  #d6d0c9;
-    --code-bg: #f0ede8;
+    --black:   #1a2230;
+    --gray:    #586173;
+    --lgray:   #e6ebf2;
+    --border:  #d3dbe6;
+    --code-bg: #eef2f8;
     --max-w:   760px;
   }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,9 +34,10 @@
 
   /* ── Top bar ── */
   header {
-    background: var(--dgreen);
+    background: linear-gradient(135deg, #06245c 0%, #0a3f9e 55%, #0053d6 100%);
     color: #fff;
     padding: 0;
+    border-bottom: 3px solid var(--accent);
   }
   .header-inner {
     max-width: var(--max-w);
@@ -49,10 +53,10 @@
     color: #fff;
     margin-bottom: .25em;
   }
-  .site-title .accent { color: #95d5b2; }
+  .site-title .accent { color: var(--accent); }
   .tagline {
     font-size: 1rem;
-    color: #b7e4c7;
+    color: #b8d4f5;
     font-style: italic;
     margin-bottom: 1.4em;
     line-height: 1.5;
@@ -67,18 +71,21 @@
     font-weight: 600;
     text-decoration: none;
     background: rgba(255,255,255,.12);
-    color: #d8f3dc;
+    color: #d6e6ff;
     border: 1px solid rgba(255,255,255,.2);
     transition: background .15s;
   }
   .hlink:hover { background: rgba(255,255,255,.22); }
-  .hlink.primary { background: var(--lgreen); color: #fff; border-color: var(--lgreen); }
-  .hlink.primary:hover { background: var(--green); }
+  .hlink.primary { background: var(--lblue); color: #fff; border-color: var(--lblue); }
+  .hlink.primary:hover { background: var(--blue); }
 
   /* ── Nav strip ── */
   nav {
-    background: var(--sand);
+    background: rgba(255,255,255,.82);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    backdrop-filter: saturate(180%) blur(8px);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(6,36,92,.05);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -102,7 +109,7 @@
     border-bottom: 2px solid transparent;
   }
   nav ul li a:hover,
-  nav ul li a.active { color: var(--green); border-bottom-color: var(--green); }
+  nav ul li a.active { color: var(--blue); border-bottom-color: var(--blue); }
 
   /* ── Main content ── */
   main {
@@ -117,7 +124,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--dgreen);
+    color: var(--dblue);
     margin: 0 0 .6em;
     padding-bottom: .3em;
     border-bottom: 2px solid var(--lgray);
@@ -130,7 +137,7 @@
     margin: 1.4em 0 .4em;
   }
   p { margin-bottom: .85em; }
-  a { color: var(--green); text-decoration: none; }
+  a { color: var(--blue); text-decoration: none; }
   a:hover { text-decoration: underline; }
   ul, ol { padding-left: 1.5em; margin-bottom: .85em; }
   li { margin-bottom: .3em; }
@@ -144,15 +151,16 @@
     margin: 1.4em 0 1.8em;
   }
   .pstep {
-    background: var(--sand);
+    background: linear-gradient(180deg, #ffffff 0%, var(--sand) 100%);
     border: 1.5px solid var(--border);
     border-radius: 6px;
     padding: 12px 10px;
     text-align: center;
+    box-shadow: 0 1px 2px rgba(6,36,92,.06);
   }
   .pstep .num {
     display: inline-block;
-    background: var(--green);
+    background: var(--blue);
     color: #fff;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 10px;
@@ -165,7 +173,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 12.5px;
     font-weight: 700;
-    color: var(--dgreen);
+    color: var(--dblue);
     display: block;
     line-height: 1.3;
   }
@@ -179,7 +187,7 @@
   }
   .arrow {
     font-size: 18px;
-    color: var(--lgreen);
+    color: var(--lblue);
     padding: 0 6px;
     text-align: center;
   }
@@ -188,7 +196,7 @@
   pre {
     background: var(--code-bg);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--green);
+    border-left: 3px solid var(--blue);
     padding: 14px 16px;
     border-radius: 4px;
     overflow-x: auto;
@@ -202,20 +210,20 @@
     background: var(--code-bg);
     padding: 1px 5px;
     border-radius: 3px;
-    color: var(--dgreen);
+    color: var(--dblue);
   }
   pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
   .cm  { color: #888; }
-  .kw  { color: var(--dgreen); font-weight: 600; }
+  .kw  { color: var(--dblue); font-weight: 600; }
   .st  { color: #555; }
-  .flag { color: #2d6a4f; }
-  .val  { color: #1b4332; }
+  .flag { color: #0053d6; }
+  .val  { color: #06245c; }
 
   /* ── Callout box ── */
   .callout {
-    background: #edf7f1;
-    border: 1px solid #b7dfca;
-    border-left: 3px solid var(--green);
+    background: #eaf1fc;
+    border: 1px solid #c3d7f5;
+    border-left: 3px solid var(--blue);
     border-radius: 4px;
     padding: 14px 16px;
     font-size: 14.5px;
@@ -249,6 +257,23 @@
   }
   tbody tr:last-child td { border-bottom: none; }
   .req { color: #a63d2f; font-size: 11px; font-weight: 700; font-family: sans-serif; }
+
+  /* ── Figures ── */
+  .figure { margin: 1.4em 0 1.6em; }
+  .figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+  }
+  .figure figcaption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.55;
+    margin-top: .55em;
+  }
+  .figure figcaption b { color: var(--dblue); }
 
   /* ── Citation ── */
   .citation {
@@ -301,6 +326,7 @@
     <li><a href="#quickstart">Quick Start</a></li>
     <li><a href="#parameters">Parameters</a></li>
     <li><a href="#outputs">Outputs</a></li>
+    <li><a href="#example">Example</a></li>
     <li><a href="#citation">Citation</a></li>
     <li><a href="https://github.com/tommyfuu/Alphafold_virome" target="_blank">GitHub ↗</a></li>
   </ul>
@@ -405,11 +431,11 @@
 
     <h3>1. Set up the environment</h3>
     <pre><code><span class="cm"># Create conda environment with Nextflow</span>
-mamba create -n alphafoldvirome \
+mamba create -n strive \
   -c conda-forge -c bioconda \
   python=3.10 nextflow==25.04.7
 
-conda activate alphafoldvirome
+conda activate strive
 
 <span class="cm"># Install the Python package</span>
 pip install -e ./</code></pre>
@@ -541,6 +567,66 @@ pip install -e ./</code></pre>
         </tr>
       </tbody>
     </table>
+  </section>
+
+  <hr/>
+
+  <!-- Worked Example -->
+  <section id="example">
+    <h2>Worked Example</h2>
+    <p>
+      To illustrate the two possible outcomes of the matching pipeline, we classified two newly
+      characterized <em>Escherichia</em> phages that are absent from the MGV catalog. Both infect
+      <em>Escherichia coli</em>, yet they resolve to opposite ends of the classification: one is
+      confidently assigned to an existing cluster, while the other is flagged as structurally novel.
+    </p>
+    <p>Running the pipeline on the two query genomes</p>
+    <pre><code>nextflow run 3di_pipeline.nf -params-file nextflow_params_3di.json</code></pre>
+    <p>produces the following <code>new_points_summary.csv</code>:</p>
+
+    <table>
+      <thead>
+        <tr><th>Query genome</th><th>Nearest cluster</th><th>Mean Jaccard dist.</th><th>Assignment</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>Escherichia phage HY02</code></td>
+          <td>Caudovirales · Myoviridae · Felixounavirus</td>
+          <td>0.741</td>
+          <td>Classified</td>
+        </tr>
+        <tr>
+          <td><code>Escherichia phage Av05</code></td>
+          <td>Caudovirales · Myoviridae · Felixounavirus</td>
+          <td>0.905</td>
+          <td>Unclassified / Novel</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>HY02 — confident assignment</h3>
+    <figure class="figure">
+      <img src="structural_classification.png" alt="t-SNE scatter of HY02 and its five nearest reference clusters"/>
+      <figcaption>
+        <b>HY02 (red star)</b> projected alongside its five nearest reference clusters. With a
+        mean Jaccard distance of <b>0.741</b> to the Caudovirales · Myoviridae · Felixounavirus
+        cluster — below the 0.75 threshold — HY02 is confidently assigned. The next-nearest
+        clusters sit far away (0.927–0.931), showing the assignment is specific rather than
+        borderline.
+      </figcaption>
+    </figure>
+
+    <h3>Av05 — flagged as novel</h3>
+    <figure class="figure">
+      <img src="superfamily_profile_comparison.png" alt="Protein-superfamily presence/absence profiles for Av05, HY02, and the Felixounavirus cluster mean"/>
+      <figcaption>
+        Protein-superfamily presence/absence profiles (teal = present, white = absent) for
+        <b>Av05</b> (top), <b>HY02</b> (middle), and the <b>Felixounavirus cluster mean</b>
+        (bottom). HY02 recovers the cluster's conserved superfamilies, whereas Av05 diverges
+        extensively — its mean Jaccard distance of <b>0.905</b> reaches the 0.75 threshold, so
+        it is flagged as <em>Unclassified / Novel</em> rather than force-assigned to the cluster.
+      </figcaption>
+    </figure>
   </section>
 
   <hr/>
