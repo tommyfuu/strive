@@ -12,6 +12,6 @@
 1. install the package locally `pip install -e ./`
 1. Rebuild the image. `python run_pipeline.py -s -b`
 1. Pull the source data from Zenodo `bash zenodo_utils/zenodo_pull.sh`
-1. Changes paths in `nextflow_params_3di.json`
+1. Changes paths in `nextflow_params.json`
 1. Change `process.container` path in `nextflow.config`
-1. Run the pipeline `nextflow run 3di_pipeline.nf -params-file nextflow_params_3di.json`
+1. Run the pipeline `nextflow run main.nf -params-file nextflow_params.json`
