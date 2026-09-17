@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STRIVE — Structural Viral Classification</title>
+<style>
+  :root {
+    --blue:    #0053d6;
+    --lblue:   #1a73e8;
+    --dblue:   #06245c;
+    --accent:  #65cbf3;
+    --sand:    #f4f7fb;
+    --white:   #ffffff;
+    --black:   #1a2230;
+    --gray:    #586173;
+    --lgray:   #e6ebf2;
+    --border:  #d3dbe6;
+    --code-bg: #eef2f8;
+    --max-w:   760px;
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--black);
+    background: var(--white);
+  }
+
+  /* ── Top bar ── */
+  header {
+    background: linear-gradient(135deg, #06245c 0%, #0a3f9e 55%, #0053d6 100%);
+    color: #fff;
+    padding: 0;
+    border-bottom: 3px solid var(--accent);
+  }
+  .header-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 48px 24px 44px;
+  }
+  .site-title {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: .25em;
+  }
+  .site-title .accent { color: var(--accent); }
+  .tagline {
+    font-size: 1rem;
+    color: #b8d4f5;
+    font-style: italic;
+    margin-bottom: 1.4em;
+    line-height: 1.5;
+  }
+  .header-links { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hlink {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(255,255,255,.12);
+    color: #d6e6ff;
+    border: 1px solid rgba(255,255,255,.2);
+    transition: background .15s;
+  }
+  .hlink:hover { background: rgba(255,255,255,.22); }
+  .hlink.primary { background: var(--lblue); color: #fff; border-color: var(--lblue); }
+  .hlink.primary:hover { background: var(--blue); }
+
+  /* ── Nav strip ── */
+  nav {
+    background: rgba(255,255,255,.82);
+    -webkit-backdrop-filter: saturate(180%) blur(8px);
+    backdrop-filter: saturate(180%) blur(8px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(6,36,92,.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav ul {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+  nav ul li a {
+    display: block;
+    padding: 11px 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  nav ul li a:hover,
+  nav ul li a.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+  /* ── Main content ── */
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 56px 24px 100px;
+  }
+
+  section { margin-bottom: 3em; }
+
+  h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dblue);
+    margin: 0 0 .6em;
+    padding-bottom: .3em;
+    border-bottom: 2px solid var(--lgray);
+  }
+  h3 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--black);
+    margin: 1.4em 0 .4em;
+  }
+  p { margin-bottom: .85em; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul, ol { padding-left: 1.5em; margin-bottom: .85em; }
+  li { margin-bottom: .3em; }
+
+  /* ── How-it-works steps ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 1.4em 0 1.8em;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: linear-gradient(180deg, #ffffff 0%, var(--sand) 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    box-shadow: 0 1px 2px rgba(6,36,92,.06);
+  }
+  .step .num {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--blue);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 50%;
+  }
+  .step .step-body h3 { margin: 0 0 .3em; }
+  .step .step-body p { margin-bottom: 0; font-size: 14.5px; }
+
+  /* ── Key findings stat callouts ── */
+  .stat {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #eaf1fc;
+    border: 1px solid #c3d7f5;
+    border-left: 4px solid var(--blue);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 1em 0 1.4em;
+  }
+  .stat .stat-figure {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--blue);
+    flex: 0 0 auto;
+    min-width: 78px;
+    text-align: center;
+    line-height: 1.1;
+  }
+  .stat .stat-text {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .stat .stat-text b { color: var(--dblue); }
+
+  .summary-list {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 14.5px;
+    margin: 1em 0 1.4em;
+  }
+  .summary-list li { margin-bottom: .5em; }
+  .summary-list li:last-child { margin-bottom: 0; }
+  .summary-list b { color: var(--dblue); }
+
+  /* ── Two pipelines cards ── */
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 1.2em 0 1.6em;
+  }
+  .card {
+    background: linear-gradient(180deg, #ffffff 0%, var(--sand) 100%);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 2px rgba(6,36,92,.06);
+  }
+  .card h3 { margin-top: 0; color: var(--dblue); }
+  .card p { font-size: 14.5px; margin-bottom: 0; }
+  a.card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow .15s, border-color .15s, transform .15s;
+  }
+  a.card:hover {
+    border-color: var(--lblue);
+    box-shadow: 0 4px 14px rgba(6,36,92,.12);
+    transform: translateY(-1px);
+  }
+  a.card .card-cta {
+    display: inline-block;
+    margin-top: .7em;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* ── Get started list ── */
+  .getstarted {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 14.5px;
+  }
+  .getstarted li { margin-bottom: .6em; }
+  .getstarted li:last-child { margin-bottom: 0; }
+  .getstarted .label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--dblue);
+  }
+
+  /* ── Tags ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    display: inline-block;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  /* ── Figures ── */
+  .figure { margin: 1.4em 0 1.6em; }
+  .figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  .figure figcaption {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.55;
+    margin-top: .55em;
+  }
+  .figure figcaption b { color: var(--dblue); }
+
+  /* ── Citation ── */
+  .citation {
+    background: var(--sand);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .citation p { margin-bottom: .5em; }
+  .citation p:last-child { margin-bottom: 0; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--sand);
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13px;
+    color: var(--gray);
+  }
+
+  hr { border: none; border-top: 1px solid var(--lgray); margin: 2.5em 0; }
+
+  @media (max-width: 640px) {
+    nav ul { overflow-x: auto; flex-wrap: nowrap; }
+    nav ul li a { padding: 11px 10px; white-space: nowrap; }
+    .cards { grid-template-columns: 1fr; }
+    .stat { flex-direction: column; align-items: flex-start; }
+    .stat .stat-figure { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header>
+  <div class="header-inner">
+    <div class="site-title">STR <span class="accent">IVE</span></div>
+    <p class="tagline">A protein structure-based framework for classification of human gut viruses, revealing evolutionary relationships invisible to sequence-based methods.</p>
+  </div>
+</header>
+
+<!-- ════════════════ NAV ════════════════ -->
+<nav>
+  <ul>
+    <li><a href="#about">What is STRIVE?</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#findings">Key Findings</a></li>
+    <li><a href="#pipelines">Two Pipelines</a></li>
+    <li><a href="#getstarted">Get Started</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li><a href="index.html">Run the Pipeline →</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<main>
+
+  <!-- What is STRIVE -->
+  <section id="about">
+    <h2>What is STRIVE?</h2>
+    <p>
+      The human gut virome remains one of the most understudied components of the microbiome.
+      Unlike bacteria, viruses lack universal marker genes, and their rapid mutation rates cause
+      sequence-based classification methods to fail at detecting meaningful relationships between
+      viral genomes.
+    </p>
+    <p>
+      STRIVE overcomes this limitation by leveraging three-dimensional structures of viral
+      proteins, which evolve far more slowly than sequences, to classify human gut viruses based
+      on their shared evolutionary ancestry. Applied to 26,030 complete viral genomes from the
+      <a href="https://www.nature.com/articles/s41564-021-00928-6" target="_blank">MGV database</a>,
+      STRIVE identified 814 viral clusters.
+    </p>
+  </section>
+
+  <hr/>
+
+  <!-- How It Works -->
+  <section id="how">
+    <h2>How It Works</h2>
+
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <div class="step-body">
+          <h3>Protein Structure Annotation</h3>
+          <p>
+            Viral proteins from all viral genomes under study are matched to existing structures
+            in the AlphaFold database or predicted de novo using ColabFold (an accelerated
+            version of AlphaFold2 suitable for large-scale work).
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <div class="step-body">
+          <h3>Protein Superfamily Construction</h3>
+          <p>
+            Proteins are clustered based on their three-dimensional structural similarity using
+            <a href="https://github.com/steineggerlab/foldseek" target="_blank">Foldseek</a>,
+            yielding 54,465 protein superfamilies that represent distinct structural units.
+          </p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <div class="step-body">
+          <h3>Viral Genome Clustering</h3>
+          <p>
+            Each viral genome is characterized by a binary protein superfamily presence/absence
+            profile. <a href="https://hdbscan.readthedocs.io/en/latest/" target="_blank">HDBSCAN</a>
+            clustering based on pairwise Jaccard similarities between the genomes identifies 814
+            viral clusters that, within each, share recent common ancestors.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="figure">
+      <img src="pipeline_overview.png" alt="STRIVE pipeline overview: from raw proteins to protein superfamilies and viral clusters"/>
+      <figcaption>
+        Overview of the STRIVE annotation pipeline. Proteins from 26,030 complete genomes are
+        annotated to 3D structures (via AlphaFold DB matches or de novo AlphaFold2/ColabFold
+        prediction), clustered into 54,465 protein superfamilies with Foldseek, then mapped back
+        onto viral genomes as a presence/absence matrix and clustered with HDBSCAN into 814 viral
+        clusters.
+      </figcaption>
+    </figure>
+  </section>
+
+  <hr/>
+
+  <!-- Key Findings -->
+  <section id="findings">
+    <h2>Key Findings</h2>
+
+    <ul class="summary-list">
+      <li>
+        <b>491,398</b> unique protein structures annotated from <b>1,587,904</b> amino acid
+        sequences across <b>26,030</b> viral genomes.
+      </li>
+      <li>
+        <b>54,465</b> protein superfamilies identified from those 491,398 unique protein
+        structures.
+      </li>
+      <li>
+        <b>814</b> viral clusters defined based on similarities of viral genomes' protein
+        superfamily profiles.
+      </li>
+    </ul>
+
+    <div class="stat">
+      <div class="stat-figure">25+%</div>
+      <div class="stat-text">of protein superfamilies are <b>invisible to sequence-based methods</b> — structurally coherent groups that fixed-threshold sequence identity fails to recover.</div>
+    </div>
+    <figure class="figure">
+      <img src="superfamily_similarity_distribution.png" alt="Distribution of weighted mean pairwise amino acid similarity across protein superfamilies"/>
+      <figcaption>
+        Distribution of weighted mean pairwise amino acid similarity within each of the 54,465
+        protein superfamilies (Q1 = 32.9%, median = 58.5%, Q3 = 89.2%). A substantial share of
+        superfamilies fall well below typical sequence-identity thresholds used for
+        classification, showing that structural grouping recovers relationships that
+        sequence-based methods would miss.
+      </figcaption>
+    </figure>
+
+    <div class="stat">
+      <div class="stat-figure">96.3%</div>
+      <div class="stat-text">of protein pairs show <b>higher structural than sequence similarity</b> — structure is conserved well beyond the point where sequence identity has decayed.</div>
+    </div>
+    <figure class="figure">
+      <img src="structure_vs_sequence_similarity.png" alt="Foldseek TM-score versus coverage-weighted amino acid identity for three representative superfamilies"/>
+      <figcaption>
+        Foldseek TM-score plotted against coverage-weighted amino acid identity for protein pairs
+        within three representative superfamilies. Nearly all points fall above the diagonal
+        (dashed line), indicating structural similarity is retained even as sequence identity
+        drops — the basis for STRIVE's structure-based classification.
+      </figcaption>
+    </figure>
+
+    <div class="stat">
+      <div class="stat-figure">✓</div>
+      <div class="stat-text">STRIVE viral clusters show <b>conserved genomic synteny</b> — an independent validation of shared recent common ancestry.</div>
+    </div>
+    <figure class="figure">
+      <img src="cluster_synteny_validation.png" alt="Multi-panel validation of a STRIVE viral cluster: taxonomy, genome synteny, superfamily presence/absence, and Jaccard similarity"/>
+      <figcaption>
+        Independent validation of a single STRIVE viral cluster. <b>(A)</b> ICTV order/family/genus
+        annotations across member genomes. <b>(B)</b> Dendrogram by average nucleotide identity
+        distance. <b>(C)</b> Genome synteny plot showing conserved gene order and orientation across
+        members. <b>(D)</b> Protein superfamily presence/absence matrix. <b>(E)</b> Pairwise Jaccard
+        similarity matrix. Genomes cluster together despite crossing multiple ICTV taxonomic
+        labels, consistent with shared recent common ancestry detected through structure alone.
+      </figcaption>
+    </figure>
+  </section>
+
+  <hr/>
+
+  <!-- Two Pipelines -->
+  <section id="pipelines">
+    <h2>Two Pipelines</h2>
+    <div class="cards">
+      <a class="card" href="index.html">
+        <h3>Matching Pipeline</h3>
+        <p>
+          Rapidly classify novel viral genomes against the STRIVE reference catalog without de
+          novo protein structure prediction. Classification completes in 1–2 minutes per genome
+          on a single compute node.
+        </p>
+        <span class="card-cta">Run the pipeline →</span>
+      </a>
+      <div class="card">
+        <h3>Training Pipeline</h3>
+        <p>
+          Systematically extend the STRIVE reference catalog as new viral diversity is
+          discovered, updating protein superfamily definitions and viral cluster boundaries.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <hr/>
+
+  <!-- Get Started -->
+  <section id="getstarted">
+    <h2>Get Started</h2>
+    <ul class="getstarted">
+      <li><span class="label">GitHub:</span> <a href="https://github.com/tommyfuu/Alphafold_virome" target="_blank">github.com/tommyfuu/Alphafold_virome</a></li>
+      <li><span class="label">Matching Pipeline:</span> <a href="index.html">Run the pipeline on your own genomes →</a></li>
+      <li><span class="label">Docker:</span> see the <a href="index.html#quickstart">Quick Start</a> guide for container setup</li>
+      <li><span class="label">Publication:</span> link to be added upon publication</li>
+    </ul>
+  </section>
+
+  <hr/>
+
+  <!-- Citation -->
+  <section id="citation">
+    <h2>Citation</h2>
+    <p>If you use STRIVE, please cite:</p>
+    <div class="citation">
+      <p>
+        Hanbo Dong<sup>*</sup>, Chengyuan Liu<sup>*</sup>, Woodward Galbraith, Chenlian Fu,
+        Ruoqian Liu, Youran Qi, Samuel Minot<sup>+</sup>, Wodan Ling<sup>+</sup>.
+      </p>
+      <p>
+        <em>Three-dimensional protein structure provides fine-grained classification of viral lineages.</em>
+        Manuscript in preparation.
+      </p>
+      <p style="font-size:12.5px; color:#777; margin-top:.5em;">
+        <sup>*</sup> co-first authors &nbsp;·&nbsp; <sup>+</sup> co-corresponding authors
+      </p>
+    </div>
+
+    <p style="margin-top:1.5em;">
+      <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:700; color:var(--dblue); font-size:13px; text-transform:uppercase; letter-spacing:.4px;">Tags</span>
+    </p>
+    <div class="tags">
+      <span class="tag">AlphaFold</span>
+      <span class="tag">bacteriophage</span>
+      <span class="tag">ColabFold</span>
+      <span class="tag">evolutionary biology</span>
+      <span class="tag">Foldseek</span>
+      <span class="tag">gut microbiome</span>
+      <span class="tag">HDBSCAN</span>
+      <span class="tag">metagenomics</span>
+      <span class="tag">MGV</span>
+      <span class="tag">protein structure</span>
+      <span class="tag">STRIVE</span>
+      <span class="tag">synteny</span>
+      <span class="tag">viral classification</span>
+      <span class="tag">virome</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- ════════════════ FOOTER ════════════════ -->
+<footer>
+  STRIVE · Dong, Liu, Fu et al. · Weill Cornell Medicine / MSK / Fred Hutch
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a[href^="#"]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const a = document.querySelector(`nav a[href="#${e.target.id}"]`);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>
