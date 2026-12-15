@@ -3,6 +3,7 @@
 STRIVE classifies viral genomes by **protein structure** rather than sequence alone. It predicts 3Di structural tokens for viral proteins, searches them against a structural reference database with Foldseek, and places new viruses into structure-based clusters.
 
 🌐 **Project website:** https://tommyfuu.github.io/strive/
+
 📊 **Key findings:** https://tommyfuu.github.io/strive/findings.html
 
 ---
