@@ -23,7 +23,8 @@ mamba create -n strive -c conda-forge -c bioconda python=3.10 nextflow==25.04.7
 conda activate strive
 
 # 2. Download the reference data from Zenodo (into ./source_data)
-bash demo/zenodo_pull.sh
+#    (while the Zenodo record is unpublished, an access token is required)
+ZENODO_TOKEN=<your-token> bash demo/zenodo_pull.sh
 
 # 3. Edit the paths in nextflow_params.json (see below)
 

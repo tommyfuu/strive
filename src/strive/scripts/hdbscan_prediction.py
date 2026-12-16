@@ -1445,15 +1445,15 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description='Predict clusters for new samples using Cluster Average Jaccard Distance method with individual visualization and integrated Jaccard analysis')
     parser.add_argument('--input_viruses', help='Path to input fasta')
-    parser.add_argument('--new_profile_dir', default='/home2/chl4034/Matching_pipeline',
+    parser.add_argument('--new_profile_dir', required=True,
                         help='Path to CSV or Parquet file of new samples (presence/absence matrix)')
-    parser.add_argument('--model_path', default='/home2/chl4034/HDBSCAN/hdbscan_model_5_0_5_dedup_0623.pkl',
+    parser.add_argument('--model_path', required=True,
                         help='Directory containing the HDBSCAN model file')
     parser.add_argument('--output_summary', default='new_points_summary.csv',
                         help='Filename to save prediction summary (CSV)')
     parser.add_argument('--tsne_threshold', type=int, default=50,
                         help='Cluster size threshold for t-SNE visualization')
-    parser.add_argument('--original_data', default='/home2/chl4034/0609_parquetfile/presence_absence_dedup_oneliner_filtered.parquet',
+    parser.add_argument('--original_data', required=True,
                         help='Path to the original Parquet file used for training')
     
     # Add argument for extracting non-zero features
@@ -1481,7 +1481,7 @@ if __name__ == "__main__":
     #   set) when only per-virus plots are needed.
     # ========================================================================
     # ADD 9: cluster_name_csv and skip_default_tsne args
-    parser.add_argument('--cluster_name_csv', default='/home2/chl4034/0609_parquetfile/cluster_majority_name.csv',
+    parser.add_argument('--cluster_name_csv', required=True,
                         help='Path to CSV mapping cluster IDs to cluster names')
     parser.add_argument('--skip_default_tsne', type=int, default=0, choices=[0,1], 
                         help='Skip the default t-SNE plot generation')

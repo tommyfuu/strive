@@ -17,3 +17,7 @@ work/
 source_data/
 .nextflow*
 pipeline_products
+
+## secrets
+zenodo.cert
+.env
